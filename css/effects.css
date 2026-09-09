@@ -1,0 +1,269 @@
+/* ==========================================
+   EFFECTS.CSS — Premium Visuals & Reactive UI
+========================================== */
+
+/* ==========================================
+   1. AUDIO REACTIVE CANVAS (Do Not Remove)
+========================================== */
+#reactive-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0; 
+    pointer-events: none;
+    box-shadow: inset 0 0 var(--visualizer-size, 50px) var(--visualizer-spread, 10px) var(--visualizer-color, transparent);
+    transition: box-shadow 0.05s linear;
+}
+
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; 
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out; 
+}
+
+/* ==========================================
+   2. GLASS MODE (Cinematic Transparent Mode)
+========================================== */
+html, body.glass-mode { background: #050508 !important; }
+
+body.glass-mode .sidebar,
+body.glass-mode .top-toggles-bar {
+    background: rgba(10, 10, 15, 0.4) !important; 
+    backdrop-filter: blur(20px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+body.glass-mode .player {
+    background: rgba(5, 5, 10, 0.6) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.glass-mode .background-cover { display: block !important; }
+
+#cover-bg-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; 
+    opacity: 0.3 !important; 
+    filter: blur(35px) saturate(150%) brightness(0.7) !important; 
+    transform: scale(1.2) !important; /* High scale to hide blurred edges completely */
+    transition: opacity 0.6s ease;
+}
+
+/* ==========================================
+   3. PROFESSIONAL TRACK LIST INTERACTIONS
+========================================== */
+.track { 
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); 
+    border-radius: 8px;
+    border-left: 3px solid transparent; /* Placeholder for smooth active state */
+}
+
+/* Sleek Hover Indent Effect */
+.track:hover { 
+    background: rgba(255, 255, 255, 0.04) !important;  
+    transform: translateX(4px); 
+}
+
+/* Elegant Active State */
+.track.active { 
+    background: rgba(255, 255, 255, 0.08) !important; 
+    border-left: 3px solid var(--accent) !important; 
+    transform: translateX(8px);
+}
+
+/* Glowing text for the currently playing song */
+.track.active .track-title { 
+    color: #ffffff !important; 
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4) !important; 
+}
+.track.active .track-num { 
+    color: var(--accent) !important; 
+}
+
+/* ==========================================
+   4. AUDIO BEAT REACTIVE UI (Subtle Glows)
+========================================== */
+#playIcon {
+    /* Soft pulse synced to the bass */
+    filter: drop-shadow(0 0 var(--beat-glow-spread, 0px) hsla(var(--beat-hue, 180), 100%, 70%, calc(var(--beat-glow-alpha, 0) * 0.5)));
+    transition: filter 0.05s linear;
+}
+
+/* Album Art Lift & Beat Bump */
+.album-art { 
+    transform: scale(var(--cover-scale, 1)); 
+    transition: transform 0.05s linear, box-shadow 0.3s ease; 
+}
+
+/* Cinematic Shadow on Hover */
+.now-playing:hover .album-art {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 20px hsla(var(--beat-hue, 180), 100%, 50%, 0.2);
+}
+
+/* ==========================================
+   5. BUTTON & MODAL ELEVATIONS
+========================================== */
+/* Premium hover lift for tool tiles and buttons */
+.tool-tile, .btn-save, .btn-cancel {
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.tool-tile:hover, .btn-save:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.tool-tile:active, .btn-save:active, .btn-cancel:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Fade in for modals */
+.modal-overlay {
+    transition: opacity 0.3s ease, backdrop-filter 0.3s ease;
+}
+.modal-overlay.hidden {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    pointer-events: none;
+}
+.modal-content {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.modal-overlay.hidden .modal-content {
+    transform: scale(0.95) translateY(20px);
+}
+/* ==========================================
+   6. NOW PLAYING CINEMATIC BACKDROP
+========================================== */
+#nowPlayingView {
+    position: relative;
+    overflow: hidden; /* Contains the scaled image so it doesn't bleed out */
+}
+
+#np-background {
+    position: absolute; /* Keeps it locked inside the Now Playing view */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0; /* Brings it in front of the black body background */
+    opacity: 0.4; /* Controlled by your JS toggle */
+    filter: blur(25px) brightness(0.5);
+    transform: scale(1.1); /* Hides the white blurred edges */
+    transition: opacity 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+/* Ensure the Now Playing content stays in front of the background */
+.np-container {
+    position: relative;
+    z-index: 10;
+}
+
+/* Ensure the Now Playing content stays in front of the background */
+#nowPlayingView {
+    position: relative;
+    z-index: 10;
+}
+
+/* ==========================================
+   7. CINEMATIC LYRICS (Beat-Reactive Gradient)
+========================================== */
+.lyric-line {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5); 
+    filter: blur(3px); 
+    transform: scale(0.95);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    margin: 18px 0;
+    cursor: pointer;
+    text-align: center;
+}
+.lyric-line.active {
+    font-size: 2.2rem;
+    font-weight: 800;
+    
+    /* A smooth, clean gradient reverting back to the original style */
+    background: linear-gradient(90deg, #00e5ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    filter: blur(0px); 
+    transform: scale(1.05);
+    
+    /* A soft glow that matches the new gradient */
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.4));
+    
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Clean hover state so users know they can click to jump */
+.lyric-line:hover {
+    color: rgba(255, 255, 255, 0.9);
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+    filter: blur(0px);
+}
+/* ==========================================
+   SMOOTH PAGE TRANSITIONS
+========================================== */
+
+/* Apply the slide animation ONLY to these pages */
+#homeView, #databaseView, #artistView {
+    animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Give Now Playing a pure opacity fade so it doesn't break the fixed background! */
+#nowPlayingView {
+    animation: simpleFade 0.4s ease forwards;
+}
+
+@keyframes simpleFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Smooth normal image load for the artist hero banner */
+.artist-hero-banner {
+    transition: background-image 0.6s ease-in-out;
+}
+/* ==========================================
+   DYNAMIC GREETING CAROUSEL
+========================================== */
+.discover-greeting-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    display: inline-block; /* Required for the transform to work on text */
+}
+
+.discover-greeting-text.fade-out {
+    opacity: 0;
+    transform: translateY(5px); /* Creates a subtle sinking effect as it fades */
+}
+.artist-bio-card:hover {
+    transform: scale(1.02);
+}

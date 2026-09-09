@@ -1,0 +1,309 @@
+/* ==========================================
+   1. BASE & LAYOUT STYLES
+   ========================================== */
+body {
+    background-color: #0f0f0f;
+    color: #f1f1f1;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Upgraded container for full-screen layout */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin-top: 0;
+    color: #00E5FF; /* A nice neon blue accent */
+    letter-spacing: 2px;
+}
+
+/* Stretches the board to 75% of the screen height or width! */
+.board-container {
+    width: 75vmin; 
+    margin: 20px auto;
+}
+
+/* ==========================================
+   2. STATUS & CONTROLS
+   ========================================== */
+.status-box {
+    margin-top: 10px;
+    background: #121212;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    display: inline-block;
+    min-width: 300px;
+}
+
+p {
+    margin: 0 0 15px 0;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+#status {
+    color: #00E5FF;
+}
+
+button {
+    background: #f1f1f1;
+    color: #0f0f0f;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #00E5FF;
+    color: #000;
+}
+
+/* ==========================================
+   3. VISUAL EFFECTS (IN-GAME)
+   ========================================== */
+.highlight-square {
+    box-shadow: inset 0 0 15px 2px rgba(0, 229, 255, 0.8) !important;
+    background-color: rgba(0, 229, 255, 0.2) !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   4. GAME OVER MODAL & EFFECTS
+   ========================================== */
+/* The dark overlay that covers the screen */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The neon pop-up box */
+.modal-content {
+    background: #0f172a;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid #00E5FF;
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
+    min-width: 400px;
+}
+
+.glitch-text {
+    color: #ff003c;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 0 #00E5FF, -2px 0 #ff003c;
+}
+
+.result-text {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.stat-box h3 {
+    margin: 0 0 5px 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.chess-symbols {
+    font-size: 1.5rem;
+    color: #00E5FF;
+}
+
+.neon-btn {
+    background: #00E5FF;
+    color: #000;
+    font-size: 1.1rem;
+    padding: 15px 30px;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+/* The dramatic red flash when Checkmate happens */
+.game-over-flash {
+    animation: criticalFlash 1.5s infinite alternate;
+}
+
+@keyframes criticalFlash {
+    from { box-shadow: 0 0 20px rgba(255, 0, 60, 0.2); }
+    to { box-shadow: 0 0 60px rgba(255, 0, 60, 0.8); }
+}
+/* ==========================================
+   5. REVERT SYSTEM STYLES
+   ========================================== */
+.revert-info {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.revert-info span span {
+    color: #00E5FF;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.control-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+#revertBtn {
+    background: #facc15; /* Warning Yellow */
+    color: #000;
+}
+
+#revertBtn:hover:not(:disabled) {
+    background: #eab308;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+}
+
+/* Gray out the button when they are out of reverts */
+#revertBtn:disabled {
+    background: #334155;
+    color: #64748b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+/* Login Input Styling */
+.neon-input {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #00E5FF;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    text-align: center;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.neon-input:focus {
+    border-color: #00E5FF;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+/* ==========================================
+   RETREAT BUTTON
+   ========================================== */
+#forfeitBtn {
+    background: #ef4444; /* Danger Red */
+    color: #fff;
+}
+
+#forfeitBtn:hover {
+    background: #dc2626;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    color: #fff;
+}
+/* ==========================================
+   UPGRADED AUDIO TERMINAL
+   ========================================== */
+.audio-panel {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid #334155;
+    padding: 10px;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 190px;
+}
+
+.radio-header {
+    color: #00E5FF;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.neon-select {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #00E5FF;
+    padding: 5px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    outline: none;
+    box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.2);
+}
+
+.neon-select:focus {
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Styles the volume slider */
+#volumeSlider {
+    flex-grow: 1;
+    cursor: pointer;
+    accent-color: #00E5FF; /* Makes the slider thumb cyan */
+}

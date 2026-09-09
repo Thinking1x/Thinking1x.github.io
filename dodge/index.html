@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>League of Dodging - Full Kit Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-hud">
+        <div class="timer-box">
+            <span class="label">SURVIVED</span>
+            <span id="timeDisplay" class="time">0.00s</span>
+        </div>
+        <div class="hp-box">
+            <div class="hp-bar-bg">
+                <div id="hpFill" class="hp-bar-fill"></div>
+            </div>
+            <span id="hpText">100 / 100</span>
+        </div>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="gameCanvas" width="900" height="650"></canvas>
+        <div class="lens-overlay"></div>
+        
+        <div id="champSelectScreen" class="overlay">
+            <h1>CHOOSE YOUR CHAMPION</h1>
+            <div class="roster">
+                <div class="champ-card" onclick="selectChampion('mage')">
+                    <h2>THE MAGE</h2>
+                    <p>Health: 100 | Speed: Normal</p>
+                    <p><b>Q:</b> Pulse (Clear nearby projectiles)</p>
+                    <p><b>W:</b> Barrier (2s Invulnerability)</p>
+                    <p><b>E:</b> Phase Rush (Speed boost)</p>
+                    <p><b>R:</b> Chronobreak (Clear screen)</p>
+                    <p><b>F:</b> Flash (Instant blink)</p>
+                </div>
+                <div class="champ-card" onclick="selectChampion('assassin')">
+                    <h2>THE ASSASSIN</h2>
+                    <p>Health: 70 | Speed: Fast</p>
+                    <p><b>Q:</b> Dash (Quick slide)</p>
+                    <p><b>W:</b> Smoke Bomb (1s Invulnerability)</p>
+                    <p><b>E:</b> Deflect (Push projectiles away)</p>
+                    <p><b>R:</b> Overdrive (No Q cooldown for 3s)</p>
+                    <p><b>F:</b> Flash (Instant blink)</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameOverScreen" class="overlay hidden">
+            <h1>CRITICAL FAILURE</h1>
+            <p>You survived for <span id="finalTime" class="highlight">0.00</span> seconds.</p>
+            <button id="restartBtn">RESPAWN</button>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <div id="slotQ" class="ability-slot"><div class="icon-bg" id="iconQ"></div><span class="key">Q</span><div id="cdQ" class="cooldown-mask hidden"></div></div>
+        <div id="slotW" class="ability-slot"><div class="icon-bg" id="iconW"></div><span class="key">W</span><div id="cdW" class="cooldown-mask hidden"></div></div>
+        <div id="slotE" class="ability-slot"><div class="icon-bg" id="iconE"></div><span class="key">E</span><div id="cdE" class="cooldown-mask hidden"></div></div>
+        <div id="slotR" class="ability-slot"><div class="icon-bg" id="iconR"></div><span class="key">R</span><div id="cdR" class="cooldown-mask hidden"></div></div>
+        <div class="separator"></div>
+        <div id="slotF" class="ability-slot active"><div class="icon-bg" id="iconF" style="background-color: #eab308;"></div><span class="key">F</span><div id="cdF" class="cooldown-mask hidden"></div></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
