@@ -1,0 +1,613 @@
+// ==========================================
+// STORE.JS — Data layer
+// ==========================================
+// Talks to Appwrite (tracks, playlists, users) and keeps per-user
+// local data (liked songs, recently played). Views never call Appwrite
+// directly; they read from Store and listen for its events.
+
+const Store = (() => {
+    const DB = CONFIG.appwrite.databaseId;
+    const COL = CONFIG.appwrite.collections;
+    const SESSION_KEY = 'w41it_session';
+
+    const state = {
+        tracks: [],
+        byId: new Map(),
+        playlists: [],
+        user: null,
+        liked: [],          // track ids, newest first
+        likedSet: new Set(),
+        recent: [],         // track ids, newest first
+        derived: null       // cached artists / genres
+    };
+
+    // ---------- tiny event bus ----------
+    const listeners = {};
+    function on(evt, fn) { (listeners[evt] = listeners[evt] || []).push(fn); }
+    function emit(evt, data) {
+        (listeners[evt] || []).forEach(fn => {
+            try { fn(data); } catch (e) { console.error(`[Store:${evt}]`, e); }
+        });
+    }
+
+    // ---------- per-user localStorage ----------
+    const userKey = k => `w41it:${state.user ? state.user.username : 'guest'}:${k}`;
+    function lsGet(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+    }
+    function lsSet(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* quota / private mode */ }
+    }
+
+    // ==========================================
+    // MAPPING
+    // ==========================================
+    function cleanCover(raw) {
+        if (!raw || raw === 'NULL' || typeof raw !== 'string') return CONFIG.defaultCover;
+        if (raw.includes('placeholder')) return CONFIG.defaultCover;
+        return raw;
+    }
+
+    // "A feat. B", "A & B", "A, B" -> ["A", "B"]
+    function splitArtists(str) {
+        const parts = String(str || '')
+            .split(/\s+(?:feat\.?|ft\.?|featuring)\s+|\s*&\s*|\s*,\s*/i)
+            .map(s => s.trim())
+            .filter(Boolean);
+        return parts.length ? parts : ['Unknown Artist'];
+    }
+
+    function mapTrack(doc) {
+        const artist = (doc.artist || 'Unknown Artist').trim();
+        const genre = (doc.genre || '').trim().toUpperCase() || 'UNCATEGORIZED';
+        return {
+            id: doc.$id,
+            name: (doc.name || 'Untitled').trim(),
+            artist,
+            artists: splitArtists(artist),
+            genre,
+            file: doc.fileUrl || '',
+            cover: cleanCover(doc.coverUrl),
+            hasCover: cleanCover(doc.coverUrl) !== CONFIG.defaultCover,
+            lrc: doc.rawLrcText || '',
+            plays: doc.playCount || 0,
+            createdAt: doc.$createdAt
+        };
+    }
+
+    function mapPlaylist(doc) {
+        return {
+            id: doc.$id,
+            name: doc.name || 'Untitled playlist',
+            trackIds: Array.isArray(doc.trackIds) ? doc.trackIds : [],
+            owner: doc.owner || 'unknown',
+            createdAt: doc.$createdAt,
+            updatedAt: doc.$updatedAt
+        };
+    }
+
+    function indexTracks() {
+        state.byId = new Map(state.tracks.map(t => [t.id, t]));
+        state.derived = null;
+    }
+
+    // ==========================================
+    // SESSION & AUTH
+    // ==========================================
+    async function ensureAppwriteSession() {
+        try {
+            await account.get();
+        } catch {
+            try { await account.createAnonymousSession(); }
+            catch (e) { console.warn('Anonymous session failed:', e.message); }
+        }
+    }
+
+    function setUser(doc) {
+        state.user = {
+            id: doc.$id || doc.id,
+            username: doc.username,
+            role: doc.role || 'user',
+            uploadAccessUntil: doc.uploadAccessUntil || null,
+            forceChange: !!doc.forceChange
+        };
+        state.liked = lsGet(userKey('liked'), []);
+        state.likedSet = new Set(state.liked);
+        state.recent = lsGet(userKey('recent'), []);
+    }
+
+    function saveSession(expires) {
+        const u = state.user;
+        lsSet(SESSION_KEY, {
+            username: u.username,
+            role: u.role,
+            id: u.id,
+            uploadAccessUntil: u.uploadAccessUntil,
+            expires: expires || Date.now() + CONFIG.sessionHours * 3600 * 1000
+        });
+    }
+
+    /** Restores a saved browser session. Returns true if one was valid. */
+    function restoreSession() {
+        const s = lsGet(SESSION_KEY, null);
+        if (!s || !s.username || !s.expires || Date.now() > s.expires) {
+            localStorage.removeItem(SESSION_KEY);
+            return false;
+        }
+        setUser({ id: s.id, username: s.username, role: s.role, uploadAccessUntil: s.uploadAccessUntil });
+        state.sessionExpires = s.expires;
+        return true;
+    }
+
+    /** Re-reads the user document so role/upload changes made by an admin apply. */
+    async function refreshUser() {
+        if (!state.user) return false;
+        try {
+            const doc = await databases.getDocument(DB, COL.users, state.user.id);
+            setUser(doc);
+            saveSession(state.sessionExpires);
+            return true;
+        } catch (e) {
+            if (e.code === 404) return false; // account deleted
+            return true; // network hiccup: keep the cached session
+        }
+    }
+
+    async function login(username, password) {
+        await ensureAppwriteSession();
+        const res = await databases.listDocuments(DB, COL.users, [
+            Query.equal('username', username),
+            Query.limit(1)
+        ]);
+        const doc = res.documents[0];
+        if (!doc || doc.password !== password) throw new Error('Incorrect username or password.');
+        setUser(doc);
+        state.sessionExpires = Date.now() + CONFIG.sessionHours * 3600 * 1000;
+        saveSession(state.sessionExpires);
+        return state.user;
+    }
+
+    function logout() {
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem('w41it:player');
+        location.hash = '';
+        location.reload();
+    }
+
+    async function changePassword(newPassword) {
+        await databases.updateDocument(DB, COL.users, state.user.id, {
+            password: newPassword,
+            forceChange: false
+        });
+        state.user.forceChange = false;
+    }
+
+    const isAdmin = () => !!state.user && state.user.role === 'admin';
+    const canUpload = () => isAdmin() || (!!state.user && !!state.user.uploadAccessUntil && Date.now() < state.user.uploadAccessUntil);
+
+    // ==========================================
+    // TRACKS
+    // ==========================================
+    async function loadTracks() {
+        const docs = [];
+        let cursor = null;
+        // Paginate so the library isn't capped at one page.
+        for (let page = 0; page < 50; page++) {
+            const q = [Query.orderAsc('$createdAt'), Query.limit(100)];
+            if (cursor) q.push(Query.cursorAfter(cursor));
+            const res = await databases.listDocuments(DB, COL.tracks, q);
+            docs.push(...res.documents);
+            if (res.documents.length < 100) break;
+            cursor = res.documents[res.documents.length - 1].$id;
+        }
+        state.tracks = docs.map(mapTrack);
+        indexTracks();
+        emit('tracks');
+    }
+
+    async function incrementPlays(id) {
+        const t = state.byId.get(id);
+        if (!t) return;
+        t.plays += 1;
+        state.derived = null;
+        try {
+            await databases.updateDocument(DB, COL.tracks, id, { playCount: t.plays });
+        } catch (e) {
+            console.warn('Play count update failed:', e.message);
+        }
+    }
+
+    async function deleteTrack(id) {
+        await databases.deleteDocument(DB, COL.tracks, id);
+        state.tracks = state.tracks.filter(t => t.id !== id);
+        indexTracks();
+        emit('tracks');
+    }
+
+    async function updateTrack(id, patch) {
+        const doc = await databases.updateDocument(DB, COL.tracks, id, patch);
+        const idx = state.tracks.findIndex(t => t.id === id);
+        if (idx > -1) state.tracks[idx] = mapTrack(doc);
+        indexTracks();
+        emit('tracks');
+    }
+
+    async function createTrack({ name, artist, genre, fileUrl, coverUrl, lrc }) {
+        const data = { name, artist, genre, fileUrl, coverUrl };
+        if (lrc) data.rawLrcText = lrc;
+        const doc = await databases.createDocument(DB, COL.tracks, ID.unique(), data);
+        state.tracks.push(mapTrack(doc));
+        indexTracks();
+        emit('tracks');
+        return doc.$id;
+    }
+
+    /** PUTs the raw file to the Cloudflare Worker. Resolves with the public file URL. */
+    function uploadFile(file, onProgress) {
+        return new Promise((resolve, reject) => {
+            const safeName = encodeURIComponent(file.name.replace(/\s+/g, '_'));
+            const xhr = new XMLHttpRequest();
+            xhr.open('PUT', `${CONFIG.uploadWorkerUrl}/${safeName}?t=${Date.now()}`);
+            xhr.setRequestHeader('Content-Type', file.type || 'audio/mpeg');
+            xhr.upload.onprogress = e => { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+            xhr.onload = () => {
+                if (xhr.status < 200 || xhr.status >= 300) return reject(new Error(`Upload failed (${xhr.status})`));
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    if (!data.fileUrl) throw new Error('Worker did not return a fileUrl');
+                    resolve(data.fileUrl);
+                } catch (e) { reject(e); }
+            };
+            xhr.onerror = () => reject(new Error('Network error during upload'));
+            xhr.send(file);
+        });
+    }
+
+    // ==========================================
+    // PLAYLISTS
+    // ==========================================
+    async function loadPlaylists() {
+        const q = [Query.limit(100)];
+        if (!isAdmin()) q.push(Query.equal('owner', state.user.username));
+        const res = await databases.listDocuments(DB, COL.playlists, q);
+        state.playlists = res.documents.map(mapPlaylist);
+        emit('playlists');
+    }
+
+    async function createPlaylist(name, trackIds = []) {
+        const doc = await databases.createDocument(DB, COL.playlists, ID.unique(), {
+            name, trackIds, owner: state.user.username
+        });
+        const pl = mapPlaylist(doc);
+        state.playlists.push(pl);
+        emit('playlists');
+        return pl;
+    }
+
+    async function updatePlaylist(id, patch) {
+        const doc = await databases.updateDocument(DB, COL.playlists, id, patch);
+        const idx = state.playlists.findIndex(p => p.id === id);
+        if (idx > -1) state.playlists[idx] = mapPlaylist(doc);
+        emit('playlists');
+    }
+
+    async function deletePlaylist(id) {
+        await databases.deleteDocument(DB, COL.playlists, id);
+        state.playlists = state.playlists.filter(p => p.id !== id);
+        emit('playlists');
+    }
+
+    async function addToPlaylist(id, trackIds) {
+        const pl = playlist(id);
+        if (!pl) return 0;
+        const fresh = trackIds.filter(t => !pl.trackIds.includes(t));
+        if (!fresh.length) return 0;
+        await updatePlaylist(id, { trackIds: [...pl.trackIds, ...fresh] });
+        return fresh.length;
+    }
+
+    async function removeFromPlaylist(id, trackId) {
+        const pl = playlist(id);
+        if (!pl) return;
+        await updatePlaylist(id, { trackIds: pl.trackIds.filter(t => t !== trackId) });
+    }
+
+    const playlist = id => state.playlists.find(p => p.id === id) || null;
+    const isOwner = pl => !!pl && !!state.user && pl.owner === state.user.username;
+    const playlistTracks = pl => pl.trackIds.map(id => state.byId.get(id)).filter(Boolean);
+    const myPlaylists = () => state.playlists.filter(isOwner);
+
+    // ==========================================
+    // LIKES & HISTORY (local to this browser)
+    // ==========================================
+    function toggleLike(id) {
+        if (state.likedSet.has(id)) {
+            state.likedSet.delete(id);
+            state.liked = state.liked.filter(x => x !== id);
+        } else {
+            state.likedSet.add(id);
+            state.liked.unshift(id);
+        }
+        lsSet(userKey('liked'), state.liked);
+        emit('likes', id);
+        return state.likedSet.has(id);
+    }
+
+    function pushRecent(id) {
+        state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 50);
+        lsSet(userKey('recent'), state.recent);
+        emit('recent');
+    }
+
+    // ==========================================
+    // DERIVED DATA: ARTISTS & GENRES
+    // ==========================================
+    function derive() {
+        if (state.derived) return state.derived;
+        const artists = new Map();
+        const genres = new Map();
+
+        state.tracks.forEach(t => {
+            t.artists.forEach(name => {
+                const key = name.toLowerCase();
+                let a = artists.get(key);
+                if (!a) {
+                    a = { key, name, plays: 0, tracks: [], genres: new Map(), cover: null };
+                    artists.set(key, a);
+                }
+                a.tracks.push(t);
+                a.plays += t.plays;
+                a.genres.set(t.genre, (a.genres.get(t.genre) || 0) + 1);
+                if (!a.cover && t.hasCover) a.cover = t.cover;
+            });
+
+            let g = genres.get(t.genre);
+            if (!g) {
+                g = { key: t.genre, name: t.genre, plays: 0, tracks: [] };
+                genres.set(t.genre, g);
+            }
+            g.tracks.push(t);
+            g.plays += t.plays;
+        });
+
+        artists.forEach(a => {
+            a.cover = a.cover || CONFIG.defaultCover;
+            a.tracks.sort((x, y) => y.plays - x.plays);
+            a.topGenre = [...a.genres.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] || '';
+        });
+
+        state.derived = {
+            artists: [...artists.values()].sort((a, b) => b.plays - a.plays || b.tracks.length - a.tracks.length),
+            artistMap: artists,
+            genres: [...genres.values()].sort((a, b) => b.tracks.length - a.tracks.length)
+        };
+        return state.derived;
+    }
+
+    const artists = () => derive().artists;
+    const artist = key => derive().artistMap.get(String(key).toLowerCase()) || null;
+    const genres = () => derive().genres;
+    const genre = key => derive().genres.find(g => g.key === String(key).toUpperCase()) || null;
+
+    function trending(limit = 12) {
+        return [...state.tracks].sort((a, b) => b.plays - a.plays).slice(0, limit);
+    }
+
+    function newest(limit = 12) {
+        return [...state.tracks].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, limit);
+    }
+
+    /** Artists sharing the most genres with the given artist. */
+    function relatedArtists(key, limit = 8) {
+        const a = artist(key);
+        if (!a) return [];
+        return artists()
+            .filter(o => o.key !== a.key)
+            .map(o => {
+                let score = 0;
+                a.genres.forEach((n, g) => { if (o.genres.has(g)) score += Math.min(n, o.genres.get(g)); });
+                return { o, score };
+            })
+            .filter(x => x.score > 0)
+            .sort((x, y) => y.score - x.score || y.o.plays - x.o.plays)
+            .slice(0, limit)
+            .map(x => x.o);
+    }
+
+    // ==========================================
+    // SEARCH
+    // ==========================================
+    function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+
+    function score(text, q) {
+        const t = norm(text);
+        if (!t || !q) return 0;
+        if (t === q) return 100;
+        if (t.startsWith(q)) return 60;
+        if (t.split(/\s+/).some(w => w.startsWith(q))) return 40;
+        if (t.includes(q)) return 20;
+        return 0;
+    }
+
+    function search(query) {
+        const q = norm(query.trim());
+        if (!q) return null;
+
+        const tracks = state.tracks
+            .map(t => ({ t, s: Math.max(score(t.name, q) * 1.2, score(t.artist, q), score(t.genre, q) * 0.5) + Math.log10(t.plays + 1) }))
+            .filter(x => x.s > 1)
+            .sort((a, b) => b.s - a.s)
+            .map(x => x.t);
+
+        const artistHits = artists()
+            .map(a => ({ a, s: score(a.name, q) + Math.log10(a.plays + 1) }))
+            .filter(x => x.s > 1)
+            .sort((a, b) => b.s - a.s)
+            .map(x => x.a);
+
+        const playlistHits = state.playlists.filter(p => score(p.name, q) > 0);
+        const genreHits = genres().filter(g => score(g.name, q) > 0);
+
+        // Top result: whichever single hit scores best
+        let top = null;
+        const bestTrack = tracks[0];
+        const bestArtist = artistHits[0];
+        if (bestArtist && (!bestTrack || score(bestArtist.name, q) >= score(bestTrack.name, q))) {
+            top = { type: 'artist', item: bestArtist };
+        } else if (bestTrack) {
+            top = { type: 'track', item: bestTrack };
+        }
+
+        return { tracks, artists: artistHits, playlists: playlistHits, genres: genreHits, top };
+    }
+
+    // ==========================================
+    // ARTWORK (iTunes Search API)
+    // ==========================================
+    function scrubTitle(name) {
+        return String(name)
+            .replace(/\.[^/.]+$/, '')
+            .replace(/_Audio_.*/ig, '')
+            .replace(/_Official.*/ig, '')
+            .replace(/_Visualizer.*/ig, '')
+            .replace(/\b(official|music video|lyric video|lyrics|audio|mv|hd|4k)\b/ig, '')
+            .replace(/_/g, ' ')
+            .replace(/\(.*?\)/g, '')
+            .replace(/\[.*?\]/g, '')
+            .replace(/-\d+/g, '')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+    }
+
+    async function itunes(term, entity) {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=${entity}&limit=1`);
+        const data = await res.json();
+        return data.results && data.results[0];
+    }
+
+    async function fetchCoverArt(trackName, artistName) {
+        try {
+            const artistTerm = /unknown/i.test(artistName) ? '' : artistName;
+            const title = scrubTitle(trackName);
+            let hit = await itunes(`${title} ${artistTerm}`.trim(), 'song');
+            if (!hit && artistTerm) {
+                const primary = splitArtists(artistTerm)[0];
+                if (primary !== artistTerm) hit = await itunes(`${title} ${primary}`, 'song');
+            }
+            return hit && hit.artworkUrl100 ? hit.artworkUrl100.replace('100x100bb', '600x600bb') : null;
+        } catch (e) {
+            console.warn('Cover lookup failed:', e.message);
+            return null;
+        }
+    }
+
+    // Artist images are cached in localStorage and fetched two at a time,
+    // so the home page doesn't fire 20 iTunes requests on every visit.
+    const IMG_KEY = 'w41it:artistImg';
+    const imgCache = lsGet(IMG_KEY, {});
+    const imgPending = new Map();
+    const imgQueue = [];
+    let imgActive = 0;
+
+    async function lookupArtistImage(name) {
+        const primary = splitArtists(name)[0];
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(primary)}&entity=musicArtist&limit=1`);
+        const data = await res.json();
+        const hit = data.results && data.results[0];
+        if (!hit || !hit.artistId) return null;
+        const albums = await (await fetch(`https://itunes.apple.com/lookup?id=${hit.artistId}&entity=album&limit=1`)).json();
+        const album = albums.results && albums.results[1];
+        return album && album.artworkUrl100 ? album.artworkUrl100.replace('100x100bb', '600x600bb') : null;
+    }
+
+    function pumpImages() {
+        while (imgActive < 2 && imgQueue.length) {
+            const job = imgQueue.shift();
+            imgActive++;
+            lookupArtistImage(job.name)
+                .catch(() => null)
+                .then(url => {
+                    imgCache[job.key] = { url, t: Date.now() };
+                    lsSet(IMG_KEY, imgCache);
+                    job.resolve(url);
+                })
+                .finally(() => {
+                    imgActive--;
+                    imgPending.delete(job.key);
+                    setTimeout(pumpImages, 300);
+                });
+        }
+    }
+
+    function artistImage(name) {
+        const key = String(name).toLowerCase();
+        const hit = imgCache[key];
+        // Misses are retried after a day
+        if (hit && (hit.url || Date.now() - hit.t < 864e5)) return Promise.resolve(hit.url);
+        if (imgPending.has(key)) return imgPending.get(key);
+        const p = new Promise(resolve => imgQueue.push({ name, key, resolve }));
+        imgPending.set(key, p);
+        pumpImages();
+        return p;
+    }
+
+    // ==========================================
+    // ADMIN
+    // ==========================================
+    async function listUsers() {
+        const res = await databases.listDocuments(DB, COL.users, [Query.limit(100)]);
+        return res.documents;
+    }
+
+    async function setUploadAccess(userId, untilMs) {
+        await databases.updateDocument(DB, COL.users, userId, { uploadAccessUntil: untilMs });
+    }
+
+    /** Re-matches artwork for tracks without an Apple cover. */
+    async function patchMissingCovers(onLog) {
+        const targets = state.tracks.filter(t => !t.hasCover || !t.cover.includes('mzstatic.com'));
+        let fixed = 0;
+        for (let i = 0; i < targets.length; i++) {
+            const t = targets[i];
+            onLog && onLog(`[${i + 1}/${targets.length}] ${t.name}`);
+            const url = await fetchCoverArt(t.name, t.artist);
+            if (url) {
+                await updateTrack(t.id, { coverUrl: url });
+                fixed++;
+                onLog && onLog(`   ✓ matched`);
+            } else {
+                onLog && onLog(`   – no match`);
+            }
+            await new Promise(r => setTimeout(r, 2500)); // be polite to Apple's rate limit
+        }
+        return { fixed, total: targets.length };
+    }
+
+    return {
+        on, emit,
+        // session
+        ensureAppwriteSession, restoreSession, refreshUser, login, logout, changePassword,
+        user: () => state.user, isAdmin, canUpload,
+        // tracks
+        loadTracks, tracks: () => state.tracks, track: id => state.byId.get(id) || null,
+        incrementPlays, deleteTrack, updateTrack, createTrack, uploadFile, fetchCoverArt, scrubTitle, splitArtists,
+        trending, newest,
+        // playlists
+        loadPlaylists, playlists: () => state.playlists, playlist, myPlaylists, isOwner, playlistTracks,
+        createPlaylist, updatePlaylist, deletePlaylist, addToPlaylist, removeFromPlaylist,
+        // likes & history
+        toggleLike, isLiked: id => state.likedSet.has(id),
+        liked: () => state.liked.map(id => state.byId.get(id)).filter(Boolean),
+        pushRecent, recent: () => state.recent.map(id => state.byId.get(id)).filter(Boolean),
+        // derived
+        artists, artist, genres, genre, relatedArtists, artistImage,
+        search,
+        // admin
+        listUsers, setUploadAccess, patchMissingCovers
+    };
+})();
