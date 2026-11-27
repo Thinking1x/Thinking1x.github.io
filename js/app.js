@@ -29,7 +29,7 @@ const App = (() => {
         [/^\/queue$/, 'queue', Views.queue],
         [/^\/lyrics$/, 'lyrics', Views.lyrics],
         [/^\/upload$/, 'upload', Views.upload],
-        [/^\/admin$/, 'admin', Views.admin]
+        [/^\/admin(?:\/([a-z]+))?(?:\/([^/]+))?$/, 'admin', Views.admin]
     ];
 
     const route = () => (location.hash.replace(/^#/, '') || '/');
@@ -111,7 +111,7 @@ const App = (() => {
     const refresh = () => render({ keepScroll: true });
 
     function syncNav(name, path) {
-        const map = { home: 'home', search: 'search', library: 'library', all: 'all' };
+        const map = { home: 'home', search: 'search', library: 'library', all: 'all', admin: 'admin' };
         $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === map[name]));
         $$('.lib-item').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${path}`));
         document.body.classList.toggle('route-lyrics', name === 'lyrics');
@@ -453,6 +453,7 @@ const App = (() => {
             ...(Store.isAdmin() ? [
                 { divider: true },
                 { label: 'Edit details', icon: 'fa-pen', onClick: () => Views.editTrack(id) },
+                { label: 'Edit lyrics', icon: 'fa-microphone-lines', onClick: () => go(`#/admin/lyrics/${enc(id)}`) },
                 { label: 'Delete from library', icon: 'fa-trash-can', danger: true, onClick: () => deleteTrack(id) }
             ] : [])
         ].filter(Boolean);
@@ -914,6 +915,14 @@ const App = (() => {
             if (routeName() === 'liked') refresh();
         });
         Store.on('recent', () => renderLibrary());
+        // Saved lyrics show up immediately if that song is playing
+        Store.on('lyrics', id => {
+            const cur = Player.current();
+            if (!cur || cur.id !== id) return;
+            Lyrics.setTrack(cur);
+            els.full.classList.toggle('has-lyrics', Lyrics.has());
+            renderPanel();
+        });
 
         document.body.classList.toggle('panel-open', localStorage.getItem('w41it:panel') !== null
             ? localStorage.getItem('w41it:panel') === '1'

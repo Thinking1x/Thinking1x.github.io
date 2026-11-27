@@ -19,6 +19,15 @@ const CONFIG = {
     // Cloudflare Worker that accepts `PUT /<filename>` and returns { fileUrl }
     uploadWorkerUrl: 'https://mybucket.dinhgiathinh1234567.workers.dev',
 
+    // R2 storage page (Admin → Storage)
+    r2: {
+        quotaGB: 10,            // R2 free tier; usage above this is billed, not blocked
+        statsPath: '/__stats'   // optional Worker endpoint, see cloudflare/r2-stats.js
+    },
+
+    // Free synced-lyrics database used by the lyrics editor
+    lyricsApi: 'https://lrclib.net/api',
+
     // Shown when a track has no usable artwork
     defaultCover: 'https://i.ebayimg.com/images/g/JKAAAeSwqtZpbYnr/s-l1200.jpg',
 

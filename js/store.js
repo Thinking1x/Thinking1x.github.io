@@ -588,6 +588,137 @@ const Store = (() => {
         return { fixed, total: targets.length };
     }
 
+    // ==========================================
+    // R2 STORAGE REPORT
+    // ==========================================
+    // Two sources:
+    //  1. The Worker's /__stats endpoint (exact bucket total, includes files
+    //     left behind by deleted tracks) — only if you've deployed it.
+    //  2. A size check of every track file in the database (always works,
+    //     reads headers only, and finds files that no longer load).
+    const STORAGE_KEY = 'w41it:storageReport';
+
+    async function workerStats() {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 8000);
+        try {
+            const res = await fetch(`${CONFIG.uploadWorkerUrl}${CONFIG.r2.statsPath}`, { signal: ctl.signal, cache: 'no-store' });
+            if (!res.ok) throw new Error(`Worker answered ${res.status}`);
+            const data = await res.json();
+            if (typeof data.bytes !== 'number') throw new Error('Worker has no stats endpoint yet');
+            return data;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    /** File size from headers only; never downloads the song. */
+    async function fileSize(url) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 12000);
+        try {
+            try {
+                const head = await fetch(url, { method: 'HEAD', signal: ctl.signal, cache: 'no-store' });
+                const len = +head.headers.get('content-length');
+                if (head.ok && len > 0) return len;
+            } catch { /* HEAD not allowed: fall back to a 1-byte ranged GET */ }
+            const res = await fetch(url, { headers: { Range: 'bytes=0-0' }, signal: ctl.signal, cache: 'no-store' });
+            if (!res.ok) return null;
+            const range = res.headers.get('content-range'); // "bytes 0-0/12345678"
+            let size = range ? +range.split('/')[1] : 0;
+            if (!size && res.status === 200) size = +res.headers.get('content-length');
+            return size > 0 ? size : null;
+        } catch {
+            return null;
+        } finally {
+            clearTimeout(timer);
+            ctl.abort(); // stop any body download once we have the headers
+        }
+    }
+
+    const extOf = url => {
+        const m = String(url).split('?')[0].match(/\.([a-z0-9]{2,5})$/i);
+        return m ? m[1].toLowerCase() : 'other';
+    };
+
+    async function scanTrackFiles(onProgress) {
+        const tracks = state.tracks.filter(t => t.file);
+        const results = [];
+        let done = 0, next = 0;
+        const worker = async () => {
+            while (next < tracks.length) {
+                const t = tracks[next++];
+                const bytes = await fileSize(t.file);
+                results.push({ id: t.id, bytes, ext: extOf(t.file) });
+                done++;
+                if (onProgress) onProgress(done, tracks.length);
+            }
+        };
+        await Promise.all(Array.from({ length: Math.min(6, tracks.length || 1) }, worker));
+        const ok = results.filter(r => r.bytes);
+        const byType = {};
+        ok.forEach(r => {
+            const b = byType[r.ext] || (byType[r.ext] = { count: 0, bytes: 0 });
+            b.count++; b.bytes += r.bytes;
+        });
+        return {
+            bytes: ok.reduce((s, r) => s + r.bytes, 0),
+            count: ok.length,
+            byType,
+            largest: [...ok].sort((a, b) => b.bytes - a.bytes).slice(0, 10).map(r => ({ id: r.id, bytes: r.bytes })),
+            unreachable: results.filter(r => !r.bytes).map(r => r.id)
+        };
+    }
+
+    async function storageReport(onProgress) {
+        const [worker, scan] = await Promise.all([
+            workerStats().catch(e => ({ error: e.name === 'AbortError' ? 'Worker timed out' : e.message })),
+            scanTrackFiles(onProgress)
+        ]);
+        const exact = !worker.error;
+        const report = {
+            at: Date.now(),
+            source: exact ? 'worker' : 'scan',
+            workerError: worker.error || null,
+            bytes: exact ? worker.bytes : scan.bytes,
+            objects: exact ? worker.objects : scan.count,
+            byType: exact && worker.byType ? worker.byType : scan.byType,
+            trackedBytes: scan.bytes,
+            trackedFiles: scan.count,
+            largest: scan.largest,
+            unreachable: scan.unreachable
+        };
+        lsSet(STORAGE_KEY, report);
+        return report;
+    }
+
+    const cachedStorageReport = () => lsGet(STORAGE_KEY, null);
+
+    // ==========================================
+    // LYRICS LOOKUP (LRCLIB)
+    // ==========================================
+    async function searchLyrics(trackName, artistName) {
+        const q = new URLSearchParams({ track_name: scrubTitle(trackName) });
+        if (artistName && !/unknown/i.test(artistName)) q.set('artist_name', splitArtists(artistName)[0]);
+        const res = await fetch(`${CONFIG.lyricsApi}/search?${q}`);
+        if (!res.ok) throw new Error(`Lyrics search failed (${res.status})`);
+        const list = await res.json();
+        return (Array.isArray(list) ? list : []).slice(0, 8).map(r => ({
+            id: r.id,
+            track: r.trackName,
+            artist: r.artistName,
+            album: r.albumName,
+            duration: r.duration,
+            synced: r.syncedLyrics || '',
+            plain: r.plainLyrics || ''
+        }));
+    }
+
+    async function saveLyrics(id, text) {
+        await updateTrack(id, { rawLrcText: text });
+        emit('lyrics', id);
+    }
+
     return {
         on, emit,
         // session
@@ -608,6 +739,7 @@ const Store = (() => {
         artists, artist, genres, genre, relatedArtists, artistImage,
         search,
         // admin
-        listUsers, setUploadAccess, patchMissingCovers
+        listUsers, setUploadAccess, patchMissingCovers,
+        storageReport, cachedStorageReport, searchLyrics, saveLyrics
     };
 })();
