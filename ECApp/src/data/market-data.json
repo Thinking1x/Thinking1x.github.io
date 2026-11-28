@@ -1,0 +1,1804 @@
+{
+  "generatedAt": "2026-11-28T13:51:54.776Z",
+  "notice": "Reference prices and product photos collected from retailer pages whose robots.txt allows crawling. Photos are third-party copyrighted material for development only; replace them with licensed images (manufacturer media kits / distributor assets) before going public.",
+  "pricing": {
+    "strategy": "lowest-in-stock"
+  },
+  "sources": [
+    {
+      "id": "gearvn",
+      "name": "GEARVN"
+    },
+    {
+      "id": "anphat",
+      "name": "An Phát PC",
+      "crawlDelaySeconds": 5
+    },
+    {
+      "id": "fptshop",
+      "name": "FPT Shop"
+    }
+  ],
+  "products": {
+    "akko-5075b-plus": {
+      "price": 1190000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/ban-phim-akko-5075b-plus-red-world-tour-viet-nam",
+          "title": "Bàn phím AKKO 5075B Plus Red World Tour VIET NAM",
+          "price": 1190000,
+          "inStock": true,
+          "images": [
+            "https://cdn.hstatic.net/products/200000722513/5075b_plus________________c70818daf48842eda7b720a4abfad2a7.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-ban-phim-akko-5075b-plus-red-world-tour-viet-nam-2s_a2ac69c46a6c4e8095ee0d1e0b306958.jpg",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-ban-phim-akko-5075b-plus-red-world-tour-viet-nam-3s_c72c096c247f44658f1c51cd74eb6080.jpg",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-ban-phim-akko-5075b-plus-red-world-tour-viet-nam-4s_827634cb8d69416a901a14ed4a5b7e6e.jpg",
+            "https://cdn.hstatic.net/products/200000722513/5075b_plus________________0db5f25265ce48959feda0ed67db1ceb.png",
+            "https://cdn.hstatic.net/products/200000722513/5075b_plus________________f3a78d48cc9a48d689622caade4b92f7.png",
+            "https://cdn.hstatic.net/products/200000722513/z6839023053370_19cad53f4b64ac80c96789af7106ad94_8ecc5b83e0ab46dfa689343202f97385.jpg",
+            "https://cdn.hstatic.net/products/200000722513/5075b_plus________________089447b1e7c549e0837e1cc966b341c7.png"
+          ],
+          "fetchedAt": "2026-11-28T13:33:02.853Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/akko-5075b-plus/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/5075b_plus________________c70818daf48842eda7b720a4abfad2a7.png",
+          "pageUrl": "https://gearvn.com/products/ban-phim-akko-5075b-plus-red-world-tour-viet-nam",
+          "fetchedAt": "2026-11-28T13:36:20.117Z"
+        },
+        {
+          "src": "/products/akko-5075b-plus/2.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-ban-phim-akko-5075b-plus-red-world-tour-viet-nam-2s_a2ac69c46a6c4e8095ee0d1e0b306958.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-akko-5075b-plus-red-world-tour-viet-nam",
+          "fetchedAt": "2026-11-28T13:36:21.539Z"
+        },
+        {
+          "src": "/products/akko-5075b-plus/3.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-ban-phim-akko-5075b-plus-red-world-tour-viet-nam-3s_c72c096c247f44658f1c51cd74eb6080.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-akko-5075b-plus-red-world-tour-viet-nam",
+          "fetchedAt": "2026-11-28T13:36:23.015Z"
+        },
+        {
+          "src": "/products/akko-5075b-plus/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-ban-phim-akko-5075b-plus-red-world-tour-viet-nam-4s_827634cb8d69416a901a14ed4a5b7e6e.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-akko-5075b-plus-red-world-tour-viet-nam",
+          "fetchedAt": "2026-11-28T13:36:24.632Z"
+        }
+      ]
+    },
+    "amd-ryzen-5-7500f": {
+      "price": 4299000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-7500f-3-7ghz-boost-5-0ghz-6-nhan-12-luong-38mb-am5-tray",
+          "title": "Bộ vi xử lý AMD Ryzen 5 7500F / 3.7GHz Boost 5.0GHz / 6 nhân 12 luồng / 38MB / AM5 (Tray)",
+          "price": 4790000,
+          "inStock": false,
+          "images": [
+            "https://cdn.hstatic.net/products/200000722513/gearvn-bo-vi-xu-ly-amd-ryzen-5-7500f-tray-1_3fb95c47b67a41dfa1a5b291fc008df1.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:16.477Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/cpu-amd-ryzen-5-7500f-tray-chinh-hang-kem-tan-nhiet.html",
+          "title": "CPU AMD Ryzen 5 7500F  (AMD AM5 - 6 Core - 12 Thread - Base 3.7Ghz - Turbo 5.0Ghz - Cache 38MB - No iGPU) (Tray chính hãng kèm tản nhiệt)",
+          "price": 4299000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_53849_cpu_amd_ryzen_5_7500f__2_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:35.768Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/amd-ryzen-5-7500f/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-bo-vi-xu-ly-amd-ryzen-5-7500f-tray-1_3fb95c47b67a41dfa1a5b291fc008df1.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-7500f-3-7ghz-boost-5-0ghz-6-nhan-12-luong-38mb-am5-tray",
+          "fetchedAt": "2026-11-28T13:34:56.640Z"
+        }
+      ]
+    },
+    "amd-ryzen-5-9600x": {
+      "price": 7590000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-9600x",
+          "title": "Bộ vi xử lý AMD Ryzen 5 9600X / 3.9GHz Boost 5.4GHz / 6 nhân 12 luồng / 38MB / AM5",
+          "price": 7590000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/242694160-p_ryzen5_9000x_3dpib_fl_35363295bdfc4e429a41e91e62ad0c46.png",
+            "https://product.hstatic.net/200000722513/product/242694160-r_ryzen5_9000x_3dpib_fr_03bc7e74b506452dab97a4aadbf84435.png",
+            "https://product.hstatic.net/200000722513/product/242694160-t_ryzen5_9000x_3dpib_br_c94cb371326341af8ab5b9e6bed9c148.png",
+            "https://product.hstatic.net/200000722513/product/242694160-q_ryzen5_9000x_3dpib_f_14b46750918f4fd7869082e3aa2ecd05.png",
+            "https://product.hstatic.net/200000722513/product/242694160-s_ryzen5_9000x_3dpib_b_e48c82fcb67c4ed8a09f7a54535e3f3a.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:13.018Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/cpu-amd-ryzen-5-9600x-amd-am5-6-core-12-thread-base-3.9ghz-turbo-5.4ghz-cache-38mb.html",
+          "title": "CPU AMD Ryzen 5 9600X (AMD AM5 - 6 Core - 12 Thread - Base 3.9Ghz - Turbo 5.4Ghz - Cache 38MB)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_49675_cpu_amd_ryzen_5_9600x.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:30.388Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/amd-ryzen-5-9600x/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242694160-p_ryzen5_9000x_3dpib_fl_35363295bdfc4e429a41e91e62ad0c46.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-9600x",
+          "fetchedAt": "2026-11-28T13:34:49.807Z"
+        },
+        {
+          "src": "/products/amd-ryzen-5-9600x/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242694160-r_ryzen5_9000x_3dpib_fr_03bc7e74b506452dab97a4aadbf84435.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-9600x",
+          "fetchedAt": "2026-11-28T13:34:51.396Z"
+        },
+        {
+          "src": "/products/amd-ryzen-5-9600x/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242694160-t_ryzen5_9000x_3dpib_br_c94cb371326341af8ab5b9e6bed9c148.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-9600x",
+          "fetchedAt": "2026-11-28T13:34:53.003Z"
+        },
+        {
+          "src": "/products/amd-ryzen-5-9600x/4.png",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242694160-q_ryzen5_9000x_3dpib_f_14b46750918f4fd7869082e3aa2ecd05.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-5-9600x",
+          "fetchedAt": "2026-11-28T13:34:56.383Z"
+        }
+      ]
+    },
+    "amd-ryzen-7-9800x3d": {
+      "price": 13899000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-7-9800x3d",
+          "title": "Bộ vi xử lý AMD Ryzen 7 9800X3D / 4.7GHz Boost 5.2GHz / 8 nhân 16 luồng / 104MB / AM5",
+          "price": 11690000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/242872903-d_ryzen_7_9800x3d_3dpib_fl_2b5b9679b1b14fd2a89511a1dfd4511b.png",
+            "https://product.hstatic.net/200000722513/product/242872903-e_ryzen_7_9800x3d_3dpib_f_7252995ffaab49a99cf34b85b2874674.png",
+            "https://product.hstatic.net/200000722513/product/242872903-f_ryzen_7_9800x3d_3dpib_fr_91df39d341ab49d5bed383a80579a5ab.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:10.174Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/cpu-amd-ryzen-7-9800x3d.html",
+          "title": "CPU AMD Ryzen 7 9800X3D  (AMD AM5 - 8 Core - 16 Thread - Base 4.7Ghz - Turbo 5.2Ghz - Cache 104MB)",
+          "price": 13899000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_50609_cpu_amd_ryzen_7_9800x3d.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:25.346Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/amd-ryzen-7-9800x3d/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242872903-d_ryzen_7_9800x3d_3dpib_fl_2b5b9679b1b14fd2a89511a1dfd4511b.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-7-9800x3d",
+          "fetchedAt": "2026-11-28T13:34:45.377Z"
+        },
+        {
+          "src": "/products/amd-ryzen-7-9800x3d/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242872903-e_ryzen_7_9800x3d_3dpib_f_7252995ffaab49a99cf34b85b2874674.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-7-9800x3d",
+          "fetchedAt": "2026-11-28T13:34:46.733Z"
+        },
+        {
+          "src": "/products/amd-ryzen-7-9800x3d/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/242872903-f_ryzen_7_9800x3d_3dpib_fr_91df39d341ab49d5bed383a80579a5ab.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-amd-ryzen-7-9800x3d",
+          "fetchedAt": "2026-11-28T13:34:48.352Z"
+        }
+      ]
+    },
+    "asus-prime-geforce-rtx-5070-oc-12gb": {
+      "price": 31699000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vga-asus-prime-rtx-5070-12gb-gddr7-oc-edition-prime-rtx5070-o12g.html",
+          "title": "VGA ASUS PRIME RTX 5070 12GB GDDR7 OC Edition (PRIME-RTX5070-O12G)",
+          "price": 31699000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_51490_vga_asus_prime_rtx_5070_12gb_gddr7_oc_edition__2_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:05.413Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-prime-geforce-rtx-5070-oc-12gb/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_51490_vga_asus_prime_rtx_5070_12gb_gddr7_oc_edition__2_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/vga-asus-prime-rtx-5070-12gb-gddr7-oc-edition-prime-rtx5070-o12g.html",
+          "fetchedAt": "2026-11-28T13:35:11.097Z"
+        }
+      ]
+    },
+    "asus-rog-strix-g16-g614jv": {
+      "price": null,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/laptop-asus-rog-strix-g16-g614jv-n4369w.html",
+          "title": "Laptop ASUS ROG Strix G16 G614JV-N4369W (Intel Core i7-13650HX | RTX 4060 | 16 inch WUXGA | 16GB | 1TB | Win 11 | Xám)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_50931_laptop_asus_rog_strix_g16_g614jv_n4369w__1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:20.698Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-rog-strix-g16-g614jv/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_50931_laptop_asus_rog_strix_g16_g614jv_n4369w__1_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/laptop-asus-rog-strix-g16-g614jv-n4369w.html",
+          "fetchedAt": "2026-11-28T13:34:42.219Z"
+        }
+      ]
+    },
+    "asus-rog-strix-z890-e-gaming-wifi": {
+      "price": 14999000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-mach-chu-asus-rog-strix-z890-e-gaming-wifi-ddr5",
+          "title": "Bo mạch chủ ASUS ROG Strix Z890-E GAMING WIFI (DDR5)",
+          "price": 15790000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-01_13f2ec4b1afe43d2bd763fc5bc31bada.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-02_f3db0628f5a9456c9127feb6b8cbb600.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-03_b51a25507d4e4b9291522ba650837059.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-04_977babc4b5b940d491dcb985ecc16ab4.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-05_6ddeef78ca574188bf6921eb0a3f8850.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-06_62a4fc9128e84a0e88b39fb88460bcfc.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-07_d8687737e9e445ac843cab696c6879e1.jpg",
+            "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-08_b6bbce255c1c40948fe5a9680e7f8182.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:41.604Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/mainboard-asus-rog-strix-z890-e-gaming-wifi-ddr5.html",
+          "title": "Mainboard Asus ROG STRIX Z890-E GAMING WIFI DDR5 (Thunderbolt 4+Bluetooth)",
+          "price": 14999000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_50383_rog_strix_z890_e_gaming_wifi_01.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:25.463Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-rog-strix-z890-e-gaming-wifi/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-01_13f2ec4b1afe43d2bd763fc5bc31bada.jpg",
+          "pageUrl": "https://gearvn.com/products/bo-mach-chu-asus-rog-strix-z890-e-gaming-wifi-ddr5",
+          "fetchedAt": "2026-11-28T13:35:33.642Z"
+        },
+        {
+          "src": "/products/asus-rog-strix-z890-e-gaming-wifi/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-02_f3db0628f5a9456c9127feb6b8cbb600.jpg",
+          "pageUrl": "https://gearvn.com/products/bo-mach-chu-asus-rog-strix-z890-e-gaming-wifi-ddr5",
+          "fetchedAt": "2026-11-28T13:35:34.902Z"
+        },
+        {
+          "src": "/products/asus-rog-strix-z890-e-gaming-wifi/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-03_b51a25507d4e4b9291522ba650837059.jpg",
+          "pageUrl": "https://gearvn.com/products/bo-mach-chu-asus-rog-strix-z890-e-gaming-wifi-ddr5",
+          "fetchedAt": "2026-11-28T13:35:36.359Z"
+        },
+        {
+          "src": "/products/asus-rog-strix-z890-e-gaming-wifi/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/rog-strix-z890-e-gaming-wifi-04_977babc4b5b940d491dcb985ecc16ab4.jpg",
+          "pageUrl": "https://gearvn.com/products/bo-mach-chu-asus-rog-strix-z890-e-gaming-wifi-ddr5",
+          "fetchedAt": "2026-11-28T13:35:37.922Z"
+        }
+      ]
+    },
+    "asus-tuf-gaming-a15-fa507nv": {
+      "price": null,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/laptop-asus-tuf-gaming-a15-fa507nv-lp061w.html",
+          "title": "Laptop ASUS TUF Gaming A15 FA507NV-LP061W (Ryzen 7-7735HS | RTX 4060 8GB |16GB | 1TB |  15.6 inch FHD | Win 11 | Xám)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_47704_laptop_asus_tuf_gaming_a15_fa507nv_lp061w___1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:10.879Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-tuf-gaming-a15-fa507nv/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_47704_laptop_asus_tuf_gaming_a15_fa507nv_lp061w___1_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/laptop-asus-tuf-gaming-a15-fa507nv-lp061w.html",
+          "fetchedAt": "2026-11-28T13:34:31.990Z"
+        }
+      ]
+    },
+    "asus-tuf-gaming-b650-plus-wifi": {
+      "price": 7499000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/asus-tuf-gaming-b650-plus-wifi",
+          "title": "Bo Mạch Chủ ASUS TUF GAMING B650-PLUS WIFI (DDR5)",
+          "price": 7290000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-01_a9f9e1e8aee54cafb13a1de3dc3bfadf_b95911527b4c4d38a71af06317d3cda9.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-02_539b2188957e4a6f9eb328927bc1a67f_90f313de24a84b9c8603e68b4bf27c38.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-03_7e8bdbbe64384deb9f0b48ef5a0e1481_f7c6e3dc4de544bb96ff87315945c2b0.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-04_651207f3917244e1bf3a2c9056199b62_6499b5aaca634d19b5728bf53d6c10f2.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-05_6aadc356edf948069616c5edb3bef659_d8a1ae779c3d44f48eaab49f3ca5bd7c.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-06_92b8194c47964e9396cabc78db8c442a_e3c4a4f6184746cd9553ef1d488c02de.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-07_412d1cbb1a0347a6b6a829039235b138_0fb5189c195a425280414e20bfb87828.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-11_8f6d839e0f8f469abf510b8de31f7c67_dc1164ab51d34a2b8a6080036ed18cf3.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-08_4a2ac4658d6545eb84444710e423ed06_155b7957cac7450183c912342bd2d729.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-09_afe694b4cca843b38a225e2a6f4df927_949ef5755fe94994ba8ffefa9992addd.jpg",
+            "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-10_ba5c3c41cf0f4855a0caadd2d7d7aba6_1e6cd9fa08234613aab37c7b651ce397.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:35.621Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/mainboard-asus-tuf-gaming-b650-plus-wifi-ddr5.html",
+          "title": "Mainboard Asus TUF GAMING B650-PLUS WIFI DDR5",
+          "price": 7499000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_43503_mainboard_asus_tuf_gaming_b650_plus_wifi_ddr5_anphat88.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:20.448Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-tuf-gaming-b650-plus-wifi/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-01_a9f9e1e8aee54cafb13a1de3dc3bfadf_b95911527b4c4d38a71af06317d3cda9.jpg",
+          "pageUrl": "https://gearvn.com/products/asus-tuf-gaming-b650-plus-wifi",
+          "fetchedAt": "2026-11-28T13:35:21.578Z"
+        },
+        {
+          "src": "/products/asus-tuf-gaming-b650-plus-wifi/2.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-02_539b2188957e4a6f9eb328927bc1a67f_90f313de24a84b9c8603e68b4bf27c38.jpg",
+          "pageUrl": "https://gearvn.com/products/asus-tuf-gaming-b650-plus-wifi",
+          "fetchedAt": "2026-11-28T13:35:23.574Z"
+        },
+        {
+          "src": "/products/asus-tuf-gaming-b650-plus-wifi/3.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-03_7e8bdbbe64384deb9f0b48ef5a0e1481_f7c6e3dc4de544bb96ff87315945c2b0.jpg",
+          "pageUrl": "https://gearvn.com/products/asus-tuf-gaming-b650-plus-wifi",
+          "fetchedAt": "2026-11-28T13:35:25.294Z"
+        },
+        {
+          "src": "/products/asus-tuf-gaming-b650-plus-wifi/4.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tuf-gaming-b650-plus-wifi-04_651207f3917244e1bf3a2c9056199b62_6499b5aaca634d19b5728bf53d6c10f2.jpg",
+          "pageUrl": "https://gearvn.com/products/asus-tuf-gaming-b650-plus-wifi",
+          "fetchedAt": "2026-11-28T13:35:26.104Z"
+        }
+      ]
+    },
+    "asus-tuf-gaming-geforce-rtx-5070-ti-oc-16gb": {
+      "price": 46899000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vga-asus-tuf-gaming-rtx-5070-ti-16gb-gddr7-oc.html",
+          "title": "VGA Asus TUF Gaming RTX 5070 Ti 16GB GDDR7 OC",
+          "price": 46899000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_51122_vga_asus_tuf_gaming_rtx_5070_ti_16gb_gddr7_oc.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:10.560Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-tuf-gaming-geforce-rtx-5070-ti-oc-16gb/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_51122_vga_asus_tuf_gaming_rtx_5070_ti_16gb_gddr7_oc.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/vga-asus-tuf-gaming-rtx-5070-ti-16gb-gddr7-oc.html",
+          "fetchedAt": "2026-11-28T13:35:16.120Z"
+        }
+      ]
+    },
+    "asus-tuf-gaming-vg249q3a": {
+      "price": null,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/man-hinh-gaming-asus-tuf-gaming-vg249q3a.html",
+          "title": "Màn Hình Gaming ASUS TUF VG249Q3A (23.8 inch - FHD - Fast IPS - 180Hz - 1ms - ELMBSync - GSync - FreeSync)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_45801_tuf_gaming_vg249q3a_01.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:38:10.026Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/asus-tuf-gaming-vg249q3a/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_45801_tuf_gaming_vg249q3a_01.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/man-hinh-gaming-asus-tuf-gaming-vg249q3a.html",
+          "fetchedAt": "2026-11-28T13:38:10.500Z"
+        }
+      ]
+    },
+    "corsair-rm850x-2024": {
+      "price": 3599000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/850w-gold-modular-corsair-rm850x-80-plus-gold",
+          "title": "Nguồn máy tính Corsair RM850x V2 - 80 Plus Gold - Full Modular (CP-9020200-NA)",
+          "price": 3890000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/9325_67b2dd4e5b73932fd2ee660f1435fbec_3a65f5f238474ef2877b8032b5940dfd_cc925440dd3e4b14aeee50d66a52c670.jpg",
+            "https://product.hstatic.net/200000722513/product/6797_0b3ddbd8dd7677cd78896c983eceb00b_f3918a162c3c4df28c1b3de28c3542a0_cd34c2222ce442a3a0e43fb00513e871.jpg",
+            "https://product.hstatic.net/200000722513/product/4137_e29a73a5c6d7ae8c6315c3ebba43785a_83b04aa9c4684131ada55b9f845fba22_593ee3c074d742558dc4fde179e33701.jpg",
+            "https://product.hstatic.net/200000722513/product/2412_9043069078d3ae30eaa294cdc56b87f8_2102730f972e469b820a76f120962e64_98b657e9a007469db756edcbada18c6f.jpg",
+            "https://product.hstatic.net/200000722513/product/0472_3ce92a7a3a4a4730886e2bf06e504650_120a73adc82c454e80f1bb969300dc58_b4d747ef24ce43eeb30e0dfc7bbde3d7.jpg",
+            "https://product.hstatic.net/200000722513/product/8907_e4e6343da4cfca4a5c59bd3a6ab9dbc5_9a4863d184c24079a4f438257345d4f0_3d2de9b1d30c46dc8b24eaf13498d3ca.jpg",
+            "https://product.hstatic.net/200000722513/product/5990_96f6be2c9d6213d152e8c1a47bc4e778_9ad12cc8998a465b89e05b3b4e6d4290_d463ee6a2bba47d7982601483a198bb9.jpg",
+            "https://product.hstatic.net/200000722513/product/5986_f7529b365e54cb255176e7f9abd5404f_e8a96503b14948f6b120889ddf5ecee3_94fb400c319f4dcab280a00f62c1da8c.jpg",
+            "https://product.hstatic.net/200000722513/product/9851_294d31bae6be3568422865ba4d9ed89a_39fd215d7d0b4cb199c10cd85df86129_06a70456f81f4864b03c9595caa64867.jpg",
+            "https://product.hstatic.net/200000722513/product/8055_667fe1211d677fd8b13134dc2e7a83c0_51f0f6bc942740458d8c211c4e22b53b_e6c7276418bf4abdaa19811e14c5f965.jpg",
+            "https://product.hstatic.net/200000722513/product/3753_741bff5c8c7c71c6cdd991bd9681d055_d607992d5f1f4dec834a47505eb11ee6_5832d1395ce347b6b01cd350d06f9dbc.jpg",
+            "https://product.hstatic.net/200000722513/product/5783_f5f7aa450dc8e909095ee46e34a170e9_2aa6cae1e60844c6bde8c31ed96e6174_1ecf0ec6d6d64cedb9dca9f33c3c61f9.jpg",
+            "https://product.hstatic.net/200000722513/product/2516_271d3604331fabaef59195e458a51148_b2455b968f1448c89a25e06f74eb85bd_bd088a9f3a654626a929fcf6b515f1fc.jpg",
+            "https://product.hstatic.net/200000722513/product/5907_f3297a99a01a8caf42724a7c16eb4e8b_becefbe2a7d34dbdbc5106da5086f744_6a1285cc077448ba9435fc59920037c3.jpg",
+            "https://product.hstatic.net/200000722513/product/6480_8e2fdf171cdf9aa144e13f7ed49869b3_6b234cdc151148e692ff0b8cb6047762_b47505016fb44b6db40ac5a8a0217fce.jpg",
+            "https://product.hstatic.net/200000722513/product/1818_cbceb241982c0e60b7bc0de3e3014e87_c7da3f29779f4d31b4d93e8091eafd20_9671e08b429047209c9bba9f2c99d2f8.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:53.724Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/nguon-may-tinh-corsair-rm850x-850w-atx-3.1-pcie-5.1-80-plus-gold-full-modul-cp-9020270-na.html",
+          "title": "Nguồn máy tính Corsair RM850x - 850w (ATX 3.1, PCIe 5.1, 80 Plus Gold) Full Modul CP-9020270-NA",
+          "price": 3599000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_49780_hugotech_cp_9020270_na122_600x600.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:35.358Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/corsair-rm850x-2024/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/9325_67b2dd4e5b73932fd2ee660f1435fbec_3a65f5f238474ef2877b8032b5940dfd_cc925440dd3e4b14aeee50d66a52c670.jpg",
+          "pageUrl": "https://gearvn.com/products/850w-gold-modular-corsair-rm850x-80-plus-gold",
+          "fetchedAt": "2026-11-28T13:35:51.707Z"
+        },
+        {
+          "src": "/products/corsair-rm850x-2024/2.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/6797_0b3ddbd8dd7677cd78896c983eceb00b_f3918a162c3c4df28c1b3de28c3542a0_cd34c2222ce442a3a0e43fb00513e871.jpg",
+          "pageUrl": "https://gearvn.com/products/850w-gold-modular-corsair-rm850x-80-plus-gold",
+          "fetchedAt": "2026-11-28T13:35:54.149Z"
+        },
+        {
+          "src": "/products/corsair-rm850x-2024/3.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/4137_e29a73a5c6d7ae8c6315c3ebba43785a_83b04aa9c4684131ada55b9f845fba22_593ee3c074d742558dc4fde179e33701.jpg",
+          "pageUrl": "https://gearvn.com/products/850w-gold-modular-corsair-rm850x-80-plus-gold",
+          "fetchedAt": "2026-11-28T13:35:55.416Z"
+        },
+        {
+          "src": "/products/corsair-rm850x-2024/4.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/2412_9043069078d3ae30eaa294cdc56b87f8_2102730f972e469b820a76f120962e64_98b657e9a007469db756edcbada18c6f.jpg",
+          "pageUrl": "https://gearvn.com/products/850w-gold-modular-corsair-rm850x-80-plus-gold",
+          "fetchedAt": "2026-11-28T13:35:56.444Z"
+        }
+      ]
+    },
+    "corsair-vengeance-rgb-ddr5-64gb-6000": {
+      "price": 31390000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/ram-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40",
+          "title": "Ram Corsair Vengeance RGB 64GB (2x32GB) 6000MHz DDR5 (CMH64GX5M2D6000C40)",
+          "price": 31390000,
+          "inStock": false,
+          "images": [
+            "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-1_e3ed0e7405ef4255b7dc632d1df95c97.jpg",
+            "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-4_59c0bb408e074776b9abc3f598149a82.jpg",
+            "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-3_d593f3275a534f3e91e5c82d629f7e87.jpg",
+            "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-2_3a9c95ee402c4368b1a237a84a484371.jpg",
+            "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-5_67fda3512c4f41e193b1ac00869b3eaa.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:49:49.628Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/corsair-vengeance-rgb-ddr5-64gb-6000/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-1_e3ed0e7405ef4255b7dc632d1df95c97.jpg",
+          "pageUrl": "https://gearvn.com/products/ram-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40",
+          "fetchedAt": "2026-11-28T13:49:55.357Z"
+        },
+        {
+          "src": "/products/corsair-vengeance-rgb-ddr5-64gb-6000/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-4_59c0bb408e074776b9abc3f598149a82.jpg",
+          "pageUrl": "https://gearvn.com/products/ram-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40",
+          "fetchedAt": "2026-11-28T13:49:56.801Z"
+        },
+        {
+          "src": "/products/corsair-vengeance-rgb-ddr5-64gb-6000/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-3_d593f3275a534f3e91e5c82d629f7e87.jpg",
+          "pageUrl": "https://gearvn.com/products/ram-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40",
+          "fetchedAt": "2026-11-28T13:49:58.366Z"
+        },
+        {
+          "src": "/products/corsair-vengeance-rgb-ddr5-64gb-6000/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/am-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40-2_3a9c95ee402c4368b1a237a84a484371.jpg",
+          "pageUrl": "https://gearvn.com/products/ram-corsair-vengeance-rgb-64gb-2x32gb-6000mhz-ddr5-cmh64gx5m2d6000c40",
+          "fetchedAt": "2026-11-28T13:49:59.919Z"
+        }
+      ]
+    },
+    "deepcool-ak620": {
+      "price": 1689000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/tan-nhiet-khi-cpu-deepcool-ak620.html",
+          "title": "Tản nhiệt khí CPU Deepcool AK620",
+          "price": 1689000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_41658_t___n_nhi___t_kh___cpu_deepcool_ak620__2_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:55.507Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/deepcool-ak620/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_41658_t___n_nhi___t_kh___cpu_deepcool_ak620__2_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/tan-nhiet-khi-cpu-deepcool-ak620.html",
+          "fetchedAt": "2026-11-28T13:36:14.559Z"
+        }
+      ]
+    },
+    "gigabyte-b760m-aorus-elite-ax": {
+      "price": 4390000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/gigabyte-b760m-aorus-elite-ax-ddr5",
+          "title": "Bo mạch chủ GIGABYTE B760M AORUS ELITE AX DDR5",
+          "price": 4390000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/4749_ef3dd2d79c9ed423d7edee36be675b95_941bb3ed7be44df184c667a832cedaba_ba770766a85f432685e74cdb4500e590.jpg",
+            "https://product.hstatic.net/200000722513/product/1136_eeb803e53c6c861a0441f30262fc1e68_c1b0348a8f30498584e95085ecbc116f_763d52deaf1b487086f725595c8bf900.jpg",
+            "https://product.hstatic.net/200000722513/product/4979_dfcaf821af93e641fe61157b99d018e9_f9aff9b5f000402caa395d20d28f31af_2143bab13cec41dbbe307704940bccc6.jpg",
+            "https://product.hstatic.net/200000722513/product/9003_949d02d3e1ed7ed9cb4138f501ec36cb_8da5545023c749d28bf7eb1946941f7a_b559e8a3284f4db0b6b659dfbd606fb2.jpg",
+            "https://product.hstatic.net/200000722513/product/4916_aaf2c3177cdcbbde12496801a633ca14_bace375046584cf79169a461c6a90c67_72f616b52f2245519e13429a18c94469.jpg",
+            "https://product.hstatic.net/200000722513/product/5042_9d071404ea1ce0847afa09ac1a4a21f5_bf4fb33fe79e448494b99619efeba8d2_cc48b6388df540abb97e2bdc1e67d4a1.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:38.533Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/gigabyte-b760m-aorus-elite-ax/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/4749_ef3dd2d79c9ed423d7edee36be675b95_941bb3ed7be44df184c667a832cedaba_ba770766a85f432685e74cdb4500e590.jpg",
+          "pageUrl": "https://gearvn.com/products/gigabyte-b760m-aorus-elite-ax-ddr5",
+          "fetchedAt": "2026-11-28T13:35:27.333Z"
+        },
+        {
+          "src": "/products/gigabyte-b760m-aorus-elite-ax/2.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1136_eeb803e53c6c861a0441f30262fc1e68_c1b0348a8f30498584e95085ecbc116f_763d52deaf1b487086f725595c8bf900.jpg",
+          "pageUrl": "https://gearvn.com/products/gigabyte-b760m-aorus-elite-ax-ddr5",
+          "fetchedAt": "2026-11-28T13:35:29.196Z"
+        },
+        {
+          "src": "/products/gigabyte-b760m-aorus-elite-ax/3.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/4979_dfcaf821af93e641fe61157b99d018e9_f9aff9b5f000402caa395d20d28f31af_2143bab13cec41dbbe307704940bccc6.jpg",
+          "pageUrl": "https://gearvn.com/products/gigabyte-b760m-aorus-elite-ax-ddr5",
+          "fetchedAt": "2026-11-28T13:35:30.613Z"
+        },
+        {
+          "src": "/products/gigabyte-b760m-aorus-elite-ax/4.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/9003_949d02d3e1ed7ed9cb4138f501ec36cb_8da5545023c749d28bf7eb1946941f7a_b559e8a3284f4db0b6b659dfbd606fb2.jpg",
+          "pageUrl": "https://gearvn.com/products/gigabyte-b760m-aorus-elite-ax-ddr5",
+          "fetchedAt": "2026-11-28T13:35:32.370Z"
+        }
+      ]
+    },
+    "gigabyte-geforce-rtx-5060-ti-windforce-oc-16g": {
+      "price": 24689000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-oc-16gb",
+          "title": "Card màn hình Gigabyte GeForce RTX 5060 Ti Windforce OC 16GB",
+          "price": 14690000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd_candb_4380581e68de4b2e9d614b7d13abc459.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-01_5c9dd08fb63d4219b3e1a46d37337175.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-02_d58f305353f24708a213626297e52de0.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-03_c9e3070d5a564aaca4d6fa67db02fea9.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-04_ec9c4953048e40b1b55d1a517b9cd541.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-05_a34a84c37cdb42a8bb2b0daf99d112d0.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-06_6a8d2bbec0e2473eb820ab3fca3d48c1.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-07_69e870cc241948788443a9cda1b31636.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-08_6e48923516cd4f16b6c7e38abebc98e0.png",
+            "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-09_0cd0c54127454fc19a14e30da32f55dd.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:32.417Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vga-gigabyte-rtx-5060-ti-windforce-oc-16gb-gddr7-n506twf2oc-16gd.html",
+          "title": "VGA Gigabyte RTX 5060 Ti Windforce OC 16GB GDDR7 (N506TWF2OC-16GD)",
+          "price": 24689000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_51983_vga_gigabyte_rtx_5060_ti_windforce_oc___1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:00.714Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/gigabyte-geforce-rtx-5060-ti-windforce-oc-16g/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd_candb_4380581e68de4b2e9d614b7d13abc459.png",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-oc-16gb",
+          "fetchedAt": "2026-11-28T13:35:07.280Z"
+        },
+        {
+          "src": "/products/gigabyte-geforce-rtx-5060-ti-windforce-oc-16g/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-01_5c9dd08fb63d4219b3e1a46d37337175.png",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-oc-16gb",
+          "fetchedAt": "2026-11-28T13:35:08.026Z"
+        },
+        {
+          "src": "/products/gigabyte-geforce-rtx-5060-ti-windforce-oc-16g/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-02_d58f305353f24708a213626297e52de0.png",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-oc-16gb",
+          "fetchedAt": "2026-11-28T13:35:09.302Z"
+        },
+        {
+          "src": "/products/gigabyte-geforce-rtx-5060-ti-windforce-oc-16g/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n506twf2oc-16gd-03_c9e3070d5a564aaca4d6fa67db02fea9.png",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-gigabyte-geforce-rtx-5060-ti-windforce-oc-16gb",
+          "fetchedAt": "2026-11-28T13:35:10.849Z"
+        }
+      ]
+    },
+    "gskill-trident-z5-rgb-ddr5-32gb-6000": {
+      "price": 14999000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/ram-gskill-trident-z5-rgb-32gb-2x16gb-ddr5-6000mhz-black-f5-6000j3636f16gx2-tz5rk.html",
+          "title": "Ram Gskill Trident Z5 RGB 32GB (2x16GB) DDR5 6000Mhz Black (F5-6000J3636F16GX2-TZ5RK)",
+          "price": 14999000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_50778_ram_gskill_trident_z5_rgb_32gb___2_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:50:29.075Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/gskill-trident-z5-rgb-ddr5-32gb-6000/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_50778_ram_gskill_trident_z5_rgb_32gb___2_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/ram-gskill-trident-z5-rgb-32gb-2x16gb-ddr5-6000mhz-black-f5-6000j3636f16gx2-tz5rk.html",
+          "fetchedAt": "2026-11-28T13:50:34.561Z"
+        }
+      ]
+    },
+    "hyperx-cloud-iii": {
+      "price": 1989000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/tai-nghe-hp-hyperx-cloud-iii-red",
+          "title": "Tai nghe HP HyperX Cloud III Red",
+          "price": 2290000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/hinh-1_3b11da8a826f404f886613107278b85e_a86a5f556b154780a4c98035f4e22a68.gif",
+            "https://product.hstatic.net/200000722513/product/hinh-1-white_6b01ca2fb6824a8ebc6e72d1846ffc82_f5b8bcfd22084d7fadd32a777abb04a3.gif",
+            "https://product.hstatic.net/200000722513/product/hinh-3_6abf8821a16942c2b5f078e03f2418f4_47d5ef615d43479aa5257310699acdaf.gif",
+            "https://product.hstatic.net/200000722513/product/hinh-3-white_0fa9049249d547468ed7350a878e2819_876311f021bc4cb893e225d8d06d2c57.gif",
+            "https://product.hstatic.net/200000722513/product/hinh-2-white_d881d2373549447fa1d0c2bb972148e4_d09b5db392ce499995ace96ee0dc36c7.gif",
+            "https://product.hstatic.net/200000722513/product/post-01_0df7385e19e345709cbf6f68a261cfb8.jpg",
+            "https://product.hstatic.net/200000722513/product/post-07_e14ed32cb0614195bfd8cffb4994534a.jpg",
+            "https://product.hstatic.net/200000722513/product/post-08_9bfff38506c94e92a683b095f78d87e6.jpg",
+            "https://product.hstatic.net/200000722513/product/post-17_011ae25bcb074fe29148cb77695db149.jpg",
+            "https://product.hstatic.net/200000722513/product/post-18_461a509c4afd4cf4b538ec1b662af906.jpg",
+            "https://product.hstatic.net/200000722513/product/post-20_c1e5797afb914e17aa9fd2c79d0da5b5.jpg",
+            "https://product.hstatic.net/200000722513/product/post-21_5ee5670dee0345fcb0feb4b1d27a3917.jpg",
+            "https://product.hstatic.net/200000722513/product/post-22_425c1c7a64134ca7a6584b2fe565329f.jpg",
+            "https://product.hstatic.net/200000722513/product/post-23_b67969e547724f92b61427fbc7c57675.jpg",
+            "https://product.hstatic.net/200000722513/product/post-24_396a5da2b7424c89b8be87cf8eff19d5.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:18.129Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/tai-nghe-hyperx-cloud-iii-red.html",
+          "title": "Tai nghe HyperX Cloud III Red",
+          "price": 1989000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_45402_hyperx_cloud_iii_red__1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:34:25.561Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/hyperx-cloud-iii/1.gif",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hinh-1_3b11da8a826f404f886613107278b85e_a86a5f556b154780a4c98035f4e22a68.gif",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-hp-hyperx-cloud-iii-red",
+          "fetchedAt": "2026-11-28T13:36:44.726Z"
+        },
+        {
+          "src": "/products/hyperx-cloud-iii/2.gif",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hinh-1-white_6b01ca2fb6824a8ebc6e72d1846ffc82_f5b8bcfd22084d7fadd32a777abb04a3.gif",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-hp-hyperx-cloud-iii-red",
+          "fetchedAt": "2026-11-28T13:36:46.451Z"
+        },
+        {
+          "src": "/products/hyperx-cloud-iii/3.gif",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hinh-3_6abf8821a16942c2b5f078e03f2418f4_47d5ef615d43479aa5257310699acdaf.gif",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-hp-hyperx-cloud-iii-red",
+          "fetchedAt": "2026-11-28T13:36:48.107Z"
+        },
+        {
+          "src": "/products/hyperx-cloud-iii/4.gif",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hinh-3-white_0fa9049249d547468ed7350a878e2819_876311f021bc4cb893e225d8d06d2c57.gif",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-hp-hyperx-cloud-iii-red",
+          "fetchedAt": "2026-11-28T13:36:49.327Z"
+        }
+      ]
+    },
+    "intel-core-i5-14400f": {
+      "price": 4490000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-i5-14400f",
+          "title": "Bộ vi xử lý Intel Core i5 14400F / Turbo up to 4.7GHz / 10 Nhân 16 Luồng / 20MB / LGA 1700",
+          "price": 4490000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/n22561-001-i5f-_univ_2e1135c9919d46ce97e95d2e19cb74f3.png",
+            "https://product.hstatic.net/200000722513/product/core-i5-rgb-3000_5ec0963579ae4ee3a276f539cc719504.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:26.439Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/cpu-intel-core-i5-14400f-intel-lga1700-10-core-16-thread-base-2.5ghz-turbo-4.7ghz-cache-20mb.html",
+          "title": "CPU Intel Core i5 14400F (Intel LGA1700 - 10 Core - 16 Thread - Base 2.5Ghz - Turbo 4.7Ghz - Cache 20MB)",
+          "price": 5299000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_47506_"
+          ],
+          "fetchedAt": "2026-11-28T13:32:50.805Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/intel-core-i5-14400f/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n22561-001-i5f-_univ_2e1135c9919d46ce97e95d2e19cb74f3.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-i5-14400f",
+          "fetchedAt": "2026-11-28T13:34:59.750Z"
+        },
+        {
+          "src": "/products/intel-core-i5-14400f/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/core-i5-rgb-3000_5ec0963579ae4ee3a276f539cc719504.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-i5-14400f",
+          "fetchedAt": "2026-11-28T13:35:01.373Z"
+        }
+      ]
+    },
+    "intel-core-ultra-5-245k": {
+      "price": 6399000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-ultra-5-245k",
+          "title": "Bộ vi xử lý Intel Core Ultra 5 245K / Turbo up to 5.2GHz / 14 Nhân 14 Luồng / 24MB / LGA 1851",
+          "price": 6690000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/n43480-001-arl-5k-univ_26e6a0a4e9864d60a05b322f56ac0102.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:23.295Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/cpu-intel-core-ultra-5-245k.html",
+          "title": "CPU Intel Core Ultra 5 245K (Intel LGA1851 - 14 Core - 14 Thread - Base 3.6Ghz - Turbo 5.2Ghz - Cache 24MB)",
+          "price": 6399000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_50434_cpu_intel_core_ultra_5_245k.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:45.579Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/intel-core-ultra-5-245k/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n43480-001-arl-5k-univ_26e6a0a4e9864d60a05b322f56ac0102.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-ultra-5-245k",
+          "fetchedAt": "2026-11-28T13:34:58.280Z"
+        }
+      ]
+    },
+    "intel-core-ultra-7-265k": {
+      "price": 9399000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-ultra-7-265k",
+          "title": "Bộ vi xử lý Intel Core Ultra 7 265K / Turbo up to 5.5GHz / 20 Nhân 20 Luồng / 30MB / LGA 1851",
+          "price": 10490000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/n43449-001-arl-7k-univ_4a4d7889cc5546f1912e6ab4ba40265e.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:19.464Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/cpu-intel-core-ultra-7-265k-intel-lga1851-20-core-20-thread-base-3.3ghz-turbo-5.5ghz-cache-30mb.html",
+          "title": "CPU Intel Core Ultra 7 265K (Intel LGA1851 - 20 Core - 20 Thread - Base 3.3Ghz - Turbo 5.5Ghz - Cache 30MB)",
+          "price": 9399000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_50432_cpu_intel_core_ultra_7_265kf.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:40.101Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/intel-core-ultra-7-265k/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/n43449-001-arl-7k-univ_4a4d7889cc5546f1912e6ab4ba40265e.png",
+          "pageUrl": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-ultra-7-265k",
+          "fetchedAt": "2026-11-28T13:34:56.727Z"
+        }
+      ]
+    },
+    "iphone-16-128gb": {
+      "price": 23990000,
+      "offers": [
+        {
+          "source": "fptshop",
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-16",
+          "title": "iPhone 16",
+          "price": 23990000,
+          "inStock": true,
+          "images": [
+            "https://cdn2.fptshop.com.vn/unsafe/iphone_16_white_9eac5c03e3.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:11.423Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/iphone-16-128gb/1.png",
+          "source": "fptshop",
+          "sourceUrl": "https://cdn2.fptshop.com.vn/unsafe/iphone_16_white_9eac5c03e3.png",
+          "pageUrl": "https://fptshop.com.vn/dien-thoai/iphone-16",
+          "fetchedAt": "2026-11-28T13:34:44.202Z"
+        }
+      ]
+    },
+    "kingston-fury-beast-ddr5-32gb-6000": {
+      "price": 21990000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/ram-kingston-fury-beast-32gb-2x16gb-ddr5-6000mhz-kf560c36bbe2k2-32wp-amd-expo-intel-xmp.html",
+          "title": "RAM Kingston FURY Beast 32GB (2x16GB) DDR5 6000Mhz (KF560C36BBE2K2-32WP) (AMD EXPO+INTEL XMP)",
+          "price": 21990000,
+          "inStock": true,
+          "images": [],
+          "fetchedAt": "2026-11-28T13:51:49.735Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/ram-kingston-fury-beast-32gb-2x16gb-ddr5-6000mhz-kf560c36bbe2k2-32-amd-expo-intel-xmp.html",
+          "title": "RAM Kingston FURY Beast 32GB (2x16GB) DDR5 6000Mhz (KF560C36BBE2K2-32) (AMD EXPO+INTEL XMP)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_52118_39742_z3835507005066_cff7de00b17720a4c0a0039de9f5a0c7.jpg",
+            "https://anphat.com.vn/media/product/52118_39742_z3835507005066_cff7de00b17720a4c0a0039de9f5a0c7.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:51:54.776Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/kingston-fury-beast-ddr5-32gb-6000/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_52118_39742_z3835507005066_cff7de00b17720a4c0a0039de9f5a0c7.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/ram-kingston-fury-beast-32gb-2x16gb-ddr5-6000mhz-kf560c36bbe2k2-32-amd-expo-intel-xmp.html",
+          "fetchedAt": "2026-11-28T13:51:55.314Z"
+        },
+        {
+          "src": "/products/kingston-fury-beast-ddr5-32gb-6000/2.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/52118_39742_z3835507005066_cff7de00b17720a4c0a0039de9f5a0c7.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/ram-kingston-fury-beast-32gb-2x16gb-ddr5-6000mhz-kf560c36bbe2k2-32-amd-expo-intel-xmp.html",
+          "fetchedAt": "2026-11-28T13:52:00.196Z"
+        }
+      ]
+    },
+    "kingston-nv3-1tb": {
+      "price": 4990000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/o-cung-ssd-kingston-nv3-1tb-m-2-pcie-nvme-gen4",
+          "title": "Ổ cứng SSD Kingston NV3 1TB M.2 PCIe NVMe Gen4",
+          "price": 4990000,
+          "inStock": true,
+          "images": [
+            "https://cdn.hstatic.net/products/200000722513/1_1000x1000_9a171c43642d4843b6ebf8b1b11b3bfe.webp",
+            "https://cdn.hstatic.net/products/200000722513/3_1000x1000__1__9b4ceaedd02e456694b0c119dc4b59f4.webp",
+            "https://cdn.hstatic.net/products/200000722513/2_1000x1000__1__f7f82a27adb84770903300b530701cba.webp"
+          ],
+          "fetchedAt": "2026-11-28T13:32:47.434Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/kingston-nv3-1tb/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/1_1000x1000_9a171c43642d4843b6ebf8b1b11b3bfe.webp",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-kingston-nv3-1tb-m-2-pcie-nvme-gen4",
+          "fetchedAt": "2026-11-28T13:35:44.180Z"
+        },
+        {
+          "src": "/products/kingston-nv3-1tb/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/3_1000x1000__1__9b4ceaedd02e456694b0c119dc4b59f4.webp",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-kingston-nv3-1tb-m-2-pcie-nvme-gen4",
+          "fetchedAt": "2026-11-28T13:35:45.618Z"
+        },
+        {
+          "src": "/products/kingston-nv3-1tb/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/2_1000x1000__1__f7f82a27adb84770903300b530701cba.webp",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-kingston-nv3-1tb-m-2-pcie-nvme-gen4",
+          "fetchedAt": "2026-11-28T13:35:47.073Z"
+        }
+      ]
+    },
+    "lg-ultragear-27gr95qe-oled-240hz": {
+      "price": null,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/man-hinh-may-tinh-gaming-lg-ultragear-27gr95qe-b.html",
+          "title": "Màn Hình Gaming LG UltraGear 27GR95QE-B (26.5 inch - QHD - OLED - 240Hz - 0,03ms - FreeSync - GSync - HDR10)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_45031_m__n_h__nh_gaming_lg_ultragear_27gr95qe_b__26_5_inch___qhd___oled___240hz___0_03ms___freesync___gsync___hdr10_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:34:05.443Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/lg-ultragear-27gr95qe-oled-240hz/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_45031_m__n_h__nh_gaming_lg_ultragear_27gr95qe_b__26_5_inch___qhd___oled___240hz___0_03ms___freesync___gsync___hdr10_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/man-hinh-may-tinh-gaming-lg-ultragear-27gr95qe-b.html",
+          "fetchedAt": "2026-11-28T13:36:19.550Z"
+        }
+      ]
+    },
+    "lian-li-lancool-216": {
+      "price": 2049000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vo-case-lian-li-lancool-216-mesh-black-mid-tower-mau-den-2-fan-16cm-type-c.html",
+          "title": "Vỏ Case Lian Li Lancool 216 MESH Black (Mid Tower|Màu Đen|2 Fan 16cm| Type C)",
+          "price": 2049000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_45213_6.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:50.482Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/lian-li-lancool-216/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_45213_6.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/vo-case-lian-li-lancool-216-mesh-black-mid-tower-mau-den-2-fan-16cm-type-c.html",
+          "fetchedAt": "2026-11-28T13:36:09.695Z"
+        }
+      ]
+    },
+    "logitech-g-pro-x-superlight-2": {
+      "price": 3190000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/chuot-logitech-g-pro-x-superlight-2-black",
+          "title": "Chuột Logitech G Pro X Superlight 2 Black",
+          "price": 3190000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/3_7c1bf2ff4e504450a42de78e6cc48087.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-1_c251a934d045438e82485e17fc5384a9.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-2_79c4149fc9fc4391a39b86e171cde48f.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-3_4186a74a2b854628b4f980860534fec7.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-4_4a614d0da98246c9809b209254da7004.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-5_18719d7d450a41d2a6389ddca2534b80.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-6_c7d3e7d8488145e6a10e5d143b3ec64a.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-7_e0c932ec8e254cb689c39edb64149947.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-8_fbeed6400e6244448db781409627058e.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-9_2770457b32984b10a6462c4c3eb2b717.jpg",
+            "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-10_25312d83855046e7b735d0c9e697c027.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:14.946Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/logitech-g-pro-x-superlight-2/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/3_7c1bf2ff4e504450a42de78e6cc48087.jpg",
+          "pageUrl": "https://gearvn.com/products/chuot-logitech-g-pro-x-superlight-2-black",
+          "fetchedAt": "2026-11-28T13:36:38.277Z"
+        },
+        {
+          "src": "/products/logitech-g-pro-x-superlight-2/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-1_c251a934d045438e82485e17fc5384a9.jpg",
+          "pageUrl": "https://gearvn.com/products/chuot-logitech-g-pro-x-superlight-2-black",
+          "fetchedAt": "2026-11-28T13:36:39.919Z"
+        },
+        {
+          "src": "/products/logitech-g-pro-x-superlight-2/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-2_79c4149fc9fc4391a39b86e171cde48f.jpg",
+          "pageUrl": "https://gearvn.com/products/chuot-logitech-g-pro-x-superlight-2-black",
+          "fetchedAt": "2026-11-28T13:36:41.357Z"
+        },
+        {
+          "src": "/products/logitech-g-pro-x-superlight-2/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/gearvn-chuot-logitech-g-pro-x-superlight-2-black-3_4186a74a2b854628b4f980860534fec7.jpg",
+          "pageUrl": "https://gearvn.com/products/chuot-logitech-g-pro-x-superlight-2-black",
+          "fetchedAt": "2026-11-28T13:36:42.869Z"
+        }
+      ]
+    },
+    "logitech-g-pro-x-tkl-lightspeed": {
+      "price": 3990000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white",
+          "title": "Bàn phím Logitech G Pro X TKL Light Speed Tactile Switch White",
+          "price": 3990000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-1_d383291768ef4233b0c2b2491c4f89d0.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-2_1bdf78fc8fad4ceabf813115cba94cdc.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-3_1b005210286e4612a1286c23a5d1574e.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-4_c67be4f275dd42d1bd7b91946443a0b1.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-5_d285c1994cbe419b9c7295c098c80d77.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-6_25de464417bb479bac0aafc0898bbb97.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-7_3404db7931bb4ffcb1bfd79326dd8540.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-8_986041438827467f8de1db542c3db34a.jpg",
+            "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-9_4f6e17f87be046f397cce0329a50190c.jpg",
+            "https://product.hstatic.net/200000722513/product/2_68a8978946494047ac27904583bf66b9.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:06.305Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/logitech-g-pro-x-tkl-lightspeed/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-1_d383291768ef4233b0c2b2491c4f89d0.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white",
+          "fetchedAt": "2026-11-28T13:36:25.164Z"
+        },
+        {
+          "src": "/products/logitech-g-pro-x-tkl-lightspeed/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-2_1bdf78fc8fad4ceabf813115cba94cdc.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white",
+          "fetchedAt": "2026-11-28T13:36:26.521Z"
+        },
+        {
+          "src": "/products/logitech-g-pro-x-tkl-lightspeed/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-3_1b005210286e4612a1286c23a5d1574e.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white",
+          "fetchedAt": "2026-11-28T13:36:27.933Z"
+        },
+        {
+          "src": "/products/logitech-g-pro-x-tkl-lightspeed/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/earvn-ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white-4_c67be4f275dd42d1bd7b91946443a0b1.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-logitech-g-pro-x-tkl-light-speed-tactile-switch-white",
+          "fetchedAt": "2026-11-28T13:36:29.428Z"
+        }
+      ]
+    },
+    "logitech-g102-lightsync": {
+      "price": 399000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/chuot-logitech-g102-lightsync-rgb-black",
+          "title": "Chuột Logitech G102 LightSync Black",
+          "price": 400000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/logitech-g102-lightsync-rgb-black-1_bf4f5774229c4a0f81b8e8a2feebe4d8_aeb4ae49ee844c3e9d315883d4e482d4.jpg",
+            "https://product.hstatic.net/200000722513/product/logitech-g102-lightsync-rgb-black-2_7788492f5ed748248bd8cb2e967f9cc3_705d7bb9777440eab14aedb8e3975545.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:11.900Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/chuot-logitech-g102-lightsync.html",
+          "title": "Chuột Logitech G102 Gen2 LightSync",
+          "price": 399000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_33297_logitech_g102_lightsync_black__1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:34:15.530Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/logitech-g102-lightsync/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/logitech-g102-lightsync-rgb-black-1_bf4f5774229c4a0f81b8e8a2feebe4d8_aeb4ae49ee844c3e9d315883d4e482d4.jpg",
+          "pageUrl": "https://gearvn.com/products/chuot-logitech-g102-lightsync-rgb-black",
+          "fetchedAt": "2026-11-28T13:36:35.247Z"
+        },
+        {
+          "src": "/products/logitech-g102-lightsync/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/logitech-g102-lightsync-rgb-black-2_7788492f5ed748248bd8cb2e967f9cc3_705d7bb9777440eab14aedb8e3975545.jpg",
+          "pageUrl": "https://gearvn.com/products/chuot-logitech-g102-lightsync-rgb-black",
+          "fetchedAt": "2026-11-28T13:36:36.768Z"
+        }
+      ]
+    },
+    "msi-geforce-rtx-5060-ventus-2x-oc-8g": {
+      "price": 14299000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb",
+          "title": "Card màn hình MSI GeForce RTX 5060 Ventus 2X OC V1 8GB",
+          "price": 15590000,
+          "inStock": true,
+          "images": [
+            "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-1_6c4e1e1337c54b82a76a7aac5ede144d.jpg",
+            "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-2_1a4a8ed85db044c5a4d8ac3640da02b4.jpg",
+            "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-4_ae99fafc7ace4e7890c94f08718136cb.jpg",
+            "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-3_56ae261cf92c4051a82e1080541304e2.jpg",
+            "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-5_2b3ae680e0484bf18d2e48e72dbe7d0e.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:29.340Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vga-msi-geforce-rtx-5060-8g-ventus-2x-oc-v1.html",
+          "title": "VGA MSI Geforce RTX 5060 8G VENTUS 2X OC V1",
+          "price": 14299000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_56368_8.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:55.598Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/msi-geforce-rtx-5060-ventus-2x-oc-8g/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-1_6c4e1e1337c54b82a76a7aac5ede144d.jpg",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb",
+          "fetchedAt": "2026-11-28T13:35:01.618Z"
+        },
+        {
+          "src": "/products/msi-geforce-rtx-5060-ventus-2x-oc-8g/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-2_1a4a8ed85db044c5a4d8ac3640da02b4.jpg",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb",
+          "fetchedAt": "2026-11-28T13:35:03.029Z"
+        },
+        {
+          "src": "/products/msi-geforce-rtx-5060-ventus-2x-oc-8g/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-4_ae99fafc7ace4e7890c94f08718136cb.jpg",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb",
+          "fetchedAt": "2026-11-28T13:35:04.492Z"
+        },
+        {
+          "src": "/products/msi-geforce-rtx-5060-ventus-2x-oc-8g/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb-3_56ae261cf92c4051a82e1080541304e2.jpg",
+          "pageUrl": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-ventus-2x-oc-v1-8gb",
+          "fetchedAt": "2026-11-28T13:35:06.032Z"
+        }
+      ]
+    },
+    "msi-geforce-rtx-5080-16g-gaming-trio-oc": {
+      "price": null,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vga-msi-rtx-5080-16gb-gaming-trio-oc.html",
+          "title": "VGA MSI RTX 5080 16GB GAMING TRIO OC",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_51156_vga_msi_rtx_5080_16gb_gaming_trio_oc.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:15.455Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/msi-geforce-rtx-5080-16g-gaming-trio-oc/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_51156_vga_msi_rtx_5080_16gb_gaming_trio_oc.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/vga-msi-rtx-5080-16gb-gaming-trio-oc.html",
+          "fetchedAt": "2026-11-28T13:35:21.041Z"
+        }
+      ]
+    },
+    "msi-katana-15-b13vfk": {
+      "price": null,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/laptop-msi-katana-15-b13vfk-676vn.html",
+          "title": "Laptop MSI Katana 15 B13VFK 676VN (Intel Core i7-13620H | 16GB | 1TB | RTX 4060 | 15.6 inch FHD | Win 11 | Đen)",
+          "price": 1,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_44531_laptop_msi_katana_15_b13vfk_676vn_anphatpc_3.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:15.292Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/msi-katana-15-b13vfk/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_44531_laptop_msi_katana_15_b13vfk_676vn_anphatpc_3.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/laptop-msi-katana-15-b13vfk-676vn.html",
+          "fetchedAt": "2026-11-28T13:34:37.155Z"
+        }
+      ]
+    },
+    "msi-mag-a750gl-pcie5": {
+      "price": 2489000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/nguon-may-tinh-msi-mag-a750gl-pcie5-80-plus-gold-750w",
+          "title": "Nguồn máy tính MSI MAG A750GL PCIE5 - 80 Plus Gold (750W)",
+          "price": 2690000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/1024__12__b8053d622a26445d82bce20517424f05.jpg",
+            "https://product.hstatic.net/200000722513/product/1024__13__0262e35e40514bae8f5dd17b0ef157c3.jpg",
+            "https://product.hstatic.net/200000722513/product/1024__11__d8db0cbc3b4941fd8d14f026f74ef59a.jpg",
+            "https://product.hstatic.net/200000722513/product/1024__10__f38a6e31bada487f8130dcb4eafccce4.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:56.840Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/nguon-may-tinh-msi-mag-a750gl-750w-atx-3.0-pcie-5.0-full-modullar.html",
+          "title": "Nguồn máy tính MSI MAG A750GL - 750w ( ATX 3.0, PCIe 5.0, Full Modullar)",
+          "price": 2489000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_45957_4.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:40.437Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/msi-mag-a750gl-pcie5/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1024__12__b8053d622a26445d82bce20517424f05.jpg",
+          "pageUrl": "https://gearvn.com/products/nguon-may-tinh-msi-mag-a750gl-pcie5-80-plus-gold-750w",
+          "fetchedAt": "2026-11-28T13:35:57.746Z"
+        },
+        {
+          "src": "/products/msi-mag-a750gl-pcie5/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1024__13__0262e35e40514bae8f5dd17b0ef157c3.jpg",
+          "pageUrl": "https://gearvn.com/products/nguon-may-tinh-msi-mag-a750gl-pcie5-80-plus-gold-750w",
+          "fetchedAt": "2026-11-28T13:35:59.364Z"
+        },
+        {
+          "src": "/products/msi-mag-a750gl-pcie5/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1024__11__d8db0cbc3b4941fd8d14f026f74ef59a.jpg",
+          "pageUrl": "https://gearvn.com/products/nguon-may-tinh-msi-mag-a750gl-pcie5-80-plus-gold-750w",
+          "fetchedAt": "2026-11-28T13:36:00.775Z"
+        },
+        {
+          "src": "/products/msi-mag-a750gl-pcie5/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1024__10__f38a6e31bada487f8130dcb4eafccce4.jpg",
+          "pageUrl": "https://gearvn.com/products/nguon-may-tinh-msi-mag-a750gl-pcie5-80-plus-gold-750w",
+          "fetchedAt": "2026-11-28T13:36:02.254Z"
+        }
+      ]
+    },
+    "nzxt-h5-flow-2024": {
+      "price": 1989000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/case-nzxt-h5-flow-black",
+          "title": "Vỏ máy tính NZXT H5 Flow Black (C-H51FB-01)",
+          "price": 1990000,
+          "inStock": false,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/1666138916-h5-flow-hero-black_3a74fcbe7b7446f291b06abdb875cc08_faf0d6f488aa49a1a5c6415790f91b35.png",
+            "https://product.hstatic.net/200000722513/product/1666138967-h5-flow-right-side-black_0ec528fd0aee4f7aa67d047990a057f0_2bab6c25bf3d42e28ac9b07ef7f94833.png",
+            "https://product.hstatic.net/200000722513/product/1666138946-h5-flow-io-black_d819d09f53ee48c886a10570f6dbddbe_42c5c047fbbd4879a3e47be57e227f6c.png",
+            "https://product.hstatic.net/200000722513/product/6138122-h5-flow-left-side-empty-black_137212fac24d4253811ab42ba93f67bc_71332a7549c4443c89373e1f7a9aaade.png",
+            "https://product.hstatic.net/200000722513/product/1666637890-h5-flow-top-with-gpu-black_01c511c6be364eeaadb9787d99e99250_9949df19a500427bafe53ae8982df71f.png",
+            "https://product.hstatic.net/200000722513/product/38903-h5-flow-right-side-opened-black_71f4309bb716452795675b344acd41fb_21059b11b38c42faa41fca4c3120f9d9.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:59.788Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/vo-case-nzxt-h5-flow-2024-all-white-cc-h52fw-01.html",
+          "title": "Vỏ Case NZXT H5 FLOW (2024) All White (CC-H52FW-01)",
+          "price": 1989000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_51323_v____case_nzxt_h5_flow__2027__all_white.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:45.404Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/nzxt-h5-flow-2024/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1666138916-h5-flow-hero-black_3a74fcbe7b7446f291b06abdb875cc08_faf0d6f488aa49a1a5c6415790f91b35.png",
+          "pageUrl": "https://gearvn.com/products/case-nzxt-h5-flow-black",
+          "fetchedAt": "2026-11-28T13:36:03.826Z"
+        },
+        {
+          "src": "/products/nzxt-h5-flow-2024/2.png",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1666138967-h5-flow-right-side-black_0ec528fd0aee4f7aa67d047990a057f0_2bab6c25bf3d42e28ac9b07ef7f94833.png",
+          "pageUrl": "https://gearvn.com/products/case-nzxt-h5-flow-black",
+          "fetchedAt": "2026-11-28T13:36:05.786Z"
+        },
+        {
+          "src": "/products/nzxt-h5-flow-2024/3.png",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/1666138946-h5-flow-io-black_d819d09f53ee48c886a10570f6dbddbe_42c5c047fbbd4879a3e47be57e227f6c.png",
+          "pageUrl": "https://gearvn.com/products/case-nzxt-h5-flow-black",
+          "fetchedAt": "2026-11-28T13:36:07.661Z"
+        },
+        {
+          "src": "/products/nzxt-h5-flow-2024/4.png",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/6138122-h5-flow-left-side-empty-black_137212fac24d4253811ab42ba93f67bc_71332a7549c4443c89373e1f7a9aaade.png",
+          "pageUrl": "https://gearvn.com/products/case-nzxt-h5-flow-black",
+          "fetchedAt": "2026-11-28T13:36:09.273Z"
+        }
+      ]
+    },
+    "razer-blackshark-v2-x": {
+      "price": 989000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/tai-nghe-razer-blackshark-v2-x",
+          "title": "Tai nghe Razer BlackShark V2 X",
+          "price": 990000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/vn-tai-nghe-razer-blackshark-v2-photoroom_e7d768a99de7423b9d24382728d710ce.png",
+            "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-3-photoroom_51a83a5e02214181acbd0dfa2779d8d3.png",
+            "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-4-photoroom_c780669fbf9c429f803ee69cd45efaeb.png",
+            "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-6-photoroom_440ec866dcd34b01b32e3714852bb1d2.png",
+            "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-1_0d41d752920c46e0bcf15774bd78ba1e_5d539d4ae52844e48277795c68a6636a.jpg",
+            "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-2_f63c86f26f70471b8a62d04b03118d97_1bd9f31939374c72aac20dd12e77aa8d.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:21.752Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/tai-nghe-razer-blackshark-v2-x.html",
+          "title": "Tai nghe Razer BlackShark V2 X",
+          "price": 989000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_34512_razer_blackshark_v2_x__1_.png"
+          ],
+          "fetchedAt": "2026-11-28T13:34:30.593Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/razer-blackshark-v2-x/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/vn-tai-nghe-razer-blackshark-v2-photoroom_e7d768a99de7423b9d24382728d710ce.png",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-razer-blackshark-v2-x",
+          "fetchedAt": "2026-11-28T13:36:50.413Z"
+        },
+        {
+          "src": "/products/razer-blackshark-v2-x/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-3-photoroom_51a83a5e02214181acbd0dfa2779d8d3.png",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-razer-blackshark-v2-x",
+          "fetchedAt": "2026-11-28T13:36:51.862Z"
+        },
+        {
+          "src": "/products/razer-blackshark-v2-x/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-4-photoroom_c780669fbf9c429f803ee69cd45efaeb.png",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-razer-blackshark-v2-x",
+          "fetchedAt": "2026-11-28T13:36:53.389Z"
+        },
+        {
+          "src": "/products/razer-blackshark-v2-x/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/tai-nghe-razer-blackshark-v2-x-6-photoroom_440ec866dcd34b01b32e3714852bb1d2.png",
+          "pageUrl": "https://gearvn.com/products/tai-nghe-razer-blackshark-v2-x",
+          "fetchedAt": "2026-11-28T13:36:54.917Z"
+        }
+      ]
+    },
+    "razer-deathadder-v3": {
+      "price": 1849000,
+      "offers": [
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/chuot-razer-deathadder-v3.html",
+          "title": "Chuột Razer DeathAdder V3",
+          "price": 1849000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_44551_razer_deathadder_v3__1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:34:20.721Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/razer-deathadder-v3/1.jpg",
+          "source": "anphat",
+          "sourceUrl": "https://anphat.com.vn/media/product/250_44551_razer_deathadder_v3__1_.jpg",
+          "pageUrl": "https://www.anphatpc.com.vn/chuot-razer-deathadder-v3.html",
+          "fetchedAt": "2026-11-28T13:36:36.921Z"
+        }
+      ]
+    },
+    "razer-huntsman-v3-pro-tkl": {
+      "price": 4589000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/ban-phim-razer-huntsman-v3-pro-tkl",
+          "title": "Bàn phím Razer Huntsman V3 Pro TKL",
+          "price": 4790000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/250-9303-ban-phim-razer-v3-pro-tenkeyless-1_b7d6ef40b1224ede9552186f348113da.jpg",
+            "https://product.hstatic.net/200000722513/product/9303-ban-phim-razer-v3-pro-tenkeyless-2_9760f78a119e4f77866e0934cdb035b2.jpg",
+            "https://product.hstatic.net/200000722513/product/9303-ban-phim-razer-v3-pro-tenkeyless-3_f26f151e88654ff2b350542283f14255.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:08.928Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/ban-phim-co-razer-huntsman-v3-pro-tkl-analog-optical-switch.html",
+          "title": "Bàn phím cơ Razer Huntsman V3 Pro TKL Analog Optical switch",
+          "price": 4589000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_49634_razer_huntsman_pro_v3_tkl__1_.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:34:10.482Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/razer-huntsman-v3-pro-tkl/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/250-9303-ban-phim-razer-v3-pro-tenkeyless-1_b7d6ef40b1224ede9552186f348113da.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-razer-huntsman-v3-pro-tkl",
+          "fetchedAt": "2026-11-28T13:36:30.735Z"
+        },
+        {
+          "src": "/products/razer-huntsman-v3-pro-tkl/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/9303-ban-phim-razer-v3-pro-tenkeyless-2_9760f78a119e4f77866e0934cdb035b2.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-razer-huntsman-v3-pro-tkl",
+          "fetchedAt": "2026-11-28T13:36:32.288Z"
+        },
+        {
+          "src": "/products/razer-huntsman-v3-pro-tkl/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/9303-ban-phim-razer-v3-pro-tenkeyless-3_f26f151e88654ff2b350542283f14255.jpg",
+          "pageUrl": "https://gearvn.com/products/ban-phim-razer-huntsman-v3-pro-tkl",
+          "fetchedAt": "2026-11-28T13:36:33.878Z"
+        }
+      ]
+    },
+    "samsung-990-pro-1tb": {
+      "price": 7989000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw",
+          "title": "Ổ Cứng SSD Samsung 990 PRO 1TB PCIe Gen4 NVMe (MZ-V9P1T0BW)",
+          "price": 8990000,
+          "inStock": false,
+          "images": [
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-1_fbe51100e12d46e48c54086f36c81669.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-2_f1ea018db39342cbb3bc3e4cf05c8c29.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-3_5a69abec26e44c5296ed41a04cfba234.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-4_f40c08c21e774b90a508c80266962c6c.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-5_7c3116f3a67c45c28ac6df8389b7f383.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-6_bbb06d01ebc44343889e2597b462479d.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-7_0fda8372f99c4ad68d0f83e8b72e7a6d.png",
+            "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-8_4c0b5951bac049aeb28aec8da3f48b8e.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:44.536Z"
+        },
+        {
+          "source": "anphat",
+          "url": "https://www.anphatpc.com.vn/o-cung-ssd-samsung-990-pro-1tb-m.2-nvme-m.2-2280-pcie-gen4.0-x4-mz-v9p1t0bw.html",
+          "title": "Ổ cứng SSD Samsung 990 PRO 1TB M.2 NVMe  M.2 2280 PCIe Gen4.0 x4 MZ-V9P1T0BW",
+          "price": 7989000,
+          "inStock": true,
+          "images": [
+            "https://anphat.com.vn/media/product/250_44157_o_cung_ssd_1tb_samsung_990_pro_nvme_m_2_mz_v9p1t0bw.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:33:30.275Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/samsung-990-pro-1tb/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-1_fbe51100e12d46e48c54086f36c81669.png",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw",
+          "fetchedAt": "2026-11-28T13:35:38.092Z"
+        },
+        {
+          "src": "/products/samsung-990-pro-1tb/2.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-2_f1ea018db39342cbb3bc3e4cf05c8c29.png",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw",
+          "fetchedAt": "2026-11-28T13:35:39.503Z"
+        },
+        {
+          "src": "/products/samsung-990-pro-1tb/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-3_5a69abec26e44c5296ed41a04cfba234.png",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw",
+          "fetchedAt": "2026-11-28T13:35:41.029Z"
+        },
+        {
+          "src": "/products/samsung-990-pro-1tb/4.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://cdn.hstatic.net/products/200000722513/gearvn-o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw-4_f40c08c21e774b90a508c80266962c6c.png",
+          "pageUrl": "https://gearvn.com/products/o-cung-ssd-samsung-990-pro-1tb-pcie-gen4-nvme-mz-v9p1t0bw",
+          "fetchedAt": "2026-11-28T13:35:42.530Z"
+        }
+      ]
+    },
+    "samsung-galaxy-s25-ultra-256gb": {
+      "price": 24490000,
+      "offers": [
+        {
+          "source": "fptshop",
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s25-ultra",
+          "title": "Samsung Galaxy S25 Ultra 5G",
+          "price": 24490000,
+          "inStock": true,
+          "images": [
+            "https://cdn2.fptshop.com.vn/unsafe/samsung_galaxy_s25_ultra_dd_11232df2e1.png"
+          ],
+          "fetchedAt": "2026-11-28T13:32:12.743Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/samsung-galaxy-s25-ultra-256gb/1.png",
+          "source": "fptshop",
+          "sourceUrl": "https://cdn2.fptshop.com.vn/unsafe/samsung_galaxy_s25_ultra_dd_11232df2e1.png",
+          "pageUrl": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s25-ultra",
+          "fetchedAt": "2026-11-28T13:34:44.940Z"
+        }
+      ]
+    },
+    "seagate-barracuda-2tb-7200rpm": {
+      "price": 3990000,
+      "offers": [
+        {
+          "source": "gearvn",
+          "url": "https://gearvn.com/products/hdd-seagate-barracuda-2tb-7200rpm",
+          "title": "Ổ Cứng HDD Seagate Barracuda 2TB",
+          "price": 3990000,
+          "inStock": true,
+          "images": [
+            "https://product.hstatic.net/200000722513/product/hdd_seagate_baracuda_2tb_gearvn00_28582504c8d24597908c3a73effefa7a_e147c85ec46148acbdc7c7f8a729b68c.jpg",
+            "https://product.hstatic.net/200000722513/product/hdd_seagate_baracuda_2tb_gearvn01_6aa320bb6c2d4c109061a4c901227ff6_d4ee92d57fb847d3b7681f385749dd52.jpg",
+            "https://product.hstatic.net/200000722513/product/hdd_seagate_baracuda_2tb_gearvn_5e41cbde50614750a7234158e17d77c0_c898f3a4db914e20b52e1e3d93c7bd9a.jpg"
+          ],
+          "fetchedAt": "2026-11-28T13:32:50.387Z"
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/seagate-barracuda-2tb-7200rpm/1.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hdd_seagate_baracuda_2tb_gearvn00_28582504c8d24597908c3a73effefa7a_e147c85ec46148acbdc7c7f8a729b68c.jpg",
+          "pageUrl": "https://gearvn.com/products/hdd-seagate-barracuda-2tb-7200rpm",
+          "fetchedAt": "2026-11-28T13:35:47.320Z"
+        },
+        {
+          "src": "/products/seagate-barracuda-2tb-7200rpm/2.jpg",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hdd_seagate_baracuda_2tb_gearvn01_6aa320bb6c2d4c109061a4c901227ff6_d4ee92d57fb847d3b7681f385749dd52.jpg",
+          "pageUrl": "https://gearvn.com/products/hdd-seagate-barracuda-2tb-7200rpm",
+          "fetchedAt": "2026-11-28T13:35:49.089Z"
+        },
+        {
+          "src": "/products/seagate-barracuda-2tb-7200rpm/3.webp",
+          "source": "gearvn",
+          "sourceUrl": "https://product.hstatic.net/200000722513/product/hdd_seagate_baracuda_2tb_gearvn_5e41cbde50614750a7234158e17d77c0_c898f3a4db914e20b52e1e3d93c7bd9a.jpg",
+          "pageUrl": "https://gearvn.com/products/hdd-seagate-barracuda-2tb-7200rpm",
+          "fetchedAt": "2026-11-28T13:35:50.191Z"
+        }
+      ]
+    }
+  },
+  "unmatched": [],
+  "warnings": [
+    {
+      "slug": "asus-rog-strix-g16-g614jv",
+      "message": "no usable price (call-for-price listing); keeping our own price"
+    },
+    {
+      "slug": "asus-tuf-gaming-a15-fa507nv",
+      "message": "no usable price (call-for-price listing); keeping our own price"
+    },
+    {
+      "slug": "asus-tuf-gaming-vg249q3a",
+      "message": "no usable price (call-for-price listing); keeping our own price"
+    },
+    {
+      "slug": "gigabyte-geforce-rtx-5060-ti-windforce-oc-16g",
+      "message": "sources disagree by >40%: gearvn 14690000 (out of stock), anphat 24689000"
+    },
+    {
+      "slug": "lg-ultragear-27gr95qe-oled-240hz",
+      "message": "no usable price (call-for-price listing); keeping our own price"
+    },
+    {
+      "slug": "msi-geforce-rtx-5080-16g-gaming-trio-oc",
+      "message": "no usable price (call-for-price listing); keeping our own price"
+    },
+    {
+      "slug": "msi-katana-15-b13vfk",
+      "message": "no usable price (call-for-price listing); keeping our own price"
+    }
+  ]
+}
