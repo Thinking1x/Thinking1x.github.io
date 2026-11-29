@@ -268,6 +268,9 @@ const Store = (() => {
                 } catch (e) { reject(e); }
             };
             xhr.onerror = () => reject(new Error('Network error during upload'));
+            xhr.timeout = 180000;
+            xhr.ontimeout = () => reject(new Error('Upload timed out; check R2 before retrying.'));
+            xhr.onabort = () => reject(new Error('Upload cancelled.'));
             xhr.send(file);
         });
     }
@@ -727,8 +730,7 @@ const Store = (() => {
 
     // ==========================================
     // CATALOGUE IMPORT (Apple iTunes Search API)
-    // Adds real song details + artwork, with Apple's official
-    // 30-second preview as the audio. Nothing is copied to R2.
+    // Apple supplies metadata; full audio must be supplied separately.
     // ==========================================
     // "Baby (feat. Ludacris)" and "Baby" are the same song; "Sorry (Remix)" is not.
     const songKey = (name, artist) => {
@@ -748,7 +750,7 @@ const Store = (() => {
         const seen = new Set();
         const out = [];
         for (const r of data.results || []) {
-            if (r.kind !== 'song' || !r.previewUrl || !r.trackName) continue;
+            if (r.kind !== 'song' || !r.trackName) continue;
             const key = songKey(r.trackName, r.artistName);
             if (seen.has(key)) continue; // same song on a single, album and deluxe edition
             seen.add(key);
@@ -761,7 +763,7 @@ const Store = (() => {
                 genre: (r.primaryGenreName || '').toUpperCase() || 'UNCATEGORIZED',
                 cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100bb', '600x600bb') : CONFIG.defaultCover,
                 thumb: r.artworkUrl100 || CONFIG.defaultCover,
-                preview: r.previewUrl,
+                preview: r.previewUrl || '',
                 duration: r.trackTimeMillis ? r.trackTimeMillis / 1000 : 0,
                 year: r.releaseDate ? r.releaseDate.slice(0, 4) : '',
                 explicit: r.trackExplicitness === 'explicit',
@@ -771,31 +773,106 @@ const Store = (() => {
         return out;
     }
 
-    async function importCatalog(items, onProgress) {
-        const have = new Set(state.tracks.map(t => songKey(t.name, t.artist)));
-        let added = 0, skipped = 0;
-        const failed = [];
+    const MAX_AUDIO_BYTES = 50 * 1024 * 1024;
+    function authorizedAudioUrl(raw) {
+        const u = new URL(raw);
+        if (u.protocol !== 'https:' || u.username || u.password) throw new Error('Use a direct HTTPS audio URL.');
+        if (/(^|\.)(apple\.com|mzstatic\.com)$/.test(u.hostname)) throw new Error('Apple links are not full-audio download sources.');
+        return u.href;
+    }
+    async function sourceFile(source, title) {
+        if (source instanceof File) return source;
+        const url = authorizedAudioUrl(source);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 120000);
         try {
-            for (let i = 0; i < items.length; i++) {
-                const it = items[i];
-                if (have.has(it.key)) skipped++;
-                else {
-                    try {
-                        const doc = await databases.createDocument(DB, COL.tracks, ID.unique(), {
-                            name: it.name, artist: it.artist, genre: it.genre, fileUrl: it.preview, coverUrl: it.cover
-                        });
-                        state.tracks.push(mapTrack(doc));
-                        have.add(it.key);
-                        added++;
-                    } catch (e) { failed.push({ name: it.name, error: e.message }); }
-                }
-                if (onProgress) onProgress(i + 1, items.length);
+            const response = await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+            if (!response.ok) throw new Error(`Audio download failed (${response.status}).`);
+            authorizedAudioUrl(response.url || url);
+            const type = (response.headers.get('content-type') || '').split(';')[0];
+            if (type && !type.startsWith('audio/') && !['application/octet-stream','application/ogg','video/mp4'].includes(type)) throw new Error('URL must return an audio file, not a web page.');
+            if (+response.headers.get('content-length') > MAX_AUDIO_BYTES) throw new Error('Audio exceeds 50 MB.');
+            const reader = response.body.getReader();
+            const chunks = []; let total = 0;
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                total += value.byteLength;
+                if (total > MAX_AUDIO_BYTES) { await reader.cancel(); throw new Error('Audio exceeds 50 MB.'); }
+                chunks.push(value);
             }
-        } finally {
-            // One refresh at the end instead of one per song
-            if (added) { indexTracks(); emit('tracks'); }
+            const ext = new URL(response.url || url).pathname.match(/\.(mp3|m4a|aac|wav|flac|ogg|opus|webm)$/i)?.[0] || ({'audio/mpeg':'.mp3','audio/mp4':'.m4a','audio/wav':'.wav','audio/flac':'.flac','audio/ogg':'.ogg','audio/aac':'.aac','audio/webm':'.webm','audio/x-wav':'.wav','audio/x-flac':'.flac','application/ogg':'.ogg','video/mp4':'.m4a'}[type]) || '.audio';
+            return new File(chunks, `${title}${ext}`, { type });
+        } catch (e) {
+            if (e.name === 'AbortError') throw new Error('Audio download timed out.');
+            if (e instanceof TypeError) throw new Error('Audio URL could not be fetched (network or CORS). Download an authorized file and select it locally instead.');
+            throw e;
+        } finally { clearTimeout(timer); controller.abort(); }
+    }
+
+    function audioDuration(file) {
+        return new Promise((resolve, reject) => {
+            const audio = new Audio();
+            const url = URL.createObjectURL(file);
+            const timer = setTimeout(() => finish(new Error('Audio metadata timed out.')), 15000);
+            function finish(error, duration) {
+                clearTimeout(timer); audio.onloadedmetadata = audio.onerror = null;
+                audio.removeAttribute('src'); audio.load(); URL.revokeObjectURL(url);
+                error ? reject(error) : resolve(duration);
+            }
+            audio.preload = 'metadata';
+            audio.onloadedmetadata = () => Number.isFinite(audio.duration) && audio.duration > 0 ? finish(null, audio.duration) : finish(new Error('Audio duration is unavailable.'));
+            audio.onerror = () => finish(new Error('Invalid or unsupported audio format.'));
+            audio.src = url;
+        });
+    }
+    function validateFullDuration(duration, expected = 0) {
+        if (!Number.isFinite(duration) || duration <= 35) throw new Error('Audio is 35 seconds or shorter; a full song is required.');
+        if (expected > 35 && Math.abs(duration - expected) > Math.max(15, expected * 0.15)) throw new Error(`Audio length (${Math.round(duration)}s) does not match catalogue (${Math.round(expected)}s). Check the recording/version.`);
+    }
+    async function uploadFullAudio(source, title, expected = 0, onProgress = () => {}) {
+        if (!isAdmin()) throw new Error('Admin access required.');
+        onProgress('Reading audio…');
+        const file = await sourceFile(source, title);
+        if (!file.size || file.size > MAX_AUDIO_BYTES) throw new Error('Select a nonempty audio file up to 50 MB.');
+        const duration = await audioDuration(file);
+        validateFullDuration(duration, expected);
+        const ext = file.name.match(/\.[a-z0-9]{2,5}$/i)?.[0] || '.audio';
+        const unique = new File([file], `${ID.unique()}${ext}`, { type: file.type || 'application/octet-stream' });
+        onProgress(`Uploading ${Math.round(duration)}s · ${(file.size / 1048576).toFixed(1)} MB…`);
+        const fileUrl = await uploadFile(unique, p => onProgress(`Uploading ${Math.round(p * 100)}% · ${(file.size / 1048576).toFixed(1)} MB`));
+        const parsed = new URL(fileUrl);
+        if (parsed.protocol !== 'https:' || isPreviewUrl(fileUrl)) throw new Error('Worker returned an invalid audio URL.');
+        return { fileUrl, duration, bytes: file.size };
+    }
+
+    async function importCatalog(items, onProgress = () => {}) {
+        if (!isAdmin()) throw new Error('Admin access required.');
+        let added = 0, upgraded = 0, skipped = 0;
+        const failed = [], completed = [];
+        for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            let uploaded;
+            try {
+                const matches = state.tracks.filter(t => songKey(t.name, t.artist) === it.key);
+                if (matches.some(t => t.file && !t.preview)) { skipped++; completed.push(it.key); continue; }
+                if (matches.length > 1) throw new Error('Multiple matching library records. Upgrade the intended track from Admin → Tracks.');
+                if (!it.source) throw new Error('No full audio source selected.');
+                uploaded = await uploadFullAudio(it.source, it.name, it.duration, status => onProgress(i, items.length, status));
+                onProgress(i, items.length, 'Saving to Appwrite…');
+                if (matches.length) {
+                    await updateTrack(matches[0].id, { fileUrl: uploaded.fileUrl });
+                    upgraded++;
+                } else {
+                    await createTrack({ name: it.name, artist: it.artist, genre: it.genre, fileUrl: uploaded.fileUrl, coverUrl: it.cover });
+                    added++;
+                }
+                completed.push(it.key);
+            } catch (e) {
+                failed.push({ key: it.key, name: it.name, error: e.message + (uploaded ? ` (Audio uploaded; database save failed. Check R2 for ${uploaded.fileUrl} before retrying.)` : '') });
+            } finally { onProgress(i + 1, items.length, ''); }
         }
-        return { added, skipped, failed };
+        return { added, upgraded, skipped, failed, completed };
     }
 
     return {
@@ -806,7 +883,7 @@ const Store = (() => {
         // tracks
         loadTracks, tracks: () => state.tracks, track: id => state.byId.get(id) || null,
         incrementPlays, deleteTrack, updateTrack, createTrack, uploadFile, fetchCoverArt, scrubTitle, splitArtists,
-        searchCatalog, importCatalog, songKey,
+        searchCatalog, importCatalog, songKey, uploadFullAudio, audioDuration, validateFullDuration,
         trending, newest,
         // playlists
         loadPlaylists, playlists: () => state.playlists, playlist, myPlaylists, isOwner, playlistTracks,

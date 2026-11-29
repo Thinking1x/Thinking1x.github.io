@@ -570,6 +570,14 @@ const Player = (() => {
         if (S.errors < Math.min(5, S.order.length)) setTimeout(() => next(true, { ignoreRepeatOne: true }), 1200);
     });
 
+    // Reload the current track when its preview URL is replaced by stored audio.
+    Store.on('tracks', () => {
+        const t = current();
+        if (t && t.file && audioEl.getAttribute('src') !== t.file) {
+            load(t.id, { autoplay: isPlaying() });
+        }
+    });
+
     if ('mediaSession' in navigator) {
         const ms = navigator.mediaSession;
         ms.setActionHandler('play', play);

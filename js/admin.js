@@ -127,6 +127,8 @@ const Admin = (() => {
         }
         const aud = e.target.closest('[data-imp-play]');
         if (aud) { toggleAudition(aud.dataset.impPlay); return; }
+        const source = e.target.closest('[data-imp-source]');
+        if (source) { chooseSource(source.dataset.impSource); return; }
         if (e.target.closest('[data-imp-add]')) { runImport(); return; }
         if (e.target.closest('[data-storage-refresh]')) runStorageCheck();
     }
@@ -781,7 +783,7 @@ const Admin = (() => {
                 <div class="at-head"><span>Track</span><span>Genre</span><span>Plays</span><span></span></div>
                 ${list.map(t => `
                     <div class="at-row" data-search="${esc((t.name + ' ' + t.artist + ' ' + t.genre).toLowerCase())}">
-                        <span class="at-user">${img(t.cover)}<span><strong>${esc(t.name)}</strong><small class="muted">${esc(t.artist)}</small></span></span>
+                        <span class="at-user">${img(t.cover)}<span><strong>${esc(t.name)}</strong><small class="muted">${esc(t.artist)} · ${t.preview ? 'Apple preview' : t.file ? 'Stored audio' : 'No audio'}</small></span></span>
                         <span>${esc(t.genre)}</span>
                         <span>${num(t.plays)}</span>
                         <span class="at-actions">
@@ -801,7 +803,7 @@ const Admin = (() => {
     // ADD SONGS (Apple catalogue → Appwrite)
     // ==========================================
     // Lives outside the DOM so a re-render (e.g. after tracks change) keeps it.
-    const imp = { term: '', country: 'us', genre: '', results: [], selected: new Set(), loading: false, searched: false, adding: false, progress: '', error: '' };
+    const imp = { term: '', country: 'us', genre: '', results: [], selected: new Set(), sources: new Map(), report: '', loading: false, searched: false, adding: false, progress: '', error: '' };
     const audition = { audio: null, key: null };
 
     function stopAudition() {
@@ -813,157 +815,160 @@ const Admin = (() => {
     }
 
     function libraryIndex() {
-        return new Map(Store.tracks().map(t => [Store.songKey(t.name, t.artist), t.id]));
+        const index = new Map();
+        Store.tracks().forEach(t => { const key = Store.songKey(t.name, t.artist); if (!index.has(key) || (t.file && !t.preview)) index.set(key, t.id); });
+        return index;
+    }
+
+    function canImport(r, have = libraryIndex()) {
+        const t = Store.track(have.get(r.key));
+        return !t || !t.file || t.preview;
+    }
+    function assignSource(key, source) {
+        imp.sources.set(key, source);
+        imp.selected.add(key);
+    }
+    function chooseSource(key) {
+        if (imp.adding) return;
+        const r = imp.results.find(t => t.key === key);
+        if (!r || !canImport(r)) return;
+        const current = imp.sources.get(key);
+        UI.modal({ title: `Audio source — ${r.name}`, dismissable: false,
+            body: `<p class="muted">Supply audio you are authorized to host. Apple is used for metadata only.</p>
+                <label class="field"><span>Local audio file (up to 50 MB)</span><input id="impOneFile" type="file" accept="audio/*,.mp3,.flac,.m4a,.wav,.ogg,.opus,.aac"></label>
+                <label class="field"><span>Or direct HTTPS audio URL (CORS required)</span><input id="impOneUrl" type="url" placeholder="https://…" value="${typeof current === 'string' ? esc(current) : ''}"></label>
+                <p class="muted small">${current instanceof File ? `Current file: ${esc(current.name)}` : ''}</p>`,
+            actions: [{ label: 'Cancel' }, { label: 'Clear source', onClick: api => { imp.sources.delete(key); imp.selected.delete(key); api.close(); renderResults(); } },
+                { label: 'Use source', primary: true, onClick: api => {
+                    const file = api.el.querySelector('#impOneFile').files[0];
+                    const url = api.el.querySelector('#impOneUrl').value.trim();
+                    if (!file && !url && !(current instanceof File)) { UI.toast('Choose a file or enter a direct audio URL.', { error: true }); return; }
+                    if (!file && url) { try { if (new URL(url).protocol !== 'https:') throw new Error(); } catch { UI.toast('Enter a valid HTTPS URL.', { error: true }); return; } }
+                    assignSource(key, file || url || current); api.close(); renderResults();
+                } }]
+        });
+    }
+    function matchFiles(files) {
+        const normalize = s => String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+        const have = libraryIndex();
+        const unmatched = []; let matched = 0;
+        for (const f of files) {
+            const filename = normalize(f.name.replace(/\.[^.]+$/, '').replace(/^\d{1,3}[ ._-]+/, ''));
+            const matches = imp.results.filter(r => {
+                const title = normalize(r.name), artist = normalize(r.artist);
+                return canImport(r, have) && [title, artist + title, title + artist].includes(filename);
+            });
+            if (matches.length === 1 && !imp.sources.has(matches[0].key)) { assignSource(matches[0].key, f); matched++; }
+            else unmatched.push(f.name);
+        }
+        imp.report = `${matched} file(s) matched. Review assignments before importing.` + (unmatched.length ? ` Unmatched or already assigned: ${unmatched.join(', ')}. Use Set audio on the correct song.` : '');
+        renderResults();
     }
 
     function importer(body) {
-        const countries = [['us', 'United States'], ['gb', 'United Kingdom'], ['jp', 'Japan']];
+        const countries = [['us', 'United States'], ['gb', 'United Kingdom'], ['jp', 'Japan'], ['vn', 'Vietnam']];
         body.innerHTML = `
-            <div class="callout info imp-note">
-                <i class="fas fa-circle-info"></i>
-                <div>
-                    <strong>Songs are added with Apple’s official 30-second previews</strong>
-                    <p>Title, artist, genre and artwork come from Apple Music. The audio streams from Apple, so it uses none of your R2 space.
-                    Have the full song file? Open <a href="#/admin/tracks">Tracks</a>, press <i class="fas fa-pen" aria-label="edit"></i> and upload it to replace the preview.</p>
-                </div>
-            </div>
+            <div class="callout info imp-note"><i class="fas fa-circle-info"></i><div>
+                <strong>Import full songs to R2</strong><p>Search Apple for title, artist, genre and artwork. Assign your authorized full audio files or direct HTTPS URLs, then import. Existing preview tracks are upgraded in place. Apple previews are for audition only.</p>
+            </div></div>
             <form class="imp-form" id="impForm">
-                <label class="searchbox"><i class="fas fa-magnifying-glass"></i><input id="impTerm" type="search" placeholder="Artist name, e.g. The Weeknd" value="${esc(imp.term)}" autocomplete="off" aria-label="Artist name"></label>
-                <label class="field imp-select"><span>Store</span>
-                    <select id="impCountry">${countries.map(([v, l]) => `<option value="${v}"${v === imp.country ? ' selected' : ''}>${l}</option>`).join('')}</select>
-                </label>
-                <label class="field imp-select"><span>Save under genre</span>
-                    <select id="impGenre"><option value="">Apple’s genre</option>${CONFIG.quickGenres.map(g => `<option${g === imp.genre ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select>
-                </label>
+                <label class="searchbox"><i class="fas fa-magnifying-glass"></i><input id="impTerm" type="search" placeholder="Song or artist name" value="${esc(imp.term)}" autocomplete="off" aria-label="Song or artist"></label>
+                <label class="field imp-select"><span>Store</span><select id="impCountry">${countries.map(([v,l]) => `<option value="${v}"${v === imp.country ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+                <label class="field imp-select"><span>Save under genre</span><select id="impGenre"><option value="">Apple’s genre</option>${CONFIG.quickGenres.map(g => `<option${g === imp.genre ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
                 <button class="btn btn-primary" type="submit">Search</button>
             </form>
-            <div class="chips imp-quick" role="group" aria-label="Quick picks">
-                ${(CONFIG.importArtists || []).map(a => `<button type="button" class="chip${a.name.toLowerCase() === imp.term.toLowerCase() ? ' active' : ''}" data-imp-artist="${esc(a.name)}" data-genre="${esc(a.genre || '')}">${esc(a.name)}</button>`).join('')}
-            </div>
+            <div class="chips imp-quick" role="group" aria-label="Quick picks">${(CONFIG.importArtists || []).map(a => `<button type="button" class="chip${a.name.toLowerCase() === imp.term.toLowerCase() ? ' active' : ''}" data-imp-artist="${esc(a.name)}" data-genre="${esc(a.genre || '')}">${esc(a.name)}</button>`).join('')}</div>
             <div id="impResults" aria-live="polite"></div>`;
-
         const term = body.querySelector('#impTerm');
         term.addEventListener('input', () => { imp.term = term.value; });
         body.querySelector('#impCountry').addEventListener('change', e => { imp.country = e.target.value; if (imp.term.trim()) runSearch(); });
-        body.querySelector('#impGenre').addEventListener('change', e => { imp.genre = e.target.value; });
+        body.querySelector('#impGenre').addEventListener('change', e => { imp.genre = e.target.value; renderResults(); });
         body.querySelector('#impForm').addEventListener('submit', e => { e.preventDefault(); runSearch(); });
         body.addEventListener('change', e => {
+            if (imp.adding) return;
+            if (e.target.id === 'impBulk') { matchFiles([...e.target.files]); return; }
             const box = e.target.closest('[data-imp-key]');
             if (box) { box.checked ? imp.selected.add(box.dataset.impKey) : imp.selected.delete(box.dataset.impKey); syncImportBar(); return; }
             if (e.target.id === 'impAll') {
                 const have = libraryIndex();
-                imp.results.forEach(r => { if (!have.has(r.key)) e.target.checked ? imp.selected.add(r.key) : imp.selected.delete(r.key); });
+                imp.results.forEach(r => { if (canImport(r, have) && imp.sources.has(r.key)) e.target.checked ? imp.selected.add(r.key) : imp.selected.delete(r.key); });
                 renderResults();
             }
         });
         renderResults();
         return stopAudition;
     }
-
     function renderResults() {
         const box = document.getElementById('impResults');
         if (!box) return;
+        const body = box.closest('.admin-body');
+        body?.querySelectorAll('#impForm input, #impForm select, #impForm button, [data-imp-artist]').forEach(el => { el.disabled = imp.adding; });
         if (imp.loading) { box.innerHTML = `<p class="muted imp-status"><i class="fas fa-spinner fa-spin"></i> Searching Apple Music…</p>`; return; }
         if (imp.error) { box.innerHTML = `<p class="err imp-status">${esc(imp.error)}</p>`; return; }
-        if (!imp.results.length) {
-            box.innerHTML = imp.term.trim() && imp.searched
-                ? UI.empty('fa-magnifying-glass', 'No songs found', 'Try another spelling or switch the store.')
-                : `<p class="muted imp-status">Pick an artist above or search for one.</p>`;
-            return;
-        }
+        if (!imp.results.length) { box.innerHTML = `<p class="muted imp-status">${imp.searched ? 'No matching songs found.' : 'Search for a song or artist above.'}</p>`; return; }
         const have = libraryIndex();
-        const fresh = imp.results.filter(r => !have.has(r.key));
-        const allOn = fresh.length > 0 && fresh.every(r => imp.selected.has(r.key));
+        const ready = imp.results.filter(r => canImport(r, have) && imp.sources.has(r.key));
         box.innerHTML = `
-            <div class="imp-bar">
-                <label class="imp-check"><input type="checkbox" id="impAll"${allOn ? ' checked' : ''}${fresh.length && !imp.adding ? '' : ' disabled'}><span>Select all new (${fresh.length})</span></label>
-                <span class="muted">${plural(imp.results.length, 'song')} · ${num(imp.results.length - fresh.length)} already in your library</span>
-                <span class="spacer"></span>
-                <button class="btn btn-primary" data-imp-add></button>
-            </div>
-            <div class="imp-list">
-                ${imp.results.map(r => {
-                    const id = have.get(r.key);
-                    return `
-                    <div class="imp-row${id ? ' in-lib' : ''}${audition.key === r.key ? ' auditioning' : ''}" data-row="${esc(r.key)}">
-                        <label class="imp-check"><input type="checkbox" data-imp-key="${esc(r.key)}"${!id && imp.selected.has(r.key) ? ' checked' : ''}${id || imp.adding ? ' disabled' : ''}><span class="sr-only">Select ${esc(r.name)}</span></label>
-                        <button class="imp-art" type="button" data-imp-play="${esc(r.key)}" aria-label="Play preview of ${esc(r.name)}">
-                            <img src="${esc(r.thumb)}" alt="" loading="lazy"><span class="imp-art-icon"><i class="fas fa-play"></i><i class="fas fa-pause"></i></span>
-                        </button>
-                        <span class="imp-text">
-                            <strong>${esc(r.name)}${r.explicit ? ' <span class="explicit-tag" title="Explicit">E</span>' : ''}</strong>
-                            <small class="muted">${esc(r.artist)}${r.album ? ` · ${esc(r.album)}` : ''}</small>
-                        </span>
-                        <span class="imp-genre muted">${esc(imp.genre || r.genre)}</span>
-                        <span class="imp-year muted">${esc(r.year)}</span>
-                        <span class="imp-dur muted">${UI.time(r.duration)}</span>
-                        <span class="imp-state">${id ? `<a class="badge synced" href="#/track/${enc(id)}"><i class="fas fa-check"></i> In library</a>` : ''}</span>
-                    </div>`;
-                }).join('')}
-            </div>`;
+            <div class="imp-bar"><label class="btn btn-light btn-sm"><i class="fas fa-folder-open"></i> Match local files <input id="impBulk" type="file" multiple accept="audio/*,.mp3,.flac,.m4a,.wav,.ogg,.opus,.aac" hidden ${imp.adding ? 'disabled' : ''}></label>
+                <label class="imp-check"><input type="checkbox" id="impAll"${ready.length && ready.every(r => imp.selected.has(r.key)) ? ' checked' : ''}${!ready.length || imp.adding ? ' disabled' : ''}> Select ready (${ready.length})</label>
+                <span class="spacer"></span><button class="btn btn-primary" data-imp-add></button></div>
+            <p class="muted small">${esc(imp.report || 'Match files named Title.mp3 or Artist - Title.mp3, or use Set audio for each track.')}</p>
+            <div class="imp-list">${imp.results.map(r => {
+                const id = have.get(r.key), t = Store.track(id), eligible = canImport(r, have), source = imp.sources.get(r.key);
+                const label = source instanceof File ? `${source.name} · ${bytes(source.size)}` : source ? 'Direct URL assigned' : '';
+                return `<div class="imp-row${!eligible ? ' in-lib' : ''}${audition.key === r.key ? ' auditioning' : ''}" data-row="${esc(r.key)}">
+                    <label class="imp-check"><input type="checkbox" data-imp-key="${esc(r.key)}"${eligible && source && imp.selected.has(r.key) ? ' checked' : ''}${!eligible || !source || imp.adding ? ' disabled' : ''}><span class="sr-only">Select ${esc(r.name)}</span></label>
+                    <button class="imp-art" type="button" data-imp-play="${esc(r.key)}" ${!r.preview || imp.adding ? 'disabled' : ''} aria-label="Audition preview of ${esc(r.name)}"><img src="${esc(r.thumb)}" alt="" loading="lazy"><span class="imp-art-icon"><i class="fas fa-play"></i><i class="fas fa-pause"></i></span></button>
+                    <span class="imp-text"><strong>${esc(r.name)}</strong><small class="muted">${esc(r.artist)}${r.album ? ` · ${esc(r.album)}` : ''}</small><small class="muted" title="${esc(label)}">${esc(label)}</small></span>
+                    <span class="imp-genre muted">${esc(imp.genre || r.genre)}</span><span class="imp-year muted">${esc(r.year)}</span><span class="imp-dur muted" title="Expected full duration">${UI.time(r.duration)}</span>
+                    <span class="imp-state">${eligible ? `<button type="button" class="btn btn-light btn-sm" data-imp-source="${esc(r.key)}" ${imp.adding ? 'disabled' : ''}>${source ? 'Change audio' : t ? 'Upgrade' : 'Set audio'}</button>` : `<a class="badge synced" href="#/track/${enc(id)}">Stored audio</a>`}</span></div>`;
+            }).join('')}</div>`;
         syncImportBar();
     }
-
     function syncImportBar() {
         const btn = document.querySelector('[data-imp-add]');
         if (!btn) return;
         const have = libraryIndex();
-        const n = imp.results.filter(r => !have.has(r.key) && imp.selected.has(r.key)).length;
+        const ready = imp.results.filter(r => canImport(r, have) && imp.sources.has(r.key));
+        const n = ready.filter(r => imp.selected.has(r.key)).length;
         btn.disabled = imp.adding || !n;
-        btn.innerHTML = imp.adding ? `<i class="fas fa-spinner fa-spin"></i> ${esc(imp.progress)}` : `<i class="fas fa-plus"></i> Add ${plural(n, 'song')}`;
+        btn.textContent = imp.adding ? imp.progress : `Import ${plural(n, 'full song')} to R2`;
         const all = document.getElementById('impAll');
-        const fresh = imp.results.filter(r => !have.has(r.key));
-        if (all) all.checked = fresh.length > 0 && fresh.every(r => imp.selected.has(r.key));
+        if (all) all.checked = ready.length > 0 && ready.every(r => imp.selected.has(r.key));
     }
-
+    let searchSequence = 0;
     async function runSearch() {
         const term = imp.term.trim();
         if (!term || imp.adding) return;
-        stopAudition();
-        imp.loading = true;
-        imp.error = '';
+        const seq = ++searchSequence;
+        stopAudition(); imp.loading = true; imp.error = ''; imp.report = '';
         renderResults();
         try {
-            imp.results = await Store.searchCatalog(term, { country: imp.country });
-            // Pre-tick only new songs by the artist searched for (search also matches similar names)
-            const have = libraryIndex();
-            const want = term.toLowerCase();
-            imp.selected = new Set(imp.results.filter(r => !have.has(r.key) && r.artist.toLowerCase().includes(want)).map(r => r.key));
-        } catch (e) {
-            imp.results = [];
-            imp.error = e.message === 'Failed to fetch' ? 'Couldn’t reach Apple Music. Check your connection and try again.' : e.message;
-        }
-        imp.loading = false;
-        imp.searched = true;
-        renderResults();
+            const results = await Store.searchCatalog(term, { country: imp.country, artistOnly: false });
+            if (seq !== searchSequence) return;
+            imp.results = results;
+            imp.selected = new Set(); imp.sources.clear();
+        } catch (e) { if (seq !== searchSequence) return; imp.results = []; imp.error = e.message; }
+        imp.loading = false; imp.searched = true; renderResults();
     }
-
     async function runImport() {
-        if (imp.adding) return;
+        if (imp.adding || !Store.isAdmin()) return;
         const have = libraryIndex();
-        const items = imp.results
-            .filter(r => !have.has(r.key) && imp.selected.has(r.key))
-            .map(r => ({ ...r, genre: imp.genre || r.genre }));
+        const items = imp.results.filter(r => canImport(r, have) && imp.selected.has(r.key) && imp.sources.has(r.key)).map(r => ({ ...r, genre: imp.genre || r.genre, source: imp.sources.get(r.key) }));
         if (!items.length) return;
-        imp.adding = true;
-        imp.progress = `Adding 0 of ${items.length}…`;
-        renderResults();
-        let res;
+        stopAudition(); imp.adding = true; imp.progress = `Importing 0/${items.length}`; renderResults();
         try {
-            res = await Store.importCatalog(items, (d, n) => { imp.progress = `Adding ${d} of ${n}…`; syncImportBar(); });
-        } catch (e) {
-            res = { added: 0, skipped: 0, failed: [{ error: e.message }] };
-        }
-        imp.adding = false;
-        items.forEach(it => imp.selected.delete(it.key));
-        renderResults();
-        if (res.added) UI.toast(`Added ${plural(res.added, 'song')} to your library`);
-        if (res.failed.length) UI.toast(`${plural(res.failed.length, 'song')} couldn’t be added: ${res.failed[0].error}`, { error: true });
+            const res = await Store.importCatalog(items, (d, n, status) => { imp.progress = `${d}/${n} · ${status || 'Processed'}`; syncImportBar(); });
+            res.completed.forEach(key => { imp.selected.delete(key); imp.sources.delete(key); });
+            imp.report = `Added ${res.added}, upgraded ${res.upgraded}, skipped ${res.skipped}, failed ${res.failed.length}.` + res.failed.map(f => ` ${f.name}: ${f.error}`).join('');
+            UI.toast(imp.report.slice(0, 240), { error: !!res.failed.length });
+        } catch (e) { imp.report = e.message; UI.toast(e.message, { error: true }); }
+        finally { imp.adding = false; renderResults(); }
     }
 
     function toggleAudition(key) {
         const r = imp.results.find(x => x.key === key);
-        if (!r) return;
+        if (!r || !r.preview || imp.adding) return;
         if (audition.key === key) { stopAudition(); return; }
         stopAudition();
         if (Player.isPlaying()) Player.pause();
@@ -1061,7 +1066,8 @@ const Admin = (() => {
                             const file = api.el.querySelector('#etFile').files[0];
                             if (file) {
                                 const label = api.el.querySelector('#etFileName');
-                                patch.fileUrl = await Store.uploadFile(file, p => { label.textContent = `Uploading ${Math.round(p * 100)}%`; });
+                                const uploaded = await Store.uploadFullAudio(file, t.name, 0, status => { label.textContent = status; });
+                                patch.fileUrl = uploaded.fileUrl;
                             }
                             await Store.updateTrack(id, patch);
                             api.close();
