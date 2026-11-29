@@ -352,7 +352,7 @@ const UI = (() => {
                     ${o.cover ? `<div class="tt-art">${img(t.cover, 'tt-cover', '')}<button class="tt-art-play" data-action="row-play" tabindex="-1" aria-hidden="true">${playIcons()}</button></div>` : ''}
                     <div class="tt-text">
                         <a class="tt-name" href="#/track/${enc(t.id)}">${esc(t.name)}</a>
-                        ${o.artist ? `<span class="tt-artist">${artistLinks(t)}</span>` : ''}
+                        ${o.artist ? `<span class="tt-artist">${artistLinks(t)}${t.preview ? ' · 30s preview' : ''}</span>` : ''}
                     </div>
                 </div>
                 ${o.genre ? `<div class="tt-genre"><a href="#/genre/${enc(t.genre)}">${esc(t.genre)}</a></div>` : ''}
@@ -375,7 +375,7 @@ const UI = (() => {
                     <button class="card-play" data-action="card-play" aria-label="Play ${esc(t.name)}">${playIcons()}</button>
                 </div>
                 <a class="card-title" href="#/track/${enc(t.id)}">${esc(t.name)}</a>
-                <div class="card-sub">${sub !== undefined ? sub : artistLinks(t)}</div>
+                <div class="card-sub">${sub !== undefined ? sub : artistLinks(t)}${t.preview ? ' · 30s preview' : ''}</div>
             </article>`;
     }
 

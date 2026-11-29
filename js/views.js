@@ -318,10 +318,11 @@ const Views = (() => {
         artist: { label: 'Artist', fn: (a, b) => a.artist.localeCompare(b.artist) || a.name.localeCompare(b.name) }
     };
     let allSort = 'added';
+    let allSource = 'all';
 
     function all(el) {
-        const tracks = [...Store.tracks()].sort(SORTS[allSort].fn);
-        const key = UI.ctx(tracks.map(t => t.id), { type: 'all', id: '', label: 'All tracks', href: '#/all' });
+        const tracks = Store.tracks().filter(t => allSource === 'all' || (allSource === 'preview' ? t.preview : t.file && !t.preview)).sort(SORTS[allSort].fn);
+        const key = UI.ctx(tracks.map(t => t.id), { type: 'all', id: allSource === 'all' ? '' : allSource, label: 'All tracks', href: '#/all' });
         const totalPlays = tracks.reduce((s, t) => s + t.plays, 0);
         const sortSelect = `
             <label class="sort-select">
@@ -333,9 +334,10 @@ const Views = (() => {
             ${hero({ kind: 'Library', title: 'All tracks', art: `<div class="liked-art hero-cover alt2"><i class="fas fa-database"></i></div>`,
                 meta: `${plural(tracks.length, 'song')} · ${plural(Store.artists().length, 'artist')} · ${num(totalPlays)} plays` })}
             <div class="page-body">
-                ${actionbar(key, 'all:', `<span class="spacer"></span>${sortSelect}`)}
+                ${actionbar(key, 'all:' + (allSource === 'all' ? '' : allSource), `<span class="spacer"></span><label class="sort-select"><span class="sr-only">Audio source</span><select id="allSource">${[['all','All audio'],['stored','Stored audio'],['preview','Apple previews']].map(([v,l]) => `<option value="${v}"${v === allSource ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${sortSelect}`)}
                 ${tracks.length ? UI.trackTable(tracks, key, { added: true }) : UI.empty('fa-compact-disc', 'No tracks yet', '')}
             </div>`);
+        root.querySelector('#allSource').addEventListener('change', e => { allSource = e.target.value; all(el); App.syncPlayingUI(); });
         root.querySelector('#allSort').addEventListener('change', e => { allSort = e.target.value; all(el); App.syncPlayingUI(); });
         App.setPageColor([28, 52, 72]);
     }
@@ -535,7 +537,7 @@ const Views = (() => {
                         <a class="tag" href="#/genre/${enc(t.genre)}">#${esc(t.genre)}</a>
                         <span>${esc(UI.ago(t.createdAt))}</span>
                         ${t.preview ? `<span class="badge plain" title="Apple’s official 30-second preview"><i class="fas fa-clock"></i> 30s preview</span>
-                        <a class="sc-apple" href="https://music.apple.com/us/search?term=${enc(t.name + ' ' + t.artist)}" target="_blank" rel="noopener"><i class="fab fa-apple"></i> Full song</a>` : ''}
+                        <a class="sc-apple" href="https://music.apple.com/us/search?term=${enc(t.name + ' ' + t.artist)}" target="_blank" rel="noopener"><i class="fab fa-apple"></i> Full song</a>` : t.file ? '<span class="badge synced">Stored audio</span>' : ''}
                     </div>
                     <div class="sc-progress">
                         <span class="time" data-time-cur>0:00</span>
