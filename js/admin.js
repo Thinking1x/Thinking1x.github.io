@@ -10,6 +10,7 @@ const Admin = (() => {
         ['overview', 'Overview', 'fa-gauge-high'],
         ['storage', 'Storage', 'fa-hard-drive'],
         ['lyrics', 'Lyrics', 'fa-microphone-lines'],
+        ['import', 'Add songs', 'fa-square-plus'],
         ['users', 'Users', 'fa-users'],
         ['tracks', 'Tracks', 'fa-compact-disc'],
         ['tools', 'Tools', 'fa-screwdriver-wrench']
@@ -81,6 +82,7 @@ const Admin = (() => {
             case 'overview': overview(body); break;
             case 'storage': storage(body); break;
             case 'lyrics': return lyrics(body, id);
+            case 'import': return importer(body);
             case 'users': users(body); break;
             case 'tracks': tracks(body); break;
             default: tools(body);
@@ -113,6 +115,19 @@ const Admin = (() => {
         const del = e.target.closest('[data-del-track]');
         if (del) { App.deleteTrack(del.dataset.delTrack); return; }
         if (e.target.closest('[data-patch]')) { runPatcher(body); return; }
+        const pick = e.target.closest('[data-imp-artist]');
+        if (pick) {
+            imp.term = pick.dataset.impArtist;
+            if (pick.dataset.genre) imp.genre = pick.dataset.genre;
+            const t = body.querySelector('#impTerm'); if (t) t.value = imp.term;
+            const g = body.querySelector('#impGenre'); if (g) g.value = imp.genre;
+            body.querySelectorAll('[data-imp-artist]').forEach(c => c.classList.toggle('active', c === pick));
+            runSearch();
+            return;
+        }
+        const aud = e.target.closest('[data-imp-play]');
+        if (aud) { toggleAudition(aud.dataset.impPlay); return; }
+        if (e.target.closest('[data-imp-add]')) { runImport(); return; }
         if (e.target.closest('[data-storage-refresh]')) runStorageCheck();
     }
 
@@ -782,6 +797,191 @@ const Admin = (() => {
         });
     }
 
+    // ==========================================
+    // ADD SONGS (Apple catalogue → Appwrite)
+    // ==========================================
+    // Lives outside the DOM so a re-render (e.g. after tracks change) keeps it.
+    const imp = { term: '', country: 'us', genre: '', results: [], selected: new Set(), loading: false, searched: false, adding: false, progress: '', error: '' };
+    const audition = { audio: null, key: null };
+
+    function stopAudition() {
+        const a = audition.audio;
+        audition.audio = null; // cleared first so the error handler ignores the unload below
+        if (a) { a.pause(); a.removeAttribute('src'); a.load(); }
+        audition.key = null;
+        document.querySelectorAll('.imp-row.auditioning').forEach(r => r.classList.remove('auditioning'));
+    }
+
+    function libraryIndex() {
+        return new Map(Store.tracks().map(t => [Store.songKey(t.name, t.artist), t.id]));
+    }
+
+    function importer(body) {
+        const countries = [['us', 'United States'], ['gb', 'United Kingdom'], ['jp', 'Japan']];
+        body.innerHTML = `
+            <div class="callout info imp-note">
+                <i class="fas fa-circle-info"></i>
+                <div>
+                    <strong>Songs are added with Apple’s official 30-second previews</strong>
+                    <p>Title, artist, genre and artwork come from Apple Music. The audio streams from Apple, so it uses none of your R2 space.
+                    Have the full song file? Open <a href="#/admin/tracks">Tracks</a>, press <i class="fas fa-pen" aria-label="edit"></i> and upload it to replace the preview.</p>
+                </div>
+            </div>
+            <form class="imp-form" id="impForm">
+                <label class="searchbox"><i class="fas fa-magnifying-glass"></i><input id="impTerm" type="search" placeholder="Artist name, e.g. The Weeknd" value="${esc(imp.term)}" autocomplete="off" aria-label="Artist name"></label>
+                <label class="field imp-select"><span>Store</span>
+                    <select id="impCountry">${countries.map(([v, l]) => `<option value="${v}"${v === imp.country ? ' selected' : ''}>${l}</option>`).join('')}</select>
+                </label>
+                <label class="field imp-select"><span>Save under genre</span>
+                    <select id="impGenre"><option value="">Apple’s genre</option>${CONFIG.quickGenres.map(g => `<option${g === imp.genre ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select>
+                </label>
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+            <div class="chips imp-quick" role="group" aria-label="Quick picks">
+                ${(CONFIG.importArtists || []).map(a => `<button type="button" class="chip${a.name.toLowerCase() === imp.term.toLowerCase() ? ' active' : ''}" data-imp-artist="${esc(a.name)}" data-genre="${esc(a.genre || '')}">${esc(a.name)}</button>`).join('')}
+            </div>
+            <div id="impResults" aria-live="polite"></div>`;
+
+        const term = body.querySelector('#impTerm');
+        term.addEventListener('input', () => { imp.term = term.value; });
+        body.querySelector('#impCountry').addEventListener('change', e => { imp.country = e.target.value; if (imp.term.trim()) runSearch(); });
+        body.querySelector('#impGenre').addEventListener('change', e => { imp.genre = e.target.value; });
+        body.querySelector('#impForm').addEventListener('submit', e => { e.preventDefault(); runSearch(); });
+        body.addEventListener('change', e => {
+            const box = e.target.closest('[data-imp-key]');
+            if (box) { box.checked ? imp.selected.add(box.dataset.impKey) : imp.selected.delete(box.dataset.impKey); syncImportBar(); return; }
+            if (e.target.id === 'impAll') {
+                const have = libraryIndex();
+                imp.results.forEach(r => { if (!have.has(r.key)) e.target.checked ? imp.selected.add(r.key) : imp.selected.delete(r.key); });
+                renderResults();
+            }
+        });
+        renderResults();
+        return stopAudition;
+    }
+
+    function renderResults() {
+        const box = document.getElementById('impResults');
+        if (!box) return;
+        if (imp.loading) { box.innerHTML = `<p class="muted imp-status"><i class="fas fa-spinner fa-spin"></i> Searching Apple Music…</p>`; return; }
+        if (imp.error) { box.innerHTML = `<p class="err imp-status">${esc(imp.error)}</p>`; return; }
+        if (!imp.results.length) {
+            box.innerHTML = imp.term.trim() && imp.searched
+                ? UI.empty('fa-magnifying-glass', 'No songs found', 'Try another spelling or switch the store.')
+                : `<p class="muted imp-status">Pick an artist above or search for one.</p>`;
+            return;
+        }
+        const have = libraryIndex();
+        const fresh = imp.results.filter(r => !have.has(r.key));
+        const allOn = fresh.length > 0 && fresh.every(r => imp.selected.has(r.key));
+        box.innerHTML = `
+            <div class="imp-bar">
+                <label class="imp-check"><input type="checkbox" id="impAll"${allOn ? ' checked' : ''}${fresh.length && !imp.adding ? '' : ' disabled'}><span>Select all new (${fresh.length})</span></label>
+                <span class="muted">${plural(imp.results.length, 'song')} · ${num(imp.results.length - fresh.length)} already in your library</span>
+                <span class="spacer"></span>
+                <button class="btn btn-primary" data-imp-add></button>
+            </div>
+            <div class="imp-list">
+                ${imp.results.map(r => {
+                    const id = have.get(r.key);
+                    return `
+                    <div class="imp-row${id ? ' in-lib' : ''}${audition.key === r.key ? ' auditioning' : ''}" data-row="${esc(r.key)}">
+                        <label class="imp-check"><input type="checkbox" data-imp-key="${esc(r.key)}"${!id && imp.selected.has(r.key) ? ' checked' : ''}${id || imp.adding ? ' disabled' : ''}><span class="sr-only">Select ${esc(r.name)}</span></label>
+                        <button class="imp-art" type="button" data-imp-play="${esc(r.key)}" aria-label="Play preview of ${esc(r.name)}">
+                            <img src="${esc(r.thumb)}" alt="" loading="lazy"><span class="imp-art-icon"><i class="fas fa-play"></i><i class="fas fa-pause"></i></span>
+                        </button>
+                        <span class="imp-text">
+                            <strong>${esc(r.name)}${r.explicit ? ' <span class="explicit-tag" title="Explicit">E</span>' : ''}</strong>
+                            <small class="muted">${esc(r.artist)}${r.album ? ` · ${esc(r.album)}` : ''}</small>
+                        </span>
+                        <span class="imp-genre muted">${esc(imp.genre || r.genre)}</span>
+                        <span class="imp-year muted">${esc(r.year)}</span>
+                        <span class="imp-dur muted">${UI.time(r.duration)}</span>
+                        <span class="imp-state">${id ? `<a class="badge synced" href="#/track/${enc(id)}"><i class="fas fa-check"></i> In library</a>` : ''}</span>
+                    </div>`;
+                }).join('')}
+            </div>`;
+        syncImportBar();
+    }
+
+    function syncImportBar() {
+        const btn = document.querySelector('[data-imp-add]');
+        if (!btn) return;
+        const have = libraryIndex();
+        const n = imp.results.filter(r => !have.has(r.key) && imp.selected.has(r.key)).length;
+        btn.disabled = imp.adding || !n;
+        btn.innerHTML = imp.adding ? `<i class="fas fa-spinner fa-spin"></i> ${esc(imp.progress)}` : `<i class="fas fa-plus"></i> Add ${plural(n, 'song')}`;
+        const all = document.getElementById('impAll');
+        const fresh = imp.results.filter(r => !have.has(r.key));
+        if (all) all.checked = fresh.length > 0 && fresh.every(r => imp.selected.has(r.key));
+    }
+
+    async function runSearch() {
+        const term = imp.term.trim();
+        if (!term || imp.adding) return;
+        stopAudition();
+        imp.loading = true;
+        imp.error = '';
+        renderResults();
+        try {
+            imp.results = await Store.searchCatalog(term, { country: imp.country });
+            // Pre-tick only new songs by the artist searched for (search also matches similar names)
+            const have = libraryIndex();
+            const want = term.toLowerCase();
+            imp.selected = new Set(imp.results.filter(r => !have.has(r.key) && r.artist.toLowerCase().includes(want)).map(r => r.key));
+        } catch (e) {
+            imp.results = [];
+            imp.error = e.message === 'Failed to fetch' ? 'Couldn’t reach Apple Music. Check your connection and try again.' : e.message;
+        }
+        imp.loading = false;
+        imp.searched = true;
+        renderResults();
+    }
+
+    async function runImport() {
+        if (imp.adding) return;
+        const have = libraryIndex();
+        const items = imp.results
+            .filter(r => !have.has(r.key) && imp.selected.has(r.key))
+            .map(r => ({ ...r, genre: imp.genre || r.genre }));
+        if (!items.length) return;
+        imp.adding = true;
+        imp.progress = `Adding 0 of ${items.length}…`;
+        renderResults();
+        let res;
+        try {
+            res = await Store.importCatalog(items, (d, n) => { imp.progress = `Adding ${d} of ${n}…`; syncImportBar(); });
+        } catch (e) {
+            res = { added: 0, skipped: 0, failed: [{ error: e.message }] };
+        }
+        imp.adding = false;
+        items.forEach(it => imp.selected.delete(it.key));
+        renderResults();
+        if (res.added) UI.toast(`Added ${plural(res.added, 'song')} to your library`);
+        if (res.failed.length) UI.toast(`${plural(res.failed.length, 'song')} couldn’t be added: ${res.failed[0].error}`, { error: true });
+    }
+
+    function toggleAudition(key) {
+        const r = imp.results.find(x => x.key === key);
+        if (!r) return;
+        if (audition.key === key) { stopAudition(); return; }
+        stopAudition();
+        if (Player.isPlaying()) Player.pause();
+        const a = new Audio(r.preview);
+        a.volume = Player.volume();
+        a.addEventListener('ended', () => { if (audition.audio === a) stopAudition(); });
+        a.addEventListener('error', () => {
+            if (audition.audio !== a) return; // we stopped it ourselves
+            stopAudition();
+            UI.toast('This preview couldn’t be played', { error: true });
+        });
+        audition.audio = a;
+        audition.key = key;
+        a.play().catch(() => {});
+        const row = document.querySelector(`.imp-row[data-row="${CSS.escape(key)}"]`);
+        if (row) row.classList.add('auditioning');
+    }
+
     // Each fixed cover re-renders the page, so the log lives outside the DOM.
     let patching = false;
     let patchLog = '';
@@ -837,6 +1037,10 @@ const Admin = (() => {
                         <label class="field"><span>Artist</span><input id="etArtist" value="${esc(t.artist)}"></label>
                         <label class="field"><span>Genre</span><input id="etGenre" value="${esc(t.genre)}"></label>
                         <label class="field"><span>Cover URL</span><input id="etCover" value="${esc(t.hasCover ? t.cover : '')}"></label>
+                        <div class="field"><span>Audio</span>
+                            <p class="muted small et-audio">${t.preview ? '<i class="fas fa-clock"></i> Apple 30-second preview. Upload the full song to replace it.' : t.file ? '<i class="fas fa-hard-drive"></i> Full song file in R2' : 'No audio file'}</p>
+                            <label class="btn btn-light btn-sm et-file"><i class="fas fa-upload"></i> <span id="etFileName">${t.preview ? 'Upload full song' : 'Replace audio file'}</span><input id="etFile" type="file" accept="audio/*" hidden></label>
+                        </div>
                         <a class="btn btn-ghost btn-sm" href="#/admin/lyrics/${enc(t.id)}" data-modal-close><i class="fas fa-microphone-lines"></i> Edit lyrics in the lyrics editor</a>
                     </div>
                 </div>`,
@@ -848,12 +1052,18 @@ const Admin = (() => {
                         if (!q('#etName')) return;
                         api.setBusy(true);
                         try {
-                            await Store.updateTrack(id, {
+                            const patch = {
                                 name: q('#etName'),
                                 artist: q('#etArtist') || 'Unknown Artist',
                                 genre: (q('#etGenre') || 'UNCATEGORIZED').toUpperCase(),
                                 coverUrl: q('#etCover') || CONFIG.defaultCover
-                            });
+                            };
+                            const file = api.el.querySelector('#etFile').files[0];
+                            if (file) {
+                                const label = api.el.querySelector('#etFileName');
+                                patch.fileUrl = await Store.uploadFile(file, p => { label.textContent = `Uploading ${Math.round(p * 100)}%`; });
+                            }
+                            await Store.updateTrack(id, patch);
                             api.close();
                             UI.toast('Song updated');
                         } catch (e) {
@@ -867,6 +1077,11 @@ const Admin = (() => {
                 const coverInput = api.el.querySelector('#etCover');
                 const preview = api.el.querySelector('.edit-art img');
                 coverInput.addEventListener('change', () => { preview.src = coverInput.value || CONFIG.defaultCover; });
+                const fileInput = api.el.querySelector('#etFile');
+                fileInput.addEventListener('change', () => {
+                    const f = fileInput.files[0];
+                    if (f) api.el.querySelector('#etFileName').textContent = f.name;
+                });
                 api.el.querySelector('#rematch').addEventListener('click', async e => {
                     e.target.disabled = true;
                     const url = await Store.fetchCoverArt(api.el.querySelector('#etName').value, api.el.querySelector('#etArtist').value);

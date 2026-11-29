@@ -39,7 +39,23 @@ const CONFIG = {
     playCountSeconds: 30,
 
     // Genres offered as quick picks in the upload form
-    quickGenres: ['J-POP', 'US-UK', 'K-POP', 'V-POP', 'REMIX', 'ANIME', 'LOFI', 'EDM']
+    quickGenres: ['J-POP', 'US-UK', 'K-POP', 'V-POP', 'REMIX', 'ANIME', 'LOFI', 'EDM'],
+
+    // Quick picks on Admin → Add songs (songs are saved under `genre`)
+    importArtists: [
+        { name: 'Fujii Kaze', genre: 'J-POP' },
+        { name: 'The Weeknd', genre: 'US-UK' },
+        { name: 'Justin Bieber', genre: 'US-UK' },
+        { name: 'Ed Sheeran', genre: 'US-UK' },
+        { name: 'Dua Lipa', genre: 'US-UK' },
+        { name: 'Taylor Swift', genre: 'US-UK' },
+        { name: 'Billie Eilish', genre: 'US-UK' },
+        { name: 'Bruno Mars', genre: 'US-UK' },
+        { name: 'Adele', genre: 'US-UK' },
+        { name: 'Harry Styles', genre: 'US-UK' },
+        { name: 'Olivia Rodrigo', genre: 'US-UK' },
+        { name: 'Coldplay', genre: 'US-UK' }
+    ]
 };
 
 const { Client, Databases, Account, ID, Query } = Appwrite;
