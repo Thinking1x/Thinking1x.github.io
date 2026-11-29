@@ -534,6 +534,8 @@ const Views = (() => {
                     <div class="sc-meta">
                         <a class="tag" href="#/genre/${enc(t.genre)}">#${esc(t.genre)}</a>
                         <span>${esc(UI.ago(t.createdAt))}</span>
+                        ${t.preview ? `<span class="badge plain" title="Apple’s official 30-second preview"><i class="fas fa-clock"></i> 30s preview</span>
+                        <a class="sc-apple" href="https://music.apple.com/us/search?term=${enc(t.name + ' ' + t.artist)}" target="_blank" rel="noopener"><i class="fab fa-apple"></i> Full song</a>` : ''}
                     </div>
                     <div class="sc-progress">
                         <span class="time" data-time-cur>0:00</span>

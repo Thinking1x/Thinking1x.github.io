@@ -60,6 +60,11 @@ const Store = (() => {
         return parts.length ? parts : ['Unknown Artist'];
     }
 
+    /** Apple's official 30-second previews stream from Apple, not from R2. */
+    function isPreviewUrl(url) {
+        try { return /(^|\.)itunes\.apple\.com$/.test(new URL(url).hostname); } catch { return false; }
+    }
+
     function mapTrack(doc) {
         const artist = (doc.artist || 'Unknown Artist').trim();
         const genre = (doc.genre || '').trim().toUpperCase() || 'UNCATEGORIZED';
@@ -70,6 +75,7 @@ const Store = (() => {
             artists: splitArtists(artist),
             genre,
             file: doc.fileUrl || '',
+            preview: isPreviewUrl(doc.fileUrl),
             cover: cleanCover(doc.coverUrl),
             hasCover: cleanCover(doc.coverUrl) !== CONFIG.defaultCover,
             lrc: doc.rawLrcText || '',
@@ -642,7 +648,7 @@ const Store = (() => {
     };
 
     async function scanTrackFiles(onProgress) {
-        const tracks = state.tracks.filter(t => t.file);
+        const tracks = state.tracks.filter(t => t.file && !t.preview); // previews use no R2 space
         const results = [];
         let done = 0, next = 0;
         const worker = async () => {
@@ -719,6 +725,79 @@ const Store = (() => {
         emit('lyrics', id);
     }
 
+    // ==========================================
+    // CATALOGUE IMPORT (Apple iTunes Search API)
+    // Adds real song details + artwork, with Apple's official
+    // 30-second preview as the audio. Nothing is copied to R2.
+    // ==========================================
+    // "Baby (feat. Ludacris)" and "Baby" are the same song; "Sorry (Remix)" is not.
+    const songKey = (name, artist) => {
+        const title = String(name)
+            .replace(/[([]\s*(feat\.?|ft\.?|with|featuring)\s[^)\]]*[)\]]/gi, '')
+            .replace(/\s+-\s+(single|radio edit|remaster(ed)?( \d{4})?)$/i, '');
+        return `${title}|${splitArtists(artist)[0]}`.toLowerCase().replace(/[^\p{L}\p{N}|]+/gu, '');
+    };
+
+    async function searchCatalog(term, { country = 'us', artistOnly = true, limit = 100 } = {}) {
+        const q = new URLSearchParams({ term, entity: 'song', limit: String(limit), country });
+        if (artistOnly) q.set('attribute', 'artistTerm');
+        const res = await fetch(`https://itunes.apple.com/search?${q}`);
+        if (!res.ok) throw new Error(res.status === 403 || res.status === 429 ? 'Apple is limiting searches right now. Wait a minute and try again.' : `Apple search failed (${res.status})`);
+        const data = await res.json();
+        const have = new Map(state.tracks.map(t => [songKey(t.name, t.artist), t.id]));
+        const seen = new Set();
+        const out = [];
+        for (const r of data.results || []) {
+            if (r.kind !== 'song' || !r.previewUrl || !r.trackName) continue;
+            const key = songKey(r.trackName, r.artistName);
+            if (seen.has(key)) continue; // same song on a single, album and deluxe edition
+            seen.add(key);
+            out.push({
+                key,
+                appleId: r.trackId,
+                name: r.trackName,
+                artist: r.artistName,
+                album: r.collectionName || '',
+                genre: (r.primaryGenreName || '').toUpperCase() || 'UNCATEGORIZED',
+                cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100bb', '600x600bb') : CONFIG.defaultCover,
+                thumb: r.artworkUrl100 || CONFIG.defaultCover,
+                preview: r.previewUrl,
+                duration: r.trackTimeMillis ? r.trackTimeMillis / 1000 : 0,
+                year: r.releaseDate ? r.releaseDate.slice(0, 4) : '',
+                explicit: r.trackExplicitness === 'explicit',
+                existingId: have.get(key) || null
+            });
+        }
+        return out;
+    }
+
+    async function importCatalog(items, onProgress) {
+        const have = new Set(state.tracks.map(t => songKey(t.name, t.artist)));
+        let added = 0, skipped = 0;
+        const failed = [];
+        try {
+            for (let i = 0; i < items.length; i++) {
+                const it = items[i];
+                if (have.has(it.key)) skipped++;
+                else {
+                    try {
+                        const doc = await databases.createDocument(DB, COL.tracks, ID.unique(), {
+                            name: it.name, artist: it.artist, genre: it.genre, fileUrl: it.preview, coverUrl: it.cover
+                        });
+                        state.tracks.push(mapTrack(doc));
+                        have.add(it.key);
+                        added++;
+                    } catch (e) { failed.push({ name: it.name, error: e.message }); }
+                }
+                if (onProgress) onProgress(i + 1, items.length);
+            }
+        } finally {
+            // One refresh at the end instead of one per song
+            if (added) { indexTracks(); emit('tracks'); }
+        }
+        return { added, skipped, failed };
+    }
+
     return {
         on, emit,
         // session
@@ -727,6 +806,7 @@ const Store = (() => {
         // tracks
         loadTracks, tracks: () => state.tracks, track: id => state.byId.get(id) || null,
         incrementPlays, deleteTrack, updateTrack, createTrack, uploadFile, fetchCoverArt, scrubTitle, splitArtists,
+        searchCatalog, importCatalog, songKey,
         trending, newest,
         // playlists
         loadPlaylists, playlists: () => state.playlists, playlist, myPlaylists, isOwner, playlistTracks,
