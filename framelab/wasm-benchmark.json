@@ -1,0 +1,23 @@
+[
+    {
+        "engine":  "wasm",
+        "wallMs":  9944.814999997616,
+        "bytes":  1306363,
+        "frames":  60,
+        "ssim":  0.997885
+    },
+    {
+        "engine":  "wasm-mt",
+        "wallMs":  4492.129999995232,
+        "bytes":  1304953,
+        "frames":  60,
+        "ssim":  0.997884
+    },
+    {
+        "engine":  "native",
+        "wallMs":  473.70670000000246,
+        "bytes":  1368001,
+        "frames":  60,
+        "ssim":  0.997896
+    }
+]
