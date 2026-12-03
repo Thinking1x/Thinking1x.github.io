@@ -1,13 +1,14 @@
 # Thinking1x project hub
 
-Root `index.html` is the static project directory. Project cards use each application's existing visual identity: FrameLab emerald, W41IT orange, Chess cyan, Dodge blue, YouTube red (design choice), ECApp ember and Stick War muted bronze (archive theme). No new CDN, tracking or backend dependencies for the hub.
+Root `index.html` is the static project directory. Project cards use each application's existing visual identity: FrameLab emerald, Thinking’s Music Server orange, Chess cyan, Dodge blue and ECApp ember. No new CDN, tracking or backend dependencies for the hub.
 
 ## Deployment paths
 
 - `/framelab/` — existing build, untouched.
 - `/music-server/` — W41IT, copied from the previous root index and its css/js directories. The previous root css/js files remain for backward compatibility. Future music development should target `music-server/`; avoid updating two independent copies indefinitely.
-- `/chess/`, `/dodge/`, `/youtube/` — existing pages, untouched.
-- ECApp and Stick War link to GitHub project source, not broken launches. ECApp currently needs a Next.js production deployment; Stick War's referenced SWF is absent from its folder.
+- `/chess/` — refreshed cyan chess arena, existing chess.js game engine retained.
+- `/dodge/` — existing page, untouched.
+- ECApp links to GitHub project source until a Next.js production deployment is ready. YouTube Database and Stick War were removed at the owner's request; recover older versions from Git history if needed.
 
 Legacy W41IT URLs with hashes starting `#/` redirect to the music-server path with search and hash preserved. The plain root URL now intentionally displays the hub. Existing Appwrite and storage configuration was preserved, not rotated or reconfigured. The existing public demo credentials in the original W41IT HTML should be reviewed separately.
 
