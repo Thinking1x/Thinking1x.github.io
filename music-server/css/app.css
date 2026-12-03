@@ -1505,3 +1505,8 @@ body.is-playing .full-art img { transform: none; box-shadow: 0 30px 90px rgba(0,
     transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* Long display brand; preserve the existing accent and collapsed navigation. */
+.brand > span:last-child:not(.brand-mark) { min-width: 0; overflow-wrap: normal; line-height: 1.2; }
+.side-nav .brand { font-size: 17px; }
+.brand-lg { font-size: clamp(20px, 5vw, 25px); }
