@@ -2,6 +2,7 @@ const query = new URL(self.location.href).searchParams;
 const scope = self.registration.scope;
 const prefix = `framelab:${scope}:`;
 const name = prefix + query.get('v');
+const pages = ['index.html', 'patcher-lite.html'];
 const coreFiles = [
   'ffmpeg/manifest.json', 'ffmpeg/ffmpeg-core.js', 'ffmpeg/ffmpeg-core.wasm',
   'ffmpeg/mt/ffmpeg-core.js', 'ffmpeg/mt/ffmpeg-core.wasm', 'ffmpeg/mt/ffmpeg-core.worker.js',
@@ -15,7 +16,7 @@ self.addEventListener('install', (event) => {
     const { version, assets } = await manifest.json();
     if (version !== query.get('v')) throw new Error('FrameLab changed while preparing offline files.');
     const cache = await caches.open(name);
-    const required = ['index.html', ...assets, ...coreFiles.filter((path) => path.startsWith('ffmpeg/'))];
+    const required = [...pages, ...assets, ...coreFiles.filter((path) => path.startsWith('ffmpeg/'))];
     await cache.addAll(required.map((path) => new Request(new URL(path, scope), { cache: 'reload' })));
     await cache.add(new URL('wasm-benchmark.json', scope)).catch(() => undefined);
     await self.skipWaiting();
@@ -34,9 +35,10 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
   const relative = new URL(request.url).pathname.slice(new URL(scope).pathname.length);
-  if (request.mode === 'navigate' && ['', 'index.html'].includes(relative)) {
+  const page = relative || 'index.html';
+  if (request.mode === 'navigate' && pages.includes(page)) {
     // A cached shell and its pinned asset set stay together across deployments.
-    event.respondWith(caches.open(name).then(async (cache) => (await cache.match(new URL('index.html', scope))) ?? fetch(request)));
+    event.respondWith(caches.open(name).then(async (cache) => (await cache.match(new URL(page, scope))) ?? fetch(request)));
   } else if (coreFiles.includes(relative) || relative.startsWith('assets/')) {
     // The preloaded files are public, immutable and fetched from this origin.
     // Vite adds Vary: Origin even for these static responses.

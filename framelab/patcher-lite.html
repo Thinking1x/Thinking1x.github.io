@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101214">
+    <meta name="description" content="Prepare MP4 and MOV files locally with FrameLab's JavaScript-only patcher.">
+    <title>FrameLab Patcher Lite</title>
+    <script type="module" crossorigin src="./assets/patcher-lite-BVZSaIZy.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/urls-B5FxtwtR.js">
+    <link rel="modulepreload" crossorigin href="./assets/format-D144F0du.js">
+    <link rel="modulepreload" crossorigin href="./assets/prepare.worker-gUIU4dmp.js">
+    <link rel="stylesheet" crossorigin href="./assets/patcher-lite-BFDNugso.css">
+  </head>
+  <body>
+    <header>
+      <a href="./#/patcher" data-vi="Quay lại FrameLab Patcher">Back to FrameLab Patcher</a>
+      <a id="language" href="?lang=vi">Tiếng Việt</a>
+    </header>
+    <main>
+      <h1>FrameLab Patcher Lite</h1>
+      <p class="intro" data-vi="Chuẩn bị tệp MP4 hoặc MOV ngay trong trình duyệt và giữ nguyên các gói hình ảnh, âm thanh đã mã hóa.">
+        Prepare an MP4 or MOV in your browser and preserve its encoded video and audio packets.
+      </p>
+      <section aria-labelledby="source-heading">
+        <h2 id="source-heading" data-vi="Video nguồn">Source video</h2>
+        <label class="drop" id="drop">
+          <input id="source" type="file" accept=".mp4,.mov,.m4v,video/mp4,video/quicktime" disabled>
+          <strong data-vi="Thả video hoặc chọn tệp">Drop a video or browse files</strong>
+          <span data-vi="MP4 hoặc MOV không phân mảnh · H.264 hoặc HEVC · AAC tùy chọn">Unfragmented MP4 or MOV · H.264 or HEVC · AAC optional</span>
+        </label>
+        <p id="filename" class="filename" hidden></p>
+        <p id="source-stats" class="stats" hidden></p>
+        <details id="source-details" hidden>
+          <summary data-vi="Chi tiết vùng chứa và các luồng">Container and track details</summary>
+          <p class="hint" id="layout"></p>
+          <div id="tracks"></div>
+          <ul class="warnings" id="warnings" hidden></ul>
+        </details>
+      </section>
+      <section aria-labelledby="prepare-heading">
+        <h2 id="prepare-heading" data-vi="Chuẩn bị video">Preparation</h2>
+        <fieldset id="options">
+          <label class="check">
+            <input id="fast-start" type="checkbox" checked>
+            <span data-vi="Bật phát nhanh">Enable fast start</span>
+          </label>
+          <details>
+            <summary data-vi="Chỉnh sửa metadata">Edit metadata</summary>
+            <p class="hint" data-vi="Để trống để giữ giá trị hiện có.">Blank fields keep existing values.</p>
+            <div class="tags">
+              <label><span data-vi="Nghệ sĩ tham gia">Contributing artists</span><input id="artist" maxlength="512"></label>
+              <label><span data-vi="Nhạc sĩ">Composer</span><input id="composer" maxlength="512"></label>
+              <label><span data-vi="Ghi chú">Comments</span><input id="comment" maxlength="512"></label>
+            </div>
+          </details>
+        </fieldset>
+        <div class="actions">
+          <button id="prepare" class="primary" type="button" data-vi="Chuẩn bị video" disabled>Prepare video</button>
+          <button id="cancel" type="button" data-vi="Hủy" hidden>Cancel</button>
+        </div>
+        <progress id="progress" max="1" value="0" aria-labelledby="status" hidden></progress>
+        <p id="status" class="hint" role="status" hidden></p>
+        <p id="error" role="alert" hidden></p>
+      </section>
+      <section id="result" aria-labelledby="result-heading" hidden>
+        <h2 id="result-heading" data-vi="Video đã chuẩn bị">Prepared video</h2>
+        <p class="verified" id="verified"></p>
+        <p class="stats" id="output-stats"></p>
+        <p class="hint" id="elapsed"></p>
+        <details id="preview">
+          <summary data-vi="Xem thử video đã chuẩn bị">Preview prepared video</summary>
+          <video id="video" controls playsinline preload="none"></video>
+          <p id="playback" class="hint" role="status" hidden></p>
+        </details>
+        <div class="actions">
+          <a id="download" class="primary" download data-vi="Tải video đã chuẩn bị">Download prepared video</a>
+          <button id="report" type="button" data-vi="Tải báo cáo JSON">Download JSON report</button>
+        </div>
+      </section>
+      <footer data-vi="Quy trình lấy cảm hứng từ Zero P Method.">Workflow inspired by Zero P Method.</footer>
+    </main>
+  </body>
+</html>
