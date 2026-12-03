@@ -1,105 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chess Terminal</title>
-    
-    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<meta name="description" content="Chess Terminal — a Thinking1x chess arena.">
+<title>Chess Terminal | Thinking1x</title>
+<link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="loginModal" class="modal">
-        <div class="modal-content" style="min-width: 300px;">
-            <h2 class="glitch-text" style="color: #00E5FF;">SYSTEM LOGIN</h2>
-            <p style="color: #94a3b8; margin-bottom: 20px;">Enter your username to access the terminal.</p>
-            <input type="text" id="usernameInput" placeholder="USERNAME" class="neon-input">
-            <button id="loginBtn" class="neon-btn" style="margin-top: 15px;">AUTHENTICATE</button>
-        </div>
-    </div>
-
-<div id="audioTerminal" class="audio-panel">
-        <div class="radio-header">📻 COMMS // AUDIO</div>
-        <select id="trackSelect" class="neon-select">
-            <option value="">[ OFFLINE ]</option>
-            <option value="chill">CHILL // AMBIENT</option>
-            <option value="intense">INTENSE // SYNTH</option>
-            <option value="lofi">LO-FI // Chill 2</option>
-            <option value="epic">EPIC // COMBAT</option>
-        </select>
-        <div class="volume-container">
-            <span>VOL:</span>
-            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.3">
-        </div>
-    </div>
-
-    <div class="container">
-        <h1>CHESS // TERMINAL</h1>
-        
-        <div id="multiplayer-hub" style="margin-bottom: 20px; background: #1e293b; padding: 10px; border-radius: 6px; border: 1px dashed #00E5FF;">
-            <button id="createMatchBtn" class="neon-btn" style="width: auto; padding: 10px 20px;">CREATE MULTIPLAYER MATCH</button>
-            <div id="inviteLinkArea" class="hidden" style="margin-top: 10px;">
-                <span style="color: #94a3b8; font-size: 0.9rem;">Opponent Link:</span>
-                <input type="text" id="inviteLinkInput" readonly style="width: 100%; padding: 8px; margin-top: 5px; background: #0f172a; color: #00E5FF; border: 1px solid #334155; border-radius: 4px; cursor: pointer;">
-            </div>
-        </div>
-        
-        <div class="status-box">
-            <p>Status: <span id="status">White to move</span></p>
-            <div class="revert-info">
-                <span>WHITE REVERTS: <span id="whiteReverts">2</span></span> | 
-                <span>BLACK REVERTS: <span id="blackReverts">2</span></span>
-            </div>
-            <div class="control-buttons">
-                <button id="revertBtn" disabled>UNDO MOVE</button>
-                <button id="forfeitBtn">RETREAT</button>
-            </div>
-        </div>
-
-        <div class="player-hud" id="topPlayerHUD">
-            <div class="hud-left">
-                <span class="hud-name" id="topHudName">WAITING FOR LINK...</span>
-                <span class="hud-score" id="topHudScore"></span>
-            </div>
-            <div class="hud-captured chess-symbols" id="topHudCaptured"></div>
-        </div>
-
-        <div id="myBoard" class="board-container"></div>
-
-        <div class="player-hud" id="bottomPlayerHUD">
-            <div class="hud-left">
-                <span class="hud-name" id="bottomHudName">WAITING FOR LINK...</span>
-                <span class="hud-score" id="bottomHudScore"></span>
-            </div>
-            <div class="hud-captured chess-symbols" id="bottomHudCaptured"></div>
-        </div>
-    </div>
-
-    <div id="gameOverModal" class="modal hidden">
-        <div class="modal-content">
-            <h2 id="modalTitle" class="glitch-text">SYSTEM OFFLINE</h2>
-            <p id="modalResult" class="result-text">Checkmate.</p>
-            <div class="stats-grid">
-                <div class="stat-box"><h3>TOTAL MOVES</h3><p id="moveCount">0</p></div>
-                <div class="stat-box"><h3>WHITE CASUALTIES</h3><p id="missingWhite" class="chess-symbols">None</p></div>
-                <div class="stat-box"><h3>BLACK CASUALTIES</h3><p id="missingBlack" class="chess-symbols">None</p></div>
-            </div>
-            <button id="playAgainBtn" class="neon-btn">INITIALIZE NEW MATCH</button>
-        </div>
-    </div>
-
-    <div id="roleModal" class="modal hidden">
-        <div class="modal-content" style="min-width: 300px;">
-            <h2 id="roleTitle" class="glitch-text" style="color: #00E5FF;">LINK ESTABLISHED</h2>
-            <p id="roleText" class="result-text" style="font-size: 1.5rem; font-weight: bold;">You are WHITE.</p>
-            <button id="closeRoleBtn" class="neon-btn">COMMENCE OPERATION</button>
-        </div>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
-    <script src="chess.js"></script>
+<div class="shell">
+<header class="header"><a href="../" class="back">← <span>Thinking1x</span></a><a class="brand" href="./" aria-label="Chess Terminal"><span class="brand-icon" aria-hidden="true">♞</span><span>Chess<span class="accent"> Terminal</span><small>THE CHESS ARENA</small></span></a><span class="edition">01 / STRATEGY</span></header>
+<main class="container">
+<div class="intro"><div><div class="eyebrow">THINKING1X / PLAY</div><h1>Make your move.</h1><p>A focused arena for tactical play and multiplayer matches.</p></div><span class="mode-label">CLASSIC CHESS</span></div>
+<div class="arena">
+<section class="board-area" aria-label="Chess board and players">
+<div class="player-hud" id="topPlayerHUD"><div class="player-avatar" aria-hidden="true">♚</div><div class="hud-left"><span class="hud-name" id="topHudName">WAITING FOR LINK...</span><span class="hud-score" id="topHudScore"></span><div class="hud-captured chess-symbols" id="topHudCaptured"></div></div><span class="player-tag">TOP</span></div>
+<div class="board-frame"><div id="myBoard" class="board-container" aria-label="Chess board"></div></div>
+<div class="player-hud" id="bottomPlayerHUD"><div class="player-avatar light-avatar" aria-hidden="true">♔</div><div class="hud-left"><span class="hud-name" id="bottomHudName">WAITING FOR LINK...</span><span class="hud-score" id="bottomHudScore"></span><div class="hud-captured chess-symbols" id="bottomHudCaptured"></div></div><span class="player-tag">BOTTOM</span></div>
+</section>
+<aside class="sidebar" aria-label="Match controls">
+<section class="panel status-box"><div class="eyebrow">01 / MATCH STATUS</div><p class="turn" id="status" role="status" aria-live="polite">White to move</p><div class="revert-info"><div><span>White undos</span><strong id="whiteReverts">2</strong></div><div><span>Black undos</span><strong id="blackReverts">2</strong></div></div><div class="control-buttons"><button id="revertBtn" disabled>↶ Undo move</button><button id="forfeitBtn">Resign</button></div></section>
+<section class="panel" id="multiplayer-hub"><div class="eyebrow">02 / MULTIPLAYER</div><h2>Play with a friend</h2><p>Create a match and send the invitation link to your opponent.</p><button id="createMatchBtn" class="neon-btn">CREATE MULTIPLAYER MATCH</button><div id="inviteLinkArea" class="hidden"><label for="inviteLinkInput">Opponent link · tap to copy</label><input id="inviteLinkInput" readonly type="text"></div></section>
+<section id="audioTerminal" class="panel audio-panel"><div class="eyebrow">03 / AUDIO</div><h2>Terminal radio</h2><label class="radio-header" for="trackSelect">Soundtrack</label><select id="trackSelect" class="neon-select"><option value="">Off</option><option value="chill">Chill / Ambient</option><option value="intense">Intense / Synth</option><option value="lofi">Lo-fi / Chill 2</option><option value="epic">Epic / Combat</option></select><label class="volume-container" for="volumeSlider"><span>Volume</span><input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.3"></label></section>
+</aside>
+</div>
+</main>
+<footer class="footer"><span>Chess Terminal / Thinking1x</span><a href="../">All projects ↗</a></footer>
+</div>
+<div id="loginModal" class="modal" role="dialog" aria-labelledby="loginTitle" aria-modal="true"><div class="modal-content"><div class="modal-icon" aria-hidden="true">♞</div><div class="eyebrow">WELCOME TO THE ARENA</div><h2 id="loginTitle" class="glitch-text">Enter the terminal.</h2><p>Choose your player name to access the chess arena.</p><label class="input-label" for="usernameInput">Player name</label><input type="text" id="usernameInput" placeholder="Your username" class="neon-input" autocomplete="username"><button id="loginBtn" class="neon-btn">AUTHENTICATE</button><a class="modal-back" href="../">← Back to all projects</a></div></div>
+<div id="gameOverModal" class="modal hidden" role="dialog" aria-labelledby="modalTitle" aria-modal="true"><div class="modal-content"><div class="modal-icon" aria-hidden="true">♛</div><div class="eyebrow">MATCH COMPLETE</div><h2 id="modalTitle" class="glitch-text">Game over</h2><p id="modalResult" class="result-text">Checkmate.</p><div class="stats-grid"><div class="stat-box"><h3>Total moves</h3><p id="moveCount">0</p></div><div class="stat-box"><h3>White pieces lost</h3><p id="missingWhite" class="chess-symbols">None</p></div><div class="stat-box"><h3>Black pieces lost</h3><p id="missingBlack" class="chess-symbols">None</p></div></div><button id="playAgainBtn" class="neon-btn">INITIALIZE NEW MATCH</button></div></div>
+<div id="roleModal" class="modal hidden" role="dialog" aria-labelledby="roleTitle" aria-modal="true"><div class="modal-content"><div class="modal-icon" aria-hidden="true">♔</div><div class="eyebrow">MULTIPLAYER</div><h2 id="roleTitle" class="glitch-text">Match connected.</h2><p id="roleText" class="result-text">You are WHITE.</p><button id="closeRoleBtn" class="neon-btn">COMMENCE OPERATION</button></div></div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
+<script src="chess.js"></script>
+<script>
+(function(){
+  let resizeId;
+  window.addEventListener('resize', function(){clearTimeout(resizeId);resizeId=setTimeout(function(){if(typeof board!=='undefined')board.resize()},100)});
+  document.getElementById('usernameInput').addEventListener('keydown',function(event){if(event.key==='Enter')document.getElementById('loginBtn').click()});
+})();
+</script>
 </body>
 </html>
