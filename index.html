@@ -1,226 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="W41IT — stream, share and discover music.">
-  <title>W41IT — Music</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5500'/%3E%3Cpath d='M7 18v-4M11 22V10M15 20v-8M19 24V8M23 19v-6' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<meta name="description" content="Thinking1x — a personal collection of creative tools, music, games and software experiments.">
+<title>Thinking1x — Project Index</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23161b23'/%3E%3Cpath d='M15 18h34v7H36v24h-8V25H15z' fill='%23f4f4f0'/%3E%3C/svg%3E">
+<script>
+// Preserve legacy W41IT hash-route bookmarks. Hub anchors do not start with #/.
+if (location.hash.startsWith('#/')) location.replace('./music-server/' + location.search + location.hash);
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--ink:#f5f4f0;--muted:#a2a8b2;--line:#262b33;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 85% 0%,#17212e 0%,transparent 42%),var(--bg);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e8efff;outline-offset:5px}::selection{background:#e4eed8;color:#0a0c10}[hidden]{display:none!important}.wrap{max-width:1240px;margin:0 auto;padding:0 32px}.top{display:flex;justify-content:space-between;align-items:center;min-height:84px;border-bottom:1px solid var(--line);gap:18px}.brand{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.06em}.mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #39414c;border-radius:10px;background:#161b23;color:#f5f4f0;font-weight:900;font-size:18px;letter-spacing:-.12em}.top nav{display:flex;align-items:center;gap:23px;color:var(--muted);font-size:13px}.top nav a:hover{color:var(--ink)}.external{display:inline-flex;align-items:center;gap:8px}.external svg{width:16px;height:16px}.hero{padding:80px 0 52px;display:grid;grid-template-columns:1.4fr .6fr;gap:42px;align-items:end}.kicker,.mono,.index,.meta{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.kicker{color:#b6bfc8;display:flex;align-items:center;gap:9px}.kicker:before{content:"";width:8px;height:8px;border:1px solid #bec6ce;transform:rotate(45deg)}h1{font-size:clamp(48px,7.7vw,102px);line-height:.96;letter-spacing:-.083em;margin:20px 0 0;font-weight:740}h1 span{display:block;color:#aeb9c8;font-weight:400;letter-spacing:-.075em}.hero p{color:#b5bcc6;font-size:16px;max-width:330px;margin:0 0 12px}.hero-note{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-left:1px solid #3d444d;padding-left:24px}.hero-note .mono{color:#b8c4d5}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:18px 0 20px;border-top:1px solid var(--line)}.section-head h2{font-size:25px;letter-spacing:-.05em;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.filter{background:transparent;border:1px solid #343b45;border-radius:999px;color:#b6bec9;font-size:12px;padding:7px 12px;transition:background .18s,color .18s}.filter[aria-pressed=true]{background:#e8ebef;color:#11141a;border-color:#e8ebef}.filter:hover{border-color:#aab4c0}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{--accent:#bbb;--tone:28,30,36;grid-column:span 4;min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;border:1px solid rgba(var(--tone),.7);border-radius:22px;background:linear-gradient(145deg,rgba(var(--tone),.27),#10141b 68%);min-height:287px;transition:transform .22s,border-color .22s,box-shadow .22s}.card.featured{grid-column:span 6;min-height:366px}.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 36px #0005}.card:focus-visible{outline-color:var(--accent)}.card-head{display:flex;justify-content:space-between;align-items:center;padding:19px 22px 0;position:relative;z-index:1}.index{color:var(--accent)}.type{color:#c5cad1;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.art{position:relative;margin:6px 18px 0;height:110px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid rgba(var(--tone),.33);color:var(--accent)}.featured .art{height:172px;margin:8px 24px 0}.art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(var(--tone),.28),transparent 72%);pointer-events:none}.art svg{width:100%;height:100%;position:relative;overflow:visible}.card-body{padding:19px 22px 22px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:20px}.card h3{font-size:26px;line-height:1.1;letter-spacing:-.055em;margin:0 0 7px}.featured h3{font-size:34px}.card p{font-size:13px;line-height:1.5;color:#c2c7cf;margin:0;max-width:390px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.route{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aab3c0;overflow-wrap:anywhere}.launch{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:12px;font-weight:650;white-space:nowrap}.arrow{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(var(--tone),.8);border-radius:50%;font-size:17px;transition:background .2s,color .2s}.card:hover .arrow{background:var(--accent);color:#0a0c10}.frame{--accent:#64dfad;--tone:46,147,113}.music{--accent:#ff9b5b;--tone:183,76,26}.chess{--accent:#62e8f9;--tone:35,130,151}.dodge{--accent:#75baff;--tone:49,98,162}.video{--accent:#ff7c85;--tone:167,55,68}.commerce{--accent:#f9b46d;--tone:139,84,43}.stick{--accent:#d6c6a9;--tone:113,99,75}.source-card .art{height:90px}.source-card{min-height:263px}.source-note{color:#c4c0b7;font-size:12px}.footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 42px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px}.footer strong{color:var(--ink);font-weight:600}.footer a:hover{color:var(--ink)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{position:absolute;top:-100px;left:15px;background:#fff;color:#111;padding:10px;z-index:5}.skip:focus{top:10px}#empty{margin:16px 0;color:var(--muted)}
+@media(max-width:850px){.hero{padding:58px 0 38px;grid-template-columns:1fr;gap:22px}.hero-note{padding-left:16px}.hero p{max-width:510px}.card{grid-column:span 6}.featured .art{height:140px}.card.featured{min-height:329px}}
+@media(max-width:560px){.wrap{padding:0 18px}.top{min-height:66px}.top nav{gap:13px}.top nav a:first-child{display:none}.brand{font-size:18px}.hero{padding:46px 0 35px}h1{font-size:clamp(47px,11.5vw,68px)}.hero p{font-size:14px}.grid{gap:12px}.card,.card.featured{grid-column:span 12;min-height:0;border-radius:18px}.featured .art{height:148px}.art{height:105px}.card-body{padding:17px 18px 18px}.card-head{padding:17px 18px 0}.featured h3{font-size:30px}.section-head{align-items:start}.filter{padding:7px 11px}.footer{margin-top:32px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-
-<!-- ================= SPLASH ================= -->
-<div id="splash" class="splash" aria-label="Loading">
-  <span class="brand-mark pulse"><i class="fas fa-wave-square"></i></span>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="wrap">
+<header class="top">
+<a href="./" class="brand" aria-label="Thinking1x home"><span class="mark" aria-hidden="true">T¹</span>Thinking1x<span style="color:#8893a4;font-weight:400">.</span></a>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><a class="external" href="https://github.com/Thinking1x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 6h8v8M16 6 6 16M6 8v10h10"/></svg>GitHub</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="headline"><div><div class="kicker">Independent projects / Thinking1x</div><h1 id="headline">Things I build.<span>Things you use.</span></h1></div><div class="hero-note"><div class="mono">The project index / 01</div><p>A home for creative tools, everyday utilities and little experiments. Each project has its own personality.</p><a class="external" href="#projects" style="font-size:13px">Explore the collection <span aria-hidden="true">↓</span></a></div></section>
+<section id="projects" aria-labelledby="project-title">
+<div class="section-head"><div><h2 id="project-title">Project collection</h2><p id="count" aria-live="polite">7 projects · tools, media, games and development</p></div><div class="filters" aria-label="Filter projects" role="group"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="tools" aria-pressed="false">Tools</button><button class="filter" type="button" data-filter="media" aria-pressed="false">Media</button><button class="filter" type="button" data-filter="games" aria-pressed="false">Games</button><button class="filter" type="button" data-filter="dev" aria-pressed="false">Development</button></div></div>
+<div class="grid" id="cards">
+<a class="card featured frame" data-category="tools" href="./framelab/">
+<div class="card-head"><span class="index">01 / Studio</span><span class="type">Video toolkit</span></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 460 170" fill="none"><g opacity=".22" stroke="currentColor"><path d="M20 35h420M20 85h420M20 135h420M65 10v150M145 10v150M225 10v150M305 10v150M385 10v150"/></g><rect x="81" y="19" width="298" height="132" rx="12" fill="#0b1717" stroke="currentColor" stroke-opacity=".7"/><rect x="94" y="32" width="161" height="87" rx="5" fill="#173b35"/><path d="m95 106 45-41 28 26 44-43 42 33v37H95z" fill="#287a66"/><path d="m95 114 45-27 32 20 39-19 43 21v9H95z" fill="#5acfa7" opacity=".7"/><circle cx="213" cy="54" r="10" fill="#b6efb5"/><path d="M174 33v85" stroke="#e1fff4" stroke-width="2"/><circle cx="174" cy="76" r="9" fill="#0b1717" stroke="#e1fff4"/><g stroke="currentColor" stroke-opacity=".65"><circle cx="286" cy="58" r="15"/><circle cx="324" cy="58" r="15"/><circle cx="362" cy="58" r="10"/><path d="M270 96h93M270 111h93M270 126h93"/></g><g fill="currentColor"><circle cx="282" cy="54" r="4"/><circle cx="329" cy="62" r="4"/><circle cx="306" cy="96" r="3"/><circle cx="345" cy="111" r="3"/><circle cx="289" cy="126" r="3"/><rect x="94" y="132" width="43" height="5" rx="2"/><rect x="143" y="132" width="73" height="5" rx="2" opacity=".5"/></g></svg></div>
+<div class="card-body"><div><h3>FrameLab</h3><p>Local video optimization, color grading and media inspection. Your creative workflow, in the browser.</p></div><div class="card-bottom"><span class="route">/framelab/</span><span class="launch">Open studio <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
+<a class="card featured music" data-category="media" href="./music-server/">
+<div class="card-head"><span class="index">02 / Listen</span><span class="type">Music library</span></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 460 170" fill="none"><circle cx="228" cy="82" r="78" stroke="currentColor" stroke-opacity=".15"/><circle cx="228" cy="82" r="64" stroke="currentColor" stroke-opacity=".25"/><rect x="143" y="17" width="130" height="130" rx="14" fill="#211612" stroke="currentColor" stroke-opacity=".55"/><circle cx="208" cy="82" r="47" fill="#181211" stroke="currentColor" stroke-width="1.2"/><circle cx="208" cy="82" r="34" stroke="currentColor" opacity=".35"/><circle cx="208" cy="82" r="25" fill="#a33e16"/><circle cx="208" cy="82" r="7" fill="#fbc79e"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M55 75v16M69 60v46M83 44v78M97 67v32M111 75v16M125 54v58M294 67v32M308 47v72M322 28v110M336 61v44M350 53v60M364 72v22M378 63v40M392 78v10"/></g><circle cx="264" cy="133" r="20" fill="#ff9b5b"/><path d="m259 125 13 8-13 8z" fill="#211612"/></svg></div>
+<div class="card-body"><div><h3>W41IT <span style="font-weight:400;color:#ffb78a">Music</span></h3><p>Stream, discover and organize music with a personal library, playlists and playback controls.</p></div><div class="card-bottom"><span class="route">/music-server/</span><span class="launch">Open player <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
+<a class="card chess" data-category="games" href="./chess/"><div class="card-head"><span class="index">03 / Play</span><span class="type">Strategy</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 300 110" fill="none"><g transform="translate(105 10)"><rect width="90" height="90" rx="3" fill="#18333d" stroke="currentColor" stroke-opacity=".65"/><path d="M0 22.5h90M0 45h90M0 67.5h90M22.5 0v90M45 0v90M67.5 0v90" stroke="currentColor" opacity=".35"/><g fill="currentColor" opacity=".17"><path d="M0 0h22.5v22.5H0zM45 0h22.5v22.5H45zM22.5 22.5H45V45H22.5zM67.5 22.5H90V45H67.5zM0 45h22.5v22.5H0zM45 45h22.5v22.5H45zM22.5 67.5H45V90H22.5zM67.5 67.5H90V90H67.5z"/></g><path d="M35 74h36l-5-13H40zM43 59c-4-15 2-24 15-30l-3-12 17 12-5 13-11-5c-6 4-6 10 2 22z" fill="#8af1fb"/></g></svg></div><div class="card-body"><div><h3>Chess Terminal</h3><p>A neon-blue board for a classic game of strategy.</p></div><div class="card-bottom"><span class="route">/chess/</span><span class="launch">Play chess <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
+<a class="card dodge" data-category="games" href="./dodge/"><div class="card-head"><span class="index">04 / Play</span><span class="type">Arcade</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 300 110" fill="none"><g stroke="currentColor"><circle cx="150" cy="55" r="43" opacity=".2"/><circle cx="150" cy="55" r="29" opacity=".45"/><path d="M150 4v102M99 55h102" opacity=".35" stroke-dasharray="4 7"/><path d="m150 35 16 33-16-8-16 8z" fill="currentColor"/><path d="m49 26 55 20M230 13l-44 28M240 90l-50-22" stroke-width="2" stroke-linecap="round"/><circle cx="104" cy="46" r="5" fill="#fbc65b" stroke="none"/><circle cx="186" cy="41" r="5" fill="#fbc65b" stroke="none"/><circle cx="190" cy="68" r="5" fill="#fbc65b" stroke="none"/></g></svg></div><div class="card-body"><div><h3>League of Dodging</h3><p>A fast-paced reflex and movement challenge.</p></div><div class="card-bottom"><span class="route">/dodge/</span><span class="launch">Enter game <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
+<a class="card video" data-category="media" href="./youtube/"><div class="card-head"><span class="index">05 / Explore</span><span class="type">Video search</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 300 110" fill="none"><rect x="75" y="12" width="150" height="86" rx="10" fill="#2a171d" stroke="currentColor" stroke-opacity=".6"/><rect x="86" y="23" width="93" height="62" rx="5" fill="#883b4b"/><path d="m124 40 24 14-24 14z" fill="#ffe0dd"/><g fill="currentColor" opacity=".45"><rect x="188" y="25" width="27" height="14" rx="3"/><rect x="188" y="47" width="27" height="14" rx="3"/><rect x="188" y="69" width="27" height="14" rx="3"/></g></svg></div><div class="card-body"><div><h3>YouTube Database</h3><p>Explore the existing video search and database experiment.</p></div><div class="card-bottom"><span class="route">/youtube/</span><span class="launch">Open search <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
+<a class="card source-card commerce" data-category="dev" href="https://github.com/Thinking1x/Thinking1x.github.io/tree/main/ECApp"><div class="card-head"><span class="index">06 / Build</span><span class="type">Source project</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 300 100" fill="none"><rect x="104" y="9" width="64" height="82" rx="7" fill="#2b211a" stroke="currentColor"/><circle cx="127" cy="34" r="13" stroke="currentColor" stroke-width="2"/><circle cx="127" cy="34" r="5" fill="currentColor"/><circle cx="127" cy="66" r="13" stroke="currentColor" stroke-width="2"/><circle cx="127" cy="66" r="5" fill="currentColor"/><path d="M153 20v60" stroke="currentColor" opacity=".55"/><rect x="177" y="25" width="29" height="56" rx="5" stroke="currentColor"/><path d="M185 73h13" stroke="currentColor"/></svg></div><div class="card-body"><div><h3>ECApp</h3><p>A bilingual gaming hardware and electronics store. Source available; production deployment pending.</p></div><div class="card-bottom"><span class="route">/ECApp · Next.js</span><span class="launch">View source <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
+<a class="card source-card stick" data-category="dev" href="https://github.com/Thinking1x/Thinking1x.github.io/tree/main/stickwar"><div class="card-head"><span class="index">07 / Archive</span><span class="type">Asset pending</span></div><div class="art" aria-hidden="true"><svg viewBox="0 0 300 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="135" cy="20" r="10"/><path d="m135 30 0 31-20 27m20-27 20 27M135 39l-20 12-15-17M135 39l22 13 13-16M162 23l31 31-5 5-31-31zM156 52l-9 9M92 32l8 8" /><path d="M77 91h146" stroke-opacity=".35"/></svg></div><div class="card-body"><div><h3>Stick War Classic</h3><p>Archived browser-game experiment. Its required game asset is not in the repository.</p></div><div class="card-bottom"><span class="route">/stickwar · archive</span><span class="launch">View project <span class="arrow" aria-hidden="true">↗</span></span></div></div></a>
 </div>
-
-<!-- ================= LOGIN ================= -->
-<section id="login" class="login hidden">
-  <div class="login-card">
-    <div class="brand brand-lg"><span class="brand-mark"><i class="fas fa-wave-square"></i></span>W41IT</div>
-    <h1>Log in to keep listening</h1>
-    <form id="loginForm" autocomplete="on" novalidate>
-      <label class="field"><span>Username</span><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-      <label class="field"><span>Password</span><input id="loginPass" type="password" autocomplete="current-password" required></label>
-      <p id="loginError" class="form-error" role="alert"></p>
-      <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Log in</button>
-    </form>
-    <details class="tester">
-      <summary><i class="fas fa-circle-info"></i> Tester account</summary>
-      <p>Username <code>university1</code></p>
-      <p>Password <code>123456</code></p>
-    </details>
-  </div>
+<p id="empty" hidden>No projects in this category.</p>
 </section>
-
-<!-- ================= APP ================= -->
-<div id="app" class="app hidden">
-
-  <!-- Left: navigation + library -->
-  <aside class="sidebar" aria-label="Navigation">
-    <nav class="side-card side-nav">
-      <a href="#/" class="brand"><span class="brand-mark"><i class="fas fa-wave-square"></i></span><span>W41IT</span></a>
-      <a href="#/" class="side-link" data-nav="home"><i class="fas fa-house"></i><span>Home</span></a>
-      <a href="#/search" class="side-link" data-nav="search"><i class="fas fa-magnifying-glass"></i><span>Search</span></a>
-      <a href="#/all" class="side-link" data-nav="all"><i class="fas fa-compact-disc"></i><span>All tracks</span></a>
-      <a href="#/admin" class="side-link admin-link" data-nav="admin"><i class="fas fa-shield-halved"></i><span>Admin</span></a>
-    </nav>
-    <section class="side-card library">
-      <header class="library-head">
-        <a href="#/library" class="side-link" data-nav="library"><i class="fas fa-layer-group"></i><span>Your Library</span></a>
-        <button class="icon-btn" data-action="new-playlist" title="Create playlist" aria-label="Create playlist"><i class="fas fa-plus"></i></button>
-      </header>
-      <div class="chips chips-sm" id="libraryChips">
-        <button class="chip" data-filter="all">All</button>
-        <button class="chip" data-filter="playlists">Playlists</button>
-        <button class="chip" data-filter="artists">Artists</button>
-      </div>
-      <div class="lib-list" id="libraryList"></div>
-    </section>
-  </aside>
-
-  <!-- Centre: routed pages -->
-  <main class="main" id="main">
-    <header class="topbar" id="topbar">
-      <div class="topbar-nav">
-        <button class="round-btn" data-action="back" aria-label="Go back" title="Go back"><i class="fas fa-chevron-left"></i></button>
-        <button class="round-btn hide-sm" data-action="forward" aria-label="Go forward" title="Go forward"><i class="fas fa-chevron-right"></i></button>
-      </div>
-      <a href="#/" class="round-btn home-btn hide-sm" data-nav="home" aria-label="Home" title="Home"><i class="fas fa-house"></i></a>
-      <label class="searchbox topbar-search">
-        <i class="fas fa-magnifying-glass"></i>
-        <input id="searchInput" type="search" placeholder="What do you want to play?" autocomplete="off" aria-label="Search">
-        <button class="search-clear" data-action="search-clear" aria-label="Clear search"><i class="fas fa-xmark"></i></button>
-      </label>
-      <div class="topbar-right">
-        <a href="#/upload" class="btn btn-light btn-sm upload-link"><i class="fas fa-cloud-arrow-up"></i><span>Upload</span></a>
-        <button class="avatar-btn" data-action="user-menu" aria-label="Account menu" title="Account">
-          <img id="userAvatar" alt="">
-        </button>
-      </div>
-    </header>
-    <div class="view" id="view"></div>
-  </main>
-
-  <!-- Right: now playing / queue -->
-  <aside class="panel" id="panel" aria-label="Now playing">
-    <header class="panel-head">
-      <div class="panel-tabs" role="tablist">
-        <button data-action="panel-tab" data-panel-tab="now" role="tab">Now playing</button>
-        <button data-action="panel-tab" data-panel-tab="queue" role="tab">Queue</button>
-      </div>
-      <button class="icon-btn" data-action="close-panel" aria-label="Close panel" title="Close"><i class="fas fa-xmark"></i></button>
-    </header>
-    <div class="panel-body" id="panelBody"></div>
-  </aside>
-
-  <!-- Bottom: player bar (mini player on phones) -->
-  <footer class="player" id="player" aria-label="Player">
-    <div class="pb-left">
-      <button class="pb-cover" data-action="open-full" aria-label="Open now playing">
-        <img id="pbCover" alt="">
-        <span class="pb-cover-hover"><i class="fas fa-up-right-and-down-left-from-center"></i></span>
-      </button>
-      <div class="pb-meta">
-        <a id="pbTitle" class="pb-title" href="#/">Nothing playing</a>
-        <span id="pbArtist" class="pb-artist"></span>
-      </div>
-      <button class="icon-btn like-btn pb-like" data-action="like" data-like-current data-like-id="" aria-label="Save to Liked Songs">
-        <i class="far fa-heart off"></i><i class="fas fa-heart on"></i>
-      </button>
-    </div>
-
-    <div class="pb-center">
-      <div class="pb-controls">
-        <button class="icon-btn mode-btn shuffle-btn" data-action="shuffle" aria-label="Shuffle"><i class="fas fa-shuffle"></i></button>
-        <button class="icon-btn" data-action="prev" aria-label="Previous" title="Previous"><i class="fas fa-backward-step"></i></button>
-        <button class="play-btn" data-action="toggle-play" aria-label="Play">
-          <i class="fas fa-play ic-play"></i><i class="fas fa-pause ic-pause"></i><i class="fas fa-circle-notch fa-spin ic-buffer"></i>
-        </button>
-        <button class="icon-btn" data-action="next" aria-label="Next" title="Next"><i class="fas fa-forward-step"></i></button>
-        <button class="icon-btn mode-btn repeat-btn" data-action="repeat" aria-label="Repeat"><i class="fas fa-repeat"></i><span class="repeat-one-badge">1</span></button>
-      </div>
-      <div class="pb-progress">
-        <span class="time" data-time-cur>0:00</span>
-        <input type="range" class="range seek-range" min="0" max="1000" value="0" aria-label="Seek">
-        <span class="time" data-time-dur>0:00</span>
-      </div>
-    </div>
-
-    <div class="pb-right">
-      <button class="icon-btn lyrics-btn" data-action="lyrics" aria-label="Lyrics" title="Lyrics"><i class="fas fa-microphone-lines"></i></button>
-      <button class="icon-btn queue-btn" data-action="queue" aria-label="Queue" title="Queue"><i class="fas fa-list"></i></button>
-      <button class="icon-btn panel-btn" data-action="toggle-panel" aria-label="Now playing view" title="Now playing view"><i class="fas fa-table-columns"></i></button>
-      <div class="volume">
-        <button class="icon-btn" data-action="mute" aria-label="Mute" title="Mute"><i id="muteIcon" class="fas fa-volume-high"></i></button>
-        <input type="range" class="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
-      </div>
-      <button class="icon-btn" data-action="open-full" aria-label="Full screen" title="Full screen"><i class="fas fa-expand"></i></button>
-    </div>
-
-    <!-- phone-only controls -->
-    <button class="pb-mobile-play" data-action="toggle-play" aria-label="Play">
-      <i class="fas fa-play ic-play"></i><i class="fas fa-pause ic-pause"></i><i class="fas fa-circle-notch fa-spin ic-buffer"></i>
-    </button>
-    <div class="pb-mobile-progress"><div id="pbMobileBar"></div></div>
-  </footer>
-
-  <!-- Phone bottom navigation -->
-  <nav class="tabbar" aria-label="Main">
-    <a href="#/" data-nav="home"><i class="fas fa-house"></i><span>Home</span></a>
-    <a href="#/search" data-nav="search"><i class="fas fa-magnifying-glass"></i><span>Search</span></a>
-    <a href="#/library" data-nav="library"><i class="fas fa-layer-group"></i><span>Library</span></a>
-    <a href="#/upload" class="upload-link"><i class="fas fa-cloud-arrow-up"></i><span>Upload</span></a>
-  </nav>
+</main>
+<footer class="footer"><div><strong>Thinking1x.</strong> &nbsp; An evolving collection of independent projects.</div><a href="https://github.com/Thinking1x/Thinking1x.github.io">Site repository ↗</a></footer>
 </div>
-
-<!-- ================= FULL PLAYER ================= -->
-<div id="full" class="full hidden" aria-hidden="true" role="dialog" aria-label="Now playing">
-  <div class="full-bg"><img id="fullBg" alt=""></div>
-  <canvas id="viz" class="viz" aria-hidden="true"></canvas>
-
-  <header class="full-top">
-    <button class="icon-btn" data-action="close-full" aria-label="Close"><i class="fas fa-chevron-down"></i></button>
-    <div class="full-ctx"><small>Playing from</small><strong id="fullCtx">W41IT</strong></div>
-    <button class="icon-btn" data-action="menu-current" aria-label="More options"><i class="fas fa-ellipsis"></i></button>
-  </header>
-
-  <div class="full-body">
-    <div class="full-left">
-      <div class="full-art"><img id="fullCover" alt=""></div>
-      <div class="full-meta">
-        <div class="full-titles">
-          <a id="fullTitle" class="full-title" href="#/"></a>
-          <span id="fullArtist" class="full-artist"></span>
-        </div>
-        <button class="icon-btn icon-lg like-btn" data-action="like" data-like-current data-like-id="" aria-label="Save to Liked Songs">
-          <i class="far fa-heart off"></i><i class="fas fa-heart on"></i>
-        </button>
-      </div>
-      <div class="full-progress">
-        <input type="range" class="range seek-range" min="0" max="1000" value="0" aria-label="Seek">
-        <div class="full-times"><span data-time-cur>0:00</span><span data-time-dur>0:00</span></div>
-      </div>
-      <div class="full-buttons">
-        <button class="icon-btn icon-lg mode-btn shuffle-btn" data-action="shuffle" aria-label="Shuffle"><i class="fas fa-shuffle"></i></button>
-        <button class="icon-btn icon-xl" data-action="prev" aria-label="Previous"><i class="fas fa-backward-step"></i></button>
-        <button class="play-btn play-btn-xl" data-action="toggle-play" aria-label="Play">
-          <i class="fas fa-play ic-play"></i><i class="fas fa-pause ic-pause"></i><i class="fas fa-circle-notch fa-spin ic-buffer"></i>
-        </button>
-        <button class="icon-btn icon-xl" data-action="next" aria-label="Next"><i class="fas fa-forward-step"></i></button>
-        <button class="icon-btn icon-lg mode-btn repeat-btn" data-action="repeat" aria-label="Repeat"><i class="fas fa-repeat"></i><span class="repeat-one-badge">1</span></button>
-      </div>
-      <div class="full-extra">
-        <button class="pill-btn full-lyrics-btn" data-action="lyrics"><i class="fas fa-microphone-lines"></i><span>Lyrics</span></button>
-        <button class="pill-btn" data-action="queue"><i class="fas fa-list"></i><span>Queue</span></button>
-        <button class="pill-btn" id="vizBtn" data-action="viz" title="Audio visualizer"><i class="fas fa-chart-simple"></i><span>Visualizer</span></button>
-        <button class="pill-btn hide-sm" data-action="fullscreen"><i class="fas fa-expand"></i><span>Full screen</span></button>
-      </div>
-    </div>
-    <div class="full-lyrics lyrics" id="fullLyrics"></div>
-  </div>
-</div>
-
-<div id="upNext" class="up-next" aria-live="polite"></div>
-<div id="modalRoot"></div>
-<div id="menuRoot"></div>
-<div id="toastRoot" class="toasts" aria-live="polite"></div>
-
-<audio id="audio" crossorigin="anonymous" preload="auto"></audio>
-
-<script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/player.js"></script>
-<script src="js/views.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/app.js"></script>
+<script>
+const filters=document.querySelectorAll('[data-filter]');
+const cards=[...document.querySelectorAll('[data-category]')];
+filters.forEach(button=>button.addEventListener('click',()=>{
+  const filter=button.dataset.filter;
+  filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  let visible=0;
+  cards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter;if(!card.hidden)visible++});
+  document.getElementById('count').textContent=filter==='all'?'7 projects · tools, media, games and development':visible+' '+(visible===1?'project':'projects')+' in this collection';
+  document.getElementById('empty').hidden=visible!==0;
+}));
+</script>
 </body>
 </html>
