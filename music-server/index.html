@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="W41IT — stream, share and discover music.">
+  <title>W41IT — Music</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5500'/%3E%3Cpath d='M7 18v-4M11 22V10M15 20v-8M19 24V8M23 19v-6' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ================= SPLASH ================= -->
+<div id="splash" class="splash" aria-label="Loading">
+  <span class="brand-mark pulse"><i class="fas fa-wave-square"></i></span>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="login hidden">
+  <div class="login-card">
+    <div class="brand brand-lg"><span class="brand-mark"><i class="fas fa-wave-square"></i></span>W41IT</div>
+    <h1>Log in to keep listening</h1>
+    <form id="loginForm" autocomplete="on" novalidate>
+      <label class="field"><span>Username</span><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="field"><span>Password</span><input id="loginPass" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="form-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Log in</button>
+    </form>
+    <details class="tester">
+      <summary><i class="fas fa-circle-info"></i> Tester account</summary>
+      <p>Username <code>university1</code></p>
+      <p>Password <code>123456</code></p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app" class="app hidden">
+
+  <!-- Left: navigation + library -->
+  <aside class="sidebar" aria-label="Navigation">
+    <nav class="side-card side-nav">
+      <a href="#/" class="brand"><span class="brand-mark"><i class="fas fa-wave-square"></i></span><span>W41IT</span></a>
+      <a href="#/" class="side-link" data-nav="home"><i class="fas fa-house"></i><span>Home</span></a>
+      <a href="#/search" class="side-link" data-nav="search"><i class="fas fa-magnifying-glass"></i><span>Search</span></a>
+      <a href="#/all" class="side-link" data-nav="all"><i class="fas fa-compact-disc"></i><span>All tracks</span></a>
+      <a href="#/admin" class="side-link admin-link" data-nav="admin"><i class="fas fa-shield-halved"></i><span>Admin</span></a>
+    </nav>
+    <section class="side-card library">
+      <header class="library-head">
+        <a href="#/library" class="side-link" data-nav="library"><i class="fas fa-layer-group"></i><span>Your Library</span></a>
+        <button class="icon-btn" data-action="new-playlist" title="Create playlist" aria-label="Create playlist"><i class="fas fa-plus"></i></button>
+      </header>
+      <div class="chips chips-sm" id="libraryChips">
+        <button class="chip" data-filter="all">All</button>
+        <button class="chip" data-filter="playlists">Playlists</button>
+        <button class="chip" data-filter="artists">Artists</button>
+      </div>
+      <div class="lib-list" id="libraryList"></div>
+    </section>
+  </aside>
+
+  <!-- Centre: routed pages -->
+  <main class="main" id="main">
+    <header class="topbar" id="topbar">
+      <div class="topbar-nav">
+        <button class="round-btn" data-action="back" aria-label="Go back" title="Go back"><i class="fas fa-chevron-left"></i></button>
+        <button class="round-btn hide-sm" data-action="forward" aria-label="Go forward" title="Go forward"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <a href="#/" class="round-btn home-btn hide-sm" data-nav="home" aria-label="Home" title="Home"><i class="fas fa-house"></i></a>
+      <label class="searchbox topbar-search">
+        <i class="fas fa-magnifying-glass"></i>
+        <input id="searchInput" type="search" placeholder="What do you want to play?" autocomplete="off" aria-label="Search">
+        <button class="search-clear" data-action="search-clear" aria-label="Clear search"><i class="fas fa-xmark"></i></button>
+      </label>
+      <div class="topbar-right">
+        <a href="#/upload" class="btn btn-light btn-sm upload-link"><i class="fas fa-cloud-arrow-up"></i><span>Upload</span></a>
+        <button class="avatar-btn" data-action="user-menu" aria-label="Account menu" title="Account">
+          <img id="userAvatar" alt="">
+        </button>
+      </div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+
+  <!-- Right: now playing / queue -->
+  <aside class="panel" id="panel" aria-label="Now playing">
+    <header class="panel-head">
+      <div class="panel-tabs" role="tablist">
+        <button data-action="panel-tab" data-panel-tab="now" role="tab">Now playing</button>
+        <button data-action="panel-tab" data-panel-tab="queue" role="tab">Queue</button>
+      </div>
+      <button class="icon-btn" data-action="close-panel" aria-label="Close panel" title="Close"><i class="fas fa-xmark"></i></button>
+    </header>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+
+  <!-- Bottom: player bar (mini player on phones) -->
+  <footer class="player" id="player" aria-label="Player">
+    <div class="pb-left">
+      <button class="pb-cover" data-action="open-full" aria-label="Open now playing">
+        <img id="pbCover" alt="">
+        <span class="pb-cover-hover"><i class="fas fa-up-right-and-down-left-from-center"></i></span>
+      </button>
+      <div class="pb-meta">
+        <a id="pbTitle" class="pb-title" href="#/">Nothing playing</a>
+        <span id="pbArtist" class="pb-artist"></span>
+      </div>
+      <button class="icon-btn like-btn pb-like" data-action="like" data-like-current data-like-id="" aria-label="Save to Liked Songs">
+        <i class="far fa-heart off"></i><i class="fas fa-heart on"></i>
+      </button>
+    </div>
+
+    <div class="pb-center">
+      <div class="pb-controls">
+        <button class="icon-btn mode-btn shuffle-btn" data-action="shuffle" aria-label="Shuffle"><i class="fas fa-shuffle"></i></button>
+        <button class="icon-btn" data-action="prev" aria-label="Previous" title="Previous"><i class="fas fa-backward-step"></i></button>
+        <button class="play-btn" data-action="toggle-play" aria-label="Play">
+          <i class="fas fa-play ic-play"></i><i class="fas fa-pause ic-pause"></i><i class="fas fa-circle-notch fa-spin ic-buffer"></i>
+        </button>
+        <button class="icon-btn" data-action="next" aria-label="Next" title="Next"><i class="fas fa-forward-step"></i></button>
+        <button class="icon-btn mode-btn repeat-btn" data-action="repeat" aria-label="Repeat"><i class="fas fa-repeat"></i><span class="repeat-one-badge">1</span></button>
+      </div>
+      <div class="pb-progress">
+        <span class="time" data-time-cur>0:00</span>
+        <input type="range" class="range seek-range" min="0" max="1000" value="0" aria-label="Seek">
+        <span class="time" data-time-dur>0:00</span>
+      </div>
+    </div>
+
+    <div class="pb-right">
+      <button class="icon-btn lyrics-btn" data-action="lyrics" aria-label="Lyrics" title="Lyrics"><i class="fas fa-microphone-lines"></i></button>
+      <button class="icon-btn queue-btn" data-action="queue" aria-label="Queue" title="Queue"><i class="fas fa-list"></i></button>
+      <button class="icon-btn panel-btn" data-action="toggle-panel" aria-label="Now playing view" title="Now playing view"><i class="fas fa-table-columns"></i></button>
+      <div class="volume">
+        <button class="icon-btn" data-action="mute" aria-label="Mute" title="Mute"><i id="muteIcon" class="fas fa-volume-high"></i></button>
+        <input type="range" class="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
+      </div>
+      <button class="icon-btn" data-action="open-full" aria-label="Full screen" title="Full screen"><i class="fas fa-expand"></i></button>
+    </div>
+
+    <!-- phone-only controls -->
+    <button class="pb-mobile-play" data-action="toggle-play" aria-label="Play">
+      <i class="fas fa-play ic-play"></i><i class="fas fa-pause ic-pause"></i><i class="fas fa-circle-notch fa-spin ic-buffer"></i>
+    </button>
+    <div class="pb-mobile-progress"><div id="pbMobileBar"></div></div>
+  </footer>
+
+  <!-- Phone bottom navigation -->
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-nav="home"><i class="fas fa-house"></i><span>Home</span></a>
+    <a href="#/search" data-nav="search"><i class="fas fa-magnifying-glass"></i><span>Search</span></a>
+    <a href="#/library" data-nav="library"><i class="fas fa-layer-group"></i><span>Library</span></a>
+    <a href="#/upload" class="upload-link"><i class="fas fa-cloud-arrow-up"></i><span>Upload</span></a>
+  </nav>
+</div>
+
+<!-- ================= FULL PLAYER ================= -->
+<div id="full" class="full hidden" aria-hidden="true" role="dialog" aria-label="Now playing">
+  <div class="full-bg"><img id="fullBg" alt=""></div>
+  <canvas id="viz" class="viz" aria-hidden="true"></canvas>
+
+  <header class="full-top">
+    <button class="icon-btn" data-action="close-full" aria-label="Close"><i class="fas fa-chevron-down"></i></button>
+    <div class="full-ctx"><small>Playing from</small><strong id="fullCtx">W41IT</strong></div>
+    <button class="icon-btn" data-action="menu-current" aria-label="More options"><i class="fas fa-ellipsis"></i></button>
+  </header>
+
+  <div class="full-body">
+    <div class="full-left">
+      <div class="full-art"><img id="fullCover" alt=""></div>
+      <div class="full-meta">
+        <div class="full-titles">
+          <a id="fullTitle" class="full-title" href="#/"></a>
+          <span id="fullArtist" class="full-artist"></span>
+        </div>
+        <button class="icon-btn icon-lg like-btn" data-action="like" data-like-current data-like-id="" aria-label="Save to Liked Songs">
+          <i class="far fa-heart off"></i><i class="fas fa-heart on"></i>
+        </button>
+      </div>
+      <div class="full-progress">
+        <input type="range" class="range seek-range" min="0" max="1000" value="0" aria-label="Seek">
+        <div class="full-times"><span data-time-cur>0:00</span><span data-time-dur>0:00</span></div>
+      </div>
+      <div class="full-buttons">
+        <button class="icon-btn icon-lg mode-btn shuffle-btn" data-action="shuffle" aria-label="Shuffle"><i class="fas fa-shuffle"></i></button>
+        <button class="icon-btn icon-xl" data-action="prev" aria-label="Previous"><i class="fas fa-backward-step"></i></button>
+        <button class="play-btn play-btn-xl" data-action="toggle-play" aria-label="Play">
+          <i class="fas fa-play ic-play"></i><i class="fas fa-pause ic-pause"></i><i class="fas fa-circle-notch fa-spin ic-buffer"></i>
+        </button>
+        <button class="icon-btn icon-xl" data-action="next" aria-label="Next"><i class="fas fa-forward-step"></i></button>
+        <button class="icon-btn icon-lg mode-btn repeat-btn" data-action="repeat" aria-label="Repeat"><i class="fas fa-repeat"></i><span class="repeat-one-badge">1</span></button>
+      </div>
+      <div class="full-extra">
+        <button class="pill-btn full-lyrics-btn" data-action="lyrics"><i class="fas fa-microphone-lines"></i><span>Lyrics</span></button>
+        <button class="pill-btn" data-action="queue"><i class="fas fa-list"></i><span>Queue</span></button>
+        <button class="pill-btn" id="vizBtn" data-action="viz" title="Audio visualizer"><i class="fas fa-chart-simple"></i><span>Visualizer</span></button>
+        <button class="pill-btn hide-sm" data-action="fullscreen"><i class="fas fa-expand"></i><span>Full screen</span></button>
+      </div>
+    </div>
+    <div class="full-lyrics lyrics" id="fullLyrics"></div>
+  </div>
+</div>
+
+<div id="upNext" class="up-next" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<div id="menuRoot"></div>
+<div id="toastRoot" class="toasts" aria-live="polite"></div>
+
+<audio id="audio" crossorigin="anonymous" preload="auto"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/player.js"></script>
+<script src="js/views.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
