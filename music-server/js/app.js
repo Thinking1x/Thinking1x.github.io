@@ -238,7 +238,7 @@ const App = (() => {
         els.fullTitle.href = `#/track/${enc(t.id)}`;
         els.fullArtist.innerHTML = UI.artistLinks(t);
         const ctx = Player.ctx();
-        els.fullCtx.textContent = ctx ? ctx.label : 'W41IT';
+        els.fullCtx.textContent = ctx ? ctx.label : 'Thinking’s Music Server';
         els.full.classList.toggle('has-lyrics', Lyrics.has());
 
         document.title = `${t.name} • ${t.artist}`;

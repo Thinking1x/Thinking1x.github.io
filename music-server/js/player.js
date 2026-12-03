@@ -281,7 +281,7 @@ const Player = (() => {
         navigator.mediaSession.metadata = new MediaMetadata({
             title: t.name,
             artist: t.artist,
-            album: S.ctx ? S.ctx.label : 'W41IT',
+            album: S.ctx ? S.ctx.label : 'Thinking’s Music Server',
             artwork: [{ src: t.cover, sizes: '600x600', type: 'image/jpeg' }]
         });
     }

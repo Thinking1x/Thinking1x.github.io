@@ -479,7 +479,7 @@ const Views = (() => {
                     <div class="about-card" id="aboutCard" style="background-image:url('${esc(a.cover)}')">
                         <div class="about-text">
                             <strong>${num(a.plays)} plays</strong>
-                            <p>${esc(a.name)} has ${plural(a.tracks.length, 'track')} on W41IT${a.topGenre ? `, mostly ${esc(a.topGenre)}` : ''}. Their most played song is “${esc(pick ? pick.name : '')}”.</p>
+                            <p>${esc(a.name)} has ${plural(a.tracks.length, 'track')} on Thinking’s Music Server${a.topGenre ? `, mostly ${esc(a.topGenre)}` : ''}. Their most played song is “${esc(pick ? pick.name : '')}”.</p>
                         </div>
                     </div>
                 </section>
