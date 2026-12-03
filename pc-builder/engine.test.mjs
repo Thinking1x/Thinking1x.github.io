@@ -1,0 +1,15 @@
+import {db} from './catalogue.js';
+import {check,recommend,platform,cost} from './engine.js';
+const assert=(v,m)=>{if(!v)throw Error(m)};
+assert(!check(db,db.defaults).some(x=>x.level==='error'),'default');
+assert(check(db,{...db.defaults,board:'b760d4'}).some(x=>x.level==='error'),'socket');
+assert(check(db,{...db.defaults,ram:'ddr4-32'}).some(x=>x.level==='error'),'memory');
+assert(check(db,{...db.defaults,case:'matx'}).some(x=>x.level==='error'),'form factor');
+assert(check(db,{...db.defaults,psu:'p450'}).some(x=>x.level==='warning'),'psu');
+assert(check(db,db.defaults,{length:340,clearance:300}).some(x=>x.level==='error'),'clearance');
+assert(recommend(db,db.defaults,'gpu','1440','gaming')[0].id==='9070xt','GPU default');
+assert(recommend(db,db.defaults,'cpu','1440','gaming').every(x=>x.socket),'reverse');
+const alt={...db.defaults,...platform(db,'14600kf',true)};
+assert(alt.ram==='ddr4-32'&&!check(db,alt).some(x=>x.level==='error'),'DDR4 alternative');
+assert(cost(db.defaults,{'cpu:7800x3d':100,'gpu:9070xt':200}).total===300,'subtotal');
+assert(cost(db.defaults,{'cpu:7800x3d':0}).missing.length===7,'zero owned');
