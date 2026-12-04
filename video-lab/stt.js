@@ -1,13 +1,16 @@
+import {getModel} from './stt-models.js';
 import {normalizeChunks,validateCues,toSRT,toVTT} from './stt-core.js';
 export function initSTT(){
  const $=id=>document.getElementById(id),l=(a,b)=>document.documentElement.lang==='vi'?b:a;
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const video=$('sttVideo'),audio=$('sttAudio');let file=null,url=null,player=audio,worker=null,run=0,busy=false,duration=0,rows=[],rawText='',omitted=0;
  const status=msg=>$('sttStatus').textContent=msg,progress=$('sttProgress');
+ function modelInfo(){const m=getModel($('sttModel').value);const hints={tiny:l('Fastest, suitable for modest devices.','Nhanh nhất, phù hợp thiết bị yếu.'),base:l('Balanced speed and accuracy for everyday captions.','Cân bằng tốc độ và độ chính xác.'),small:l('Recommended for desktop accuracy; roughly 250 MB of quantized weights before runtime assets.','Khuyến nghị trên máy tính; khoảng 250 MB trọng số lượng tử hóa, chưa gồm runtime.'),medium:l('Highest-capacity English-only Whisper option here. Roughly 780 MB of quantized weights, plus runtime and substantial memory. Desktop only recommended.','Whisper chỉ tiếng Anh lớn nhất tại đây. Khoảng 780 MB trọng số, cộng runtime và bộ nhớ đáng kể. Khuyến nghị dùng máy tính.')};$('sttModelInfo').textContent=m.parameters+'M · '+hints[$('sttModel').value];$('sttModelInfo').classList.toggle('stt-heavy',m.heavy)}
+ $('sttModel').onchange=modelInfo;
  function releaseMedia(){for(const p of [video,audio]){p.pause();p.removeAttribute('src');p.load();p.hidden=true}if(url)URL.revokeObjectURL(url);url=null}
  function stop(){run++;worker?.terminate();worker=null;busy=false;update()}
  function update(){
-  $('sttRun').disabled=!file||busy;$('sttCancel').disabled=!busy&&!worker;$('sttModel').disabled=busy;
+  modelInfo();$('sttRun').disabled=!file||busy;$('sttCancel').disabled=!busy&&!worker;$('sttModel').disabled=busy;
   $('sttCount').textContent=rows.length;$('sttDuration').textContent=duration?duration.toFixed(1)+'s':'—';
   $('sttAdd').disabled=busy||!duration;$('sttSort').disabled=busy||!rows.length;
   const error=validateCues(rows,duration);
@@ -28,7 +31,7 @@ export function initSTT(){
  }
  $('sttFile').onchange=()=>{stop();releaseMedia();rows=[];rawText='';duration=0;omitted=0;progress.value=0;file=$('sttFile').files[0]||null;if(file&&file.size>100*1024*1024){file=null;status(l('File exceeds 100 MB.','Tệp vượt 100 MB.'))}else if(file){url=URL.createObjectURL(file);player=(file.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(file.name))?video:audio;player.hidden=false;player.src=url;status(file.name)}render()};
  $('sttRun').onclick=async()=>{
-  if(!file||busy)return;if(rows.length&&!confirm(l('Replace the current subtitle edits?','Thay thế phụ đề đã chỉnh?')))return;
+  if(!file||busy)return;const model=$('sttModel').value;const selected=getModel(model);if(selected.heavy&&!confirm(l('Medium English needs a large initial download (~780 MB of weights) and substantial device memory. Continue?','Medium English cần tải khoảng 780 MB trọng số và nhiều bộ nhớ. Tiếp tục?')))return;if(rows.length&&!confirm(l('Replace the current subtitle edits?','Thay thế phụ đề đã chỉnh?')))return;
   const id=++run,source=file;busy=true;rows=[];rawText='';omitted=0;duration=0;render();progress.value=0;let ctx;
   try{
    status(l('Decoding audio locally…','Đang giải mã âm thanh…'));const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unavailable');
@@ -46,14 +49,14 @@ export function initSTT(){
    if(!worker)worker=new Worker('./stt-worker.js',{type:'module'});
    worker.onmessage=({data:d})=>{
     if(id!==run)return;
-    if(d.stage==='loading'){status(l('Loading Whisper model…','Đang tải Whisper…'));progress.removeAttribute('value')}
+    if(d.stage==='loading'){status(l('Loading ','Đang tải ')+(d.name||selected.name)+'…');progress.removeAttribute('value')}
     if(d.stage==='asset'){status((d.file||'Model asset')+(d.progress==null?'':' · '+Math.round(d.progress)+'%'));if(d.progress!=null)progress.value=Math.max(0,Math.min(100,d.progress))}
-    if(d.stage==='transcribing'){progress.removeAttribute('value');status(l('Transcribing on your device…','Đang nhận dạng trên thiết bị…'))}
-    if(d.stage==='error'){stop();progress.value=0;status(d.error)}
+    if(d.stage==='transcribing'){progress.removeAttribute('value');status(selected.name+' · '+l('Transcribing on your device…','Đang nhận dạng trên thiết bị…'))}
+    if(d.stage==='error'){stop();progress.value=0;status(selected.name+': '+d.error+' · '+l('If loading fails, try a smaller English model. No automatic downgrade.','Nếu tải lỗi, thử mô hình tiếng Anh nhỏ hơn. Không tự hạ cấp.'))}
     if(d.stage==='complete'){busy=false;rawText=d.text||'';const normalized=normalizeChunks(d.chunks,duration);rows=normalized.rows;omitted=normalized.omitted;progress.value=100;status(rows.length?l('Transcription complete. Review all captions.','Nhận dạng xong. Kiểm tra toàn bộ phụ đề.'):l('No usable timed segments. Download TXT if available.','Không có đoạn thời gian hợp lệ. Tải TXT nếu có.'));render()}
    };
    worker.onerror=e=>{if(id===run){stop();progress.value=0;status(e.message||l('Whisper worker failed.','Worker Whisper lỗi.'))}};
-   worker.postMessage({samples:mono,model:$('sttModel').value},[mono.buffer]);status(l('Preparing Whisper…','Đang chuẩn bị Whisper…'));progress.removeAttribute('value');
+   worker.postMessage({samples:mono,model},[mono.buffer]);status(l('Preparing Whisper…','Đang chuẩn bị Whisper…'));progress.removeAttribute('value');
   }catch(e){if(id===run){stop();progress.value=0;status(e.message)}}finally{if(ctx)ctx.close().catch(()=>{})}
  };
  $('sttCancel').onclick=()=>{stop();progress.value=0;status(l('Cancelled / model unloaded. Existing captions retained.','Đã hủy / giải phóng mô hình. Giữ phụ đề đã tạo.'))};
