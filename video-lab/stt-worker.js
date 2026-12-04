@@ -1,6 +1,6 @@
 // Local inference. Only the runtime and model files are fetched remotely.
 let engine=null,modelId=null,busy=false;
-import {getModel} from './stt-models.js';
+import {getModel,recognitionOptions} from './stt-models.js';
 self.onmessage=async({data})=>{
  if(busy)return;busy=true;
  try{
@@ -15,7 +15,7 @@ self.onmessage=async({data})=>{
   }
   // Transformers.js merges overlapping chunks and returns segment timestamps.
   self.postMessage({stage:'transcribing'});
-  const out=await engine(samples,{chunk_length_s:30,stride_length_s:5,return_timestamps:true});
+  const out=await engine(samples,recognitionOptions(model));
   self.postMessage({stage:'complete',chunks:out.chunks||[],text:out.text||''});
  }catch(e){self.postMessage({stage:'error',error:String(e?.message||e)})}finally{busy=false}
 };
