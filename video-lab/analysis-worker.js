@@ -1,0 +1,1 @@
+import {analyze} from './core.js';self.onmessage=e=>{try{const {samples,sr}=e.data;const result=analyze(samples,sr,p=>self.postMessage({progress:p}));self.postMessage({result})}catch(e){self.postMessage({error:String(e.message||e)})}};
