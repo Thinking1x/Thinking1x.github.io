@@ -1,12 +1,13 @@
+import {initTTS} from './tts.js';
 import {parseSRT,serializeSRT,timestamp,motion,selectedMarkers,markerSRT,clickWAV,aeScript} from './core.js';
 const $=id=>document.getElementById(id),el=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e};
 let lang='en';try{lang=localStorage.getItem('video-lab-lang')==='vi'?'vi':'en'}catch{}const l=(a,b)=>lang==='vi'?b:a;let audioFile=null,audioURL=null,result=null,aw=null,tw=null,run=0,rows=[],srtName='subtitles',busy=false,translationBusy=false,markersId=0;
 const status=(id,msg)=>$(id).textContent=msg;const player=$('player');
 function saveFile(content,name,type='text/plain;charset=utf-8'){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
-function page(name){for(const k of ['beat','sub','trend']){$(k+'Page').hidden=k!==name;$(k+'Tab').setAttribute('aria-pressed',String(k===name))}if(name==='beat')draw()}
-for(const k of ['beat','sub','trend'])$(k+'Tab').onclick=()=>page(k);
+function page(name){for(const k of ['beat','sub','trend','tts']){$(k+'Page').hidden=k!==name;$(k+'Tab').setAttribute('aria-pressed',String(k===name))}if(name==='beat')draw();if(name!=='tts')window.dispatchEvent(new Event('video-lab-tts-hidden'))}
+for(const k of ['beat','sub','trend','tts'])$(k+'Tab').onclick=()=>page(k);
 for(const b of document.querySelectorAll('[data-profile]'))b.onclick=()=>{$('profile').value=b.dataset.profile;page('beat');renderMarkers()};
-function language(){document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'VI':'EN';for(const e of document.querySelectorAll('[data-en]'))e.textContent=l(e.dataset.en,e.dataset.vi);renderMarkers();renderRows()}
+function language(){document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'VI':'EN';for(const e of document.querySelectorAll('[data-en]'))e.textContent=l(e.dataset.en,e.dataset.vi);renderMarkers();renderRows();window.dispatchEvent(new Event('video-lab-language'))}
 $('lang').onclick=()=>{lang=lang==='en'?'vi':'en';try{localStorage.setItem('video-lab-lang',lang)}catch{}language()};
 function cancelAudio(){run++;aw?.terminate();aw=null;busy=false;$('analyze').disabled=!audioFile;$('cancelAudio').disabled=true}
 $('cancelAudio').onclick=()=>{cancelAudio();status('audioStatus',l('Cancelled.','Đã hủy.'))};
@@ -28,4 +29,4 @@ $('translate').onclick=()=>{if(translationBusy)return;const texts=rows.map((r,in
 $('stopTranslation').onclick=()=>{stopTranslation();status('translationStatus',l('Cancelled; completed cues retained.','Đã hủy; giữ đoạn đã dịch.'))};
 $('prompt').onclick=async()=>{const prompt='Translate this Chinese SRT into natural Vietnamese. Preserve every cue number and timestamp exactly; translate only the subtitle text. Use concise, context-aware language, retain technical terms, do not invent details. Return complete SRT only.\n\n'+serializeSRT(rows,false);try{await navigator.clipboard.writeText(prompt);status('translationStatus',l('Prompt copied.','Đã sao chép prompt.'))}catch{saveFile(prompt,'translation-prompt.txt')}};
 $('downloadSRT').onclick=()=>{if(rows.length&&rows.every(r=>r.translation.trim()))saveFile(serializeSRT(rows),srtName+'_vi.srt')};
-window.addEventListener('pagehide',()=>{cancelAudio();stopTranslation()});language();
+window.addEventListener('pagehide',()=>{cancelAudio();stopTranslation()});initTTS();language();
