@@ -1,0 +1,15 @@
+import {normalizeChunks,validateCues,toSRT,toVTT} from './stt-core.js';import {parseSRT} from './core.js';
+const assert=(x,m)=>{if(!x)throw Error(m)};
+const d=normalizeChunks([{text:' Hello ',timestamp:[0,1.5]},{text:' World ',timestamp:[1.5,3]},{text:'No time',timestamp:[null,null]}],4);
+assert(d.rows.length===2&&d.omitted===1,'normalization');
+assert(d.rows[0].text==='Hello','trim');
+assert(validateCues(d.rows,4)===null,'valid');
+assert(parseSRT(toSRT(d.rows,4))[1].start===1.5,'SRT roundtrip');
+assert(toVTT(d.rows,4).startsWith('WEBVTT\n\n00:00:00.000 --> 00:00:01.500'),'VTT');
+assert(normalizeChunks([{text:'missing',timestamp:[0,null]}],4).rows[0].end===null,'no invented end');
+assert(validateCues([{start:0,end:null,text:'x'}],4)==='timing','missing end');
+assert(validateCues([{start:0,end:2,text:'a'},{start:1,end:3,text:'b'}],4)==='overlap','overlap');
+assert(validateCues([{start:0,end:5,text:'a'}],4)==='timing','range');
+assert(validateCues([{start:0,end:1,text:' '}],4)==='text','blank');
+assert(validateCues([],4)==='empty','empty');
+console.log('11 STT core checks passed');
