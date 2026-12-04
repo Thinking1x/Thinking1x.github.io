@@ -1,1 +1,7 @@
-{"private":true,"type":"module","scripts":{"test":"node core.test.mjs"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node core.test.mjs && node tts-core.test.mjs && node stt-core.test.mjs"
+  }
+}

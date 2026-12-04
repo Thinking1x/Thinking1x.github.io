@@ -1,0 +1,67 @@
+import {normalizeChunks,validateCues,toSRT,toVTT} from './stt-core.js';
+export function initSTT(){
+ const $=id=>document.getElementById(id),l=(a,b)=>document.documentElement.lang==='vi'?b:a;
+ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+ const video=$('sttVideo'),audio=$('sttAudio');let file=null,url=null,player=audio,worker=null,run=0,busy=false,duration=0,rows=[],rawText='',omitted=0;
+ const status=msg=>$('sttStatus').textContent=msg,progress=$('sttProgress');
+ function releaseMedia(){for(const p of [video,audio]){p.pause();p.removeAttribute('src');p.load();p.hidden=true}if(url)URL.revokeObjectURL(url);url=null}
+ function stop(){run++;worker?.terminate();worker=null;busy=false;update()}
+ function update(){
+  $('sttRun').disabled=!file||busy;$('sttCancel').disabled=!busy&&!worker;$('sttModel').disabled=busy;
+  $('sttCount').textContent=rows.length;$('sttDuration').textContent=duration?duration.toFixed(1)+'s':'—';
+  $('sttAdd').disabled=busy||!duration;$('sttSort').disabled=busy||!rows.length;
+  const error=validateCues(rows,duration);
+  $('sttSRT').disabled=$('sttVTT').disabled=busy||!!error;$('sttTXT').disabled=busy||(!rows.length&&!rawText);
+  const messages={empty:l('No subtitles yet.','Chưa có phụ đề.'),text:l('Fill every subtitle text.','Điền nội dung từng đoạn.'),timing:l('Correct missing or invalid start/end times before export.','Sửa thời gian thiếu hoặc không hợp lệ trước khi xuất.'),overlap:l('Resolve overlapping or out-of-order cues before export.','Sửa đoạn chồng lấn hoặc sai thứ tự trước khi xuất.')};
+  $('sttValidation').textContent=(error?messages[error]:l('Subtitles ready for export; review recognition and timing.','Có thể xuất phụ đề; kiểm tra nội dung và thời gian.'))+(omitted?' · '+l(omitted+' model segments lacked a valid start and were omitted; inspect TXT for missing text.',omitted+' đoạn không có thời gian bắt đầu hợp lệ đã bỏ qua; kiểm tra TXT.'):'');
+ }
+ function render(){
+  const root=$('sttRows');root.replaceChildren();
+  for(const [i,r] of rows.entries()){
+   const box=el('div','stt-cue'),top=el('div','stt-cue-head'),time=el('div','stt-times'),ta=el('textarea');top.append(el('small','','#'+(i+1)));
+   const seek=el('button','',l('Seek','Tua'));seek.disabled=!Number.isFinite(r.start);seek.onclick=()=>{if(Number.isFinite(r.start))try{player.currentTime=r.start}catch{}};const del=el('button','',l('Remove','Xóa'));del.onclick=()=>{rows.splice(i,1);render()};top.append(seek,del);
+   for(const [key,name] of [['start',l('Start (s)','Bắt đầu (s)')],['end',l('End (s)','Kết thúc (s)')]]){
+    const label=el('label','',name),inp=el('input');inp.type='number';inp.min='0';inp.max=String(duration);inp.step='.001';inp.value=Number.isFinite(r[key])?String(r[key]):'';inp.oninput=()=>{r[key]=inp.value===''?null:Number(inp.value);seek.disabled=!Number.isFinite(r.start);update()};label.append(inp);time.append(label)
+   }
+   ta.value=r.text;ta.rows=2;ta.lang='en';ta.setAttribute('aria-label',l('Subtitle ','Phụ đề ')+(i+1));ta.oninput=()=>{r.text=ta.value;update()};box.append(top,time,ta);root.append(box);
+  }update();
+ }
+ $('sttFile').onchange=()=>{stop();releaseMedia();rows=[];rawText='';duration=0;omitted=0;progress.value=0;file=$('sttFile').files[0]||null;if(file&&file.size>100*1024*1024){file=null;status(l('File exceeds 100 MB.','Tệp vượt 100 MB.'))}else if(file){url=URL.createObjectURL(file);player=(file.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(file.name))?video:audio;player.hidden=false;player.src=url;status(file.name)}render()};
+ $('sttRun').onclick=async()=>{
+  if(!file||busy)return;if(rows.length&&!confirm(l('Replace the current subtitle edits?','Thay thế phụ đề đã chỉnh?')))return;
+  const id=++run,source=file;busy=true;rows=[];rawText='';omitted=0;duration=0;render();progress.value=0;let ctx;
+  try{
+   status(l('Decoding audio locally…','Đang giải mã âm thanh…'));const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unavailable');
+   try{ctx=new AC({sampleRate:16000})}catch{ctx=new AC()}
+   let decoded;try{decoded=await ctx.decodeAudioData(await source.arrayBuffer())}catch{throw Error(l('Cannot decode this file in your browser. Export its audio as WAV/MP3/M4A and try again.','Không giải mã được tệp. Xuất audio WAV/MP3/M4A rồi thử lại.'))}
+   if(id!==run)return;if(decoded.duration>600||decoded.duration<=0)throw Error(l('Audio must be between 0 and 10 minutes.','Audio phải dài từ 0 đến 10 phút.'));
+   duration=decoded.duration;let mono;
+   const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+   if(decoded.sampleRate!==16000&&Offline){const offline=new Offline(1,Math.ceil(duration*16000),16000);const src=offline.createBufferSource();src.buffer=decoded;src.connect(offline.destination);src.start();const resampled=await offline.startRendering();mono=new Float32Array(resampled.getChannelData(0))}
+   else if(decoded.sampleRate===16000){mono=new Float32Array(decoded.length);for(let ch=0;ch<decoded.numberOfChannels;ch++){const data=decoded.getChannelData(ch);for(let i=0;i<mono.length;i++)mono[i]+=data[i]/decoded.numberOfChannels}}
+   else throw Error('Audio resampling unavailable');
+   if(id!==run)return;
+   // Avoid running recognition on completely silent audio, but do not claim voice activity detection.
+   let peak=0;for(let i=0;i<mono.length;i++)peak=Math.max(peak,Math.abs(mono[i]));if(peak<.0001){busy=false;status(l('Audio is silent. No subtitles generated.','Audio im lặng. Không tạo phụ đề.'));update();return}
+   if(!worker)worker=new Worker('./stt-worker.js',{type:'module'});
+   worker.onmessage=({data:d})=>{
+    if(id!==run)return;
+    if(d.stage==='loading'){status(l('Loading Whisper model…','Đang tải Whisper…'));progress.removeAttribute('value')}
+    if(d.stage==='asset'){status((d.file||'Model asset')+(d.progress==null?'':' · '+Math.round(d.progress)+'%'));if(d.progress!=null)progress.value=Math.max(0,Math.min(100,d.progress))}
+    if(d.stage==='transcribing'){progress.removeAttribute('value');status(l('Transcribing on your device…','Đang nhận dạng trên thiết bị…'))}
+    if(d.stage==='error'){stop();progress.value=0;status(d.error)}
+    if(d.stage==='complete'){busy=false;rawText=d.text||'';const normalized=normalizeChunks(d.chunks,duration);rows=normalized.rows;omitted=normalized.omitted;progress.value=100;status(rows.length?l('Transcription complete. Review all captions.','Nhận dạng xong. Kiểm tra toàn bộ phụ đề.'):l('No usable timed segments. Download TXT if available.','Không có đoạn thời gian hợp lệ. Tải TXT nếu có.'));render()}
+   };
+   worker.onerror=e=>{if(id===run){stop();progress.value=0;status(e.message||l('Whisper worker failed.','Worker Whisper lỗi.'))}};
+   worker.postMessage({samples:mono,model:$('sttModel').value},[mono.buffer]);status(l('Preparing Whisper…','Đang chuẩn bị Whisper…'));progress.removeAttribute('value');
+  }catch(e){if(id===run){stop();progress.value=0;status(e.message)}}finally{if(ctx)ctx.close().catch(()=>{})}
+ };
+ $('sttCancel').onclick=()=>{stop();progress.value=0;status(l('Cancelled / model unloaded. Existing captions retained.','Đã hủy / giải phóng mô hình. Giữ phụ đề đã tạo.'))};
+ $('sttAdd').onclick=()=>{if(!duration||busy)return;const start=Math.max(0,Math.min(Math.max(0,duration-.001),Math.round((player.currentTime||0)*1000)/1000));rows.push({start,end:Math.floor(Math.min(duration,start+2)*1000)/1000,text:''});render()};
+ $('sttSort').onclick=()=>{rows.sort((a,b)=>(a.start??Infinity)-(b.start??Infinity));render()};
+ function save(content,ext,type){const u=URL.createObjectURL(new Blob([content],{type})),a=el('a');a.href=u;a.download=(file?.name.replace(/\.[^.]+$/,'')||'Thinking_Captions')+'_en.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+ $('sttSRT').onclick=()=>{try{save(toSRT(rows,duration),'srt','text/plain;charset=utf-8')}catch(e){status(e.message)}};
+ $('sttVTT').onclick=()=>{try{save(toVTT(rows,duration),'vtt','text/vtt;charset=utf-8')}catch(e){status(e.message)}};
+ $('sttTXT').onclick=()=>save(omitted||!rows.length?rawText:rows.map(r=>r.text).join('\n'),'txt','text/plain;charset=utf-8');
+ window.addEventListener('video-lab-language',render);window.addEventListener('video-lab-stt-hidden',()=>player.pause());window.addEventListener('pagehide',()=>{stop();releaseMedia();file=null;update()});update();
+}
