@@ -10,3 +10,6 @@ export const MODELS=Object.freeze({
 export function getModel(key){if(typeof key!=='string'||!Object.hasOwn(MODELS,key))throw Error('Unknown English transcription model');return MODELS[key]}
 
 export function recognitionOptions(key){const m=getModel(key);return {chunk_length_s:30,stride_length_s:5,return_timestamps:true,...(m.multilingual?{language:'english',task:'transcribe'}:{})}}
+
+// This is a local UI safety gate, not authentication or a paid entitlement.
+export function availableModelKeys(unlocked=false){return Object.keys(MODELS).filter(k=>unlocked||!MODELS[k].heavy)}

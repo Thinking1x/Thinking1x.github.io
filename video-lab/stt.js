@@ -1,16 +1,19 @@
-import {getModel} from './stt-models.js';
+import {getModel,availableModelKeys} from './stt-models.js';
 import {normalizeChunks,validateCues,toSRT,toVTT} from './stt-core.js';
 export function initSTT(){
  const $=id=>document.getElementById(id),l=(a,b)=>document.documentElement.lang==='vi'?b:a;
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const video=$('sttVideo'),audio=$('sttAudio');let file=null,url=null,player=audio,worker=null,run=0,busy=false,duration=0,rows=[],rawText='',omitted=0;
  const status=msg=>$('sttStatus').textContent=msg,progress=$('sttProgress');
+ let advancedUnlocked=false;
+ function updateUnlock(){const btn=$('sttUnlock');btn.disabled=busy;btn.setAttribute('aria-pressed',String(advancedUnlocked));btn.textContent=advancedUnlocked?l('Lock advanced models','Khóa mô hình nâng cao'):l('Unlock advanced models','Mở khóa mô hình nâng cao');$('sttUnlockInfo').textContent=advancedUnlocked?l('Medium and both Large models are available. Model files download only when transcription starts.','Đã mở Medium và hai mô hình Large. Chỉ tải khi bắt đầu nhận dạng.'):l('Free to unlock. Medium, Large V3 Turbo and Large V3 require substantial memory and large downloads.','Mở khóa miễn phí. Medium, Large V3 Turbo và Large V3 cần nhiều bộ nhớ và tải dữ liệu lớn.')}
+ $('sttUnlock').onclick=()=>{if(busy)return;const select=$('sttModel');if(!advancedUnlocked){advancedUnlocked=true;select.append($('sttAdvancedOptions').content.cloneNode(true));for(const opt of select.options){if(opt.dataset.en)opt.textContent=l(opt.dataset.en,opt.dataset.vi)}}else{advancedUnlocked=false;if(getModel(select.value).heavy)select.value='small';for(const opt of [...select.options])if(getModel(opt.value).heavy)opt.remove()}update()};
  function modelInfo(){const m=getModel($('sttModel').value);const hints={tiny:l('Fastest, suitable for modest devices.','Nhanh nhất, phù hợp thiết bị yếu.'),base:l('Balanced speed and accuracy for everyday captions.','Cân bằng tốc độ và độ chính xác.'),small:l('Recommended for desktop accuracy; roughly 250 MB of quantized weights before runtime assets.','Khuyến nghị trên máy tính; khoảng 250 MB trọng số lượng tử hóa, chưa gồm runtime.'),medium:l('Highest-capacity English-only Whisper option here. Roughly 780 MB of quantized weights, plus runtime and substantial memory. Desktop only recommended.','Whisper chỉ tiếng Anh lớn nhất tại đây. Khoảng 780 MB trọng số, cộng runtime và bộ nhớ đáng kể. Khuyến nghị dùng máy tính.'),turbo:l('Faster Large-family decoder; English forced. About 1.09 GB of q8 weights. Powerful desktop recommended.','Bộ giải mã Large nhanh hơn; cố định tiếng Anh. Khoảng 1,09 GB trọng số q8. Khuyến nghị máy tính mạnh.'),large:l('Full Large V3; English forced. About 1.83 GB of q8 weights. High memory usage, powerful desktop only recommended.','Large V3 đầy đủ; cố định tiếng Anh. Khoảng 1,83 GB trọng số q8. Cần nhiều bộ nhớ, khuyến nghị máy tính mạnh.')};$('sttModelInfo').textContent=m.parameters+'M · '+hints[$('sttModel').value];$('sttModelInfo').classList.toggle('stt-heavy',m.heavy)}
  $('sttModel').onchange=modelInfo;
  function releaseMedia(){for(const p of [video,audio]){p.pause();p.removeAttribute('src');p.load();p.hidden=true}if(url)URL.revokeObjectURL(url);url=null}
  function stop(){run++;worker?.terminate();worker=null;busy=false;update()}
  function update(){
-  modelInfo();$('sttRun').disabled=!file||busy;$('sttCancel').disabled=!busy&&!worker;$('sttModel').disabled=busy;
+  modelInfo();updateUnlock();$('sttRun').disabled=!file||busy;$('sttCancel').disabled=!busy&&!worker;$('sttModel').disabled=busy;
   $('sttCount').textContent=rows.length;$('sttDuration').textContent=duration?duration.toFixed(1)+'s':'—';
   $('sttAdd').disabled=busy||!duration;$('sttSort').disabled=busy||!rows.length;
   const error=validateCues(rows,duration);
@@ -31,7 +34,7 @@ export function initSTT(){
  }
  $('sttFile').onchange=()=>{stop();releaseMedia();rows=[];rawText='';duration=0;omitted=0;progress.value=0;file=$('sttFile').files[0]||null;if(file&&file.size>100*1024*1024){file=null;status(l('File exceeds 100 MB.','Tệp vượt 100 MB.'))}else if(file){url=URL.createObjectURL(file);player=(file.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(file.name))?video:audio;player.hidden=false;player.src=url;status(file.name)}render()};
  $('sttRun').onclick=async()=>{
-  if(!file||busy)return;const model=$('sttModel').value;const selected=getModel(model);if(selected.heavy&&!confirm(selected.name+' · '+l('Initial weights: ','Trọng số lần đầu: ')+selected.download+' · '+l('Substantial RAM and CPU usage. Model will unload after transcription. Continue?','Tốn nhiều RAM và CPU. Mô hình sẽ được giải phóng sau nhận dạng. Tiếp tục?')))return;if(rows.length&&!confirm(l('Replace the current subtitle edits?','Thay thế phụ đề đã chỉnh?')))return;
+  if(!file||busy)return;const model=$('sttModel').value;if(!availableModelKeys(advancedUnlocked).includes(model)){status(l('Unlock advanced models first.','Mở khóa mô hình nâng cao trước.'));return}const selected=getModel(model);if(selected.heavy&&!confirm(selected.name+' · '+l('Initial weights: ','Trọng số lần đầu: ')+selected.download+' · '+l('Substantial RAM and CPU usage. Model will unload after transcription. Continue?','Tốn nhiều RAM và CPU. Mô hình sẽ được giải phóng sau nhận dạng. Tiếp tục?')))return;if(rows.length&&!confirm(l('Replace the current subtitle edits?','Thay thế phụ đề đã chỉnh?')))return;
   const id=++run,source=file;busy=true;rows=[];rawText='';omitted=0;duration=0;render();progress.value=0;let ctx;
   try{
    status(l('Decoding audio locally…','Đang giải mã âm thanh…'));const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unavailable');
