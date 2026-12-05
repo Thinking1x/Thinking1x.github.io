@@ -1736,7 +1736,9 @@ async function ht(t, n) {
 				sampleRate: t.sampleRate || e.mdhd.timescale,
 				sampleSize: t.sampleSize,
 				codecName: s,
-				declaredAvgBitrate: n?.avgBitrate || void 0
+				declaredAvgBitrate: n?.avgBitrate || void 0,
+				aacChannelConfig: n?.channelConfig,
+				aacSampleRate: n?.sampleRate
 			};
 			let r = P(e.entry, "btrt");
 			r?.payload && !E.audio.declaredAvgBitrate && (E.audio.declaredAvgBitrate = Fe(r.payload).avgBitrate);
