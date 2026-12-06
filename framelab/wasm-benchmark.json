@@ -212,7 +212,7 @@
       "-hide_banner",
       "-y",
       "-i",
-      "C:\\Users\\ndcth\\Desktop\\Tiktok Video Bypass Compress\\tests\\fixtures\\p30_stereo.mp4",
+      "tests/fixtures/p30_stereo.mp4",
       "-filter_complex",
       "[0:v:0]fps=30,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[vout]",
       "-map",
@@ -247,7 +247,7 @@
       "2",
       "-movflags",
       "+faststart",
-      "C:\\Users\\ndcth\\Desktop\\Tiktok Video Bypass Compress\\TEST_EXPORTS\\WASM_RESEARCH\\native.mp4"
+      "TEST_EXPORTS/WASM_RESEARCH/native.mp4"
     ],
     "estimatedTransferBytes": null,
     "videoPacketDigest": "9ad2c103c816b576b8e6c1d28f84177d455d5188f50c09843d7152a1fa7f3120",
